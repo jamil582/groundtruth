@@ -1,0 +1,65 @@
+# Groundtruth
+
+**A disaster-response map of the La Guaira coast in Venezuela, after the magnitude 7.2 and 7.5 earthquakes of June 24, 2026.** Drag between before and after satellite images, and step through what was known on each date.
+
+![Before and after images of Urbanización Caribe](docs/map.jpg)
+
+> This is a demonstration built from public data on a past event. It is not for use in a live emergency.
+
+## Status
+
+| Step | State |
+|---|---|
+| 1. Map, timeline and evidence layers | Built |
+| 2. Cited incidents from images and reports, with Cohere Command A+, Embed 5 and Rerank 5 | Not started |
+| 3. Decision desk: compare responses, approve or reject, keep a log | Not started |
+| 4. Public demo with measured accuracy | Not started |
+
+No Cohere model is used yet.
+
+## What the map shows
+
+- 3,667 areas flagged by AI damage models. Volunteers confirmed damage in 535 of them.
+- Possible road blockages marked by volunteers on June 29, July 1 and August 15.
+- Medicine and supply stock at five health centres.
+- Priority needs by parish, from interviews on July 1 to 3.
+
+Each date shows only the evidence that existed by then.
+
+## Run it
+
+```bash
+python3 -m http.server 8000 --directory site   # then open http://localhost:8000
+```
+
+## Rebuild the data
+
+```bash
+python3 -m venv venv && venv/bin/pip install -r requirements.txt
+bash pipeline/fetch.sh
+venv/bin/python pipeline/osm.py    # place names
+venv/bin/python pipeline/data.py   # map data
+venv/bin/python pipeline/img.py    # satellite images
+```
+
+## Limits
+
+- "Not confirmed" doesn't mean undamaged. Collapsed lower floors often can't be seen from above.
+- Some places were checked in more than one round, so a few areas overlap and are counted twice.
+- There is no open "before" image of Macuto or Los Corales.
+- Needs come from two to six people per parish. Road reports are unverified.
+
+## Data and licences
+
+| Data | Source | Licence |
+|---|---|---|
+| Satellite images, © Vantor 2026 | [Vantor Open Data](https://vantor-opendata.s3.amazonaws.com/events/catalog.json) | CC BY-NC 4.0 |
+| Damage areas and volunteer checks | [HOT and MapSwipe](https://huggingface.co/datasets/hotosm/venezuela_eq_2026), Microsoft AI for Good Lab | CC BY-NC-SA 4.0, CC BY-SA 4.0, CC BY 4.0 |
+| Road blockages, images © 2026 Planet Labs Inc. | [Planetary Response Network](https://data.humdata.org/dataset/venezuela-earthquake-road-blockages) | CC BY |
+| Health centres | [Project HOPE](https://data.humdata.org/dataset/venezuela-earthquake-rapid-assessment-of-health-facilities) | CC BY |
+| Needs | [REACH Initiative](https://data.humdata.org/dataset/venezuela-earthquakes-rapid-needs-assessment-rna) | CC BY |
+| Parish boundaries | [COD-AB Venezuela](https://data.humdata.org/dataset/cod-ab-ven) | CC BY-IGO |
+| Earthquakes | [USGS](https://earthquake.usgs.gov/) | Public domain |
+| Place names | © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, via OpenFreeMap | ODbL |
+
+The images and damage data are for non-commercial use only. MapLibre GL JS is included under its own licence in `site/vendor`.

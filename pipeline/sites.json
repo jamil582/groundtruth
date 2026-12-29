@@ -1,0 +1,8 @@
+[{"id":"caribe","name":"Urbanización Caribe","c":[-66.8396,10.6147],"pre":"B130001101BE2A00","post":"B140001100B5C810"},
+{"id":"caraballeda","name":"Caraballeda marina","c":[-66.8460,10.6180],"pre":"B130001101BE2A00","post":"B140001100B5C810"},
+{"id":"corales","name":"Los Corales","c":[-66.8553,10.6172],"pre":null,"post":"B140001100B5C810"},
+{"id":"macuto","name":"Macuto and El Cojo","c":[-66.8885,10.6082],"pre":null,"post":"B140001100B5C810"},
+{"id":"laguaira","name":"La Guaira old town and port","c":[-66.9335,10.6010],"pre":"B160001100FF4510","post":"B140001100B5C810"},
+{"id":"vargas","name":"Urbanización José María Vargas","c":[-66.9655,10.5995],"pre":"B160001100FF4510","post":"B140001100B5CA10"},
+{"id":"playagrande","name":"Playa Grande","c":[-67.0130,10.6100],"pre":"B160001100FF4510","post":"B140001100B5CA10"},
+{"id":"atlantida","name":"La Atlántida","c":[-67.0300,10.6080],"pre":"B160001100FF4510","post":"B140001100B5CA10"}]

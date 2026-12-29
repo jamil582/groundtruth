@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Groundtruth Venezuela</title>
+<meta name="claude:search" content="An interactive disaster map of the La Guaira coast after the June 24, 2026 Venezuela earthquakes. Drag a divider between before and after satellite images, step through what was known on each date, and open eight places to see damage checks, road reports, medicine shortages and needs. Full-screen satellite imagery with a deep sea-green panel. Also called a crisis map or common operating picture.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="vendor/maplibre-gl.css"><link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+ <section id="stage" aria-label="Map">
+  <div id="before" class="map"></div><div id="after" class="map"></div>
+  <div id="split" role="slider" tabindex="0" aria-label="Divider between before and after images" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div>
+  <p id="tagB" class="tag">Before</p><p id="tagA" class="tag">After, June 29</p>
+  <p id="load" role="status">Loading satellite images</p>
+  <nav id="time" aria-label="What was known on each date"></nav>
+ </section>
+ <aside>
+  <header><h1>Groundtruth</h1><p>La Guaira coast, Venezuela, after the earthquakes of June 24, 2026</p></header>
+  <section id="moment" aria-live="polite"></section>
+  <section id="detail"></section>
+  <section id="places"><h2>Eight places to look at closely</h2><div id="list"></div></section>
+  <section id="layers"><h2>Show on the map</h2><div id="toggles"></div></section>
+  <details><summary>Sources and limits</summary>
+   <p>This is a demonstration built from public data on a past event. It is not for use in a live emergency.</p>
+   <p>Damage areas were flagged by AI models, then checked by volunteers against satellite images. "Not confirmed" doesn't mean undamaged. Collapsed lower floors often can't be seen from above. Some places were checked in more than one round, so a few areas overlap and are counted twice.</p>
+   <p>Needs come from interviews with two to six informed people in each parish, July 1 to 3. Road reports are crowd-sourced and unverified.</p>
+   <ul>
+    <li>Satellite images: © Vantor 2026, <a href="https://vantor-opendata.s3.amazonaws.com/events/catalog.json">Open Data Program</a>, CC BY-NC 4.0. Colours adjusted.</li>
+    <li>Damage and volunteer checks: <a href="https://huggingface.co/datasets/hotosm/venezuela_eq_2026">Humanitarian OpenStreetMap Team and MapSwipe</a>, CC BY-NC-SA 4.0 and CC BY-SA 4.0; Microsoft AI for Good Lab, CC BY 4.0</li>
+    <li>Roads: <a href="https://data.humdata.org/dataset/venezuela-earthquake-road-blockages">Planetary Response Network</a>, CC BY. Images © 2026 Planet Labs Inc.</li>
+    <li>Health centres: <a href="https://data.humdata.org/dataset/venezuela-earthquake-rapid-assessment-of-health-facilities">Project HOPE</a>, CC BY</li>
+    <li>Needs: <a href="https://data.humdata.org/dataset/venezuela-earthquakes-rapid-needs-assessment-rna">REACH Initiative</a>, CC BY. Translated from Spanish.</li>
+    <li>Parish boundaries: <a href="https://data.humdata.org/dataset/cod-ab-ven">Common Operational Dataset</a>, CC BY-IGO</li>
+    <li>Earthquakes: <a href="https://earthquake.usgs.gov/">U.S. Geological Survey</a></li>
+    <li>Place names: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, via OpenFreeMap</li>
+   </ul></details>
+ </aside>
+</main>
+<script src="vendor/maplibre-gl.js"></script><script src="app.js"></script>
+</body></html>

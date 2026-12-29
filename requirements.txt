@@ -1,0 +1,8 @@
+rasterio
+pillow
+numpy
+scipy
+shapely
+openpyxl
+pyshp
+mapbox-vector-tile
