@@ -38,7 +38,7 @@ drag.onpointerup=drag.onpointercancel=()=>drag.onpointermove=null;
 drag.onkeydown=e=>{const k={ArrowLeft:-.04,ArrowRight:.04}[e.key];if(k){cut=Math.min(.98,Math.max(.02,cut+k));split();e.preventDefault()}};
 
 const pin=(c,cls,name,html,click)=>{const b=document.createElement('button');b.className='pin '+cls;b.setAttribute('aria-label',name);b.innerHTML='<i></i>';
- const m=new maplibregl.Marker({element:b}).setLngLat(c);if(html)m.setPopup(new maplibregl.Popup({offset:18,maxWidth:'260px'}).setHTML(html));if(click)b.onclick=click;return m};
+ const m=new maplibregl.Marker({element:b}).setLngLat(c);if(html)m.setPopup(new maplibregl.Popup({offset:18,maxWidth:'260px'}).setHTML(html));b.setAttribute('aria-label',name);if(click)b.onclick=click;return m};
 const show=(ms,v)=>ms.forEach(m=>v?m.addTo(B):m.remove());
 const stock=h=>`${h.full} of ${h.n} medicines and supplies fully in stock, ${h.part} partly, ${h.none} missing`;
 
@@ -88,8 +88,8 @@ Promise.all([...['areas','roads','health','needs','quakes','sites','places'].map
  pins.road=data.roads.map(r=>Object.assign(pin(r.c,'road','Possible road blockage',`<b>Possible road blockage</b>Marked by volunteers as "${esc(r.type)}"${r.loc?` near ${esc(r.loc)}`:''}.`),{date:r.date}));
  pins.health=data.health.map(h=>pin(h.c,'health',h.name,`<b>${esc(h.name)}</b>${stock(h)}.`));
  data.sites.forEach(p=>pin(p.c,'site',p.name,'',()=>location.hash=p.id).addTo(B));
- for(const m of [A,B])data.places.forEach(p=>{const d=document.createElement('div');d.className='pl '+p.k;d.textContent=p.n;new maplibregl.Marker({element:d,offset:p.k==='suburb'?[0,0]:[0,-46]}).setLngLat(p.c).addTo(m)});
- {const d=document.createElement('div');d.className='pl gap';d.textContent='No open before image of Macuto';new maplibregl.Marker({element:d}).setLngLat([-66.886,10.59]).addTo(A)}
+ for(const m of [A,B])data.places.forEach(p=>{const d=document.createElement('div');d.className='pl '+p.k;d.textContent=p.n;new maplibregl.Marker({element:d,offset:p.k==='suburb'?[0,0]:[0,-46]}).setLngLat(p.c).addTo(m);d.removeAttribute('role');d.removeAttribute('tabindex');d.removeAttribute('aria-label')});
+ {const d=document.createElement('div');d.className='pl gap';d.textContent='No open before image of Macuto';new maplibregl.Marker({element:d}).setLngLat([-66.886,10.59]).addTo(A);d.removeAttribute('role');d.removeAttribute('tabindex');d.removeAttribute('aria-label')}
  near();go(route(),true)}).catch(e=>{$('#load').hidden=false;$('#load').textContent='The map could not load. Reload the page to try again.';console.error(e)});
 new ResizeObserver(()=>{if(data.sites)split()}).observe($('#stage'));
 }
