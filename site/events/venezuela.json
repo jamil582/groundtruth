@@ -1,0 +1,14 @@
+{
+ "id": "venezuela",
+ "kind": "disaster",
+ "type": "Earthquakes",
+ "title": "Venezuela",
+ "place": "La Guaira coast",
+ "date": "2026-06-24",
+ "center": [
+  -66.93,
+  10.6
+ ],
+ "headline": "Two earthquakes within a minute flattened parts of the La Guaira coast",
+ "full": true
+}

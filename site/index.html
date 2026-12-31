@@ -6,7 +6,16 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
 <link rel="stylesheet" href="vendor/maplibre-gl.css"><link rel="stylesheet" href="style.css"></head>
 <body>
-<main>
+<main id="world">
+ <section id="globe" aria-label="Globe">
+  <div id="over" class="map"></div><div id="under" class="map"></div>
+  <div id="cut" class="split" role="slider" tabindex="0" aria-label="Divider between before and after images" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" hidden><i></i></div>
+  <p id="wB" class="tag" hidden></p><p id="wA" class="tag" hidden></p>
+  <p id="wkey" hidden></p>
+ </section>
+ <aside><header><h1>Groundtruth</h1><p id="lead">Disasters and wars of 2026, seen from above, with the evidence behind every sentence.</p></header><div id="panel" aria-live="polite"><p>Loading</p></div></aside>
+</main>
+<main id="ven" hidden>
  <section id="stage" aria-label="Map">
   <div id="before" class="map"></div><div id="after" class="map"></div>
   <div id="split" role="slider" tabindex="0" aria-label="Divider between before and after images" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div>
@@ -17,7 +26,7 @@
   <nav id="time" aria-label="What was known on each date"></nav>
  </section>
  <aside>
-  <header><h1>Groundtruth</h1><p>La Guaira coast, Venezuela, after the earthquakes of June 24, 2026</p></header>
+  <header><a class="home" href="#world">All disasters and wars</a><h1>Venezuela</h1><p>La Guaira coast, Venezuela, after the earthquakes of June 24, 2026</p></header>
   <section id="moment" aria-live="polite"></section>
   <section id="detail"></section>
   <section id="places"><h2>Eight places to look at closely</h2><div id="list"></div></section>
@@ -46,5 +55,5 @@
    </ul></details>
  </aside>
 </main>
-<script src="vendor/maplibre-gl.js"></script><script src="app.js"></script>
+<script src="vendor/maplibre-gl.js"></script><script src="live.js"></script><script src="app.js"></script><script src="world.js"></script>
 </body></html>

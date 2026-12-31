@@ -1,4 +1,5 @@
-{
+// The Venezuela map. world.js starts it the first time someone opens it.
+window.startVenezuela=()=>{
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const W=-67.06,S=10.575,E=-66.81,N=10.63,D=(E-W)/5,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const WIKI='https://en.wikipedia.org/wiki/2026_Venezuela_earthquakes',HOT='https://huggingface.co/datasets/hotosm/venezuela_eq_2026';
@@ -97,15 +98,14 @@ function go(id,first){site=id;nth=-1;ring?.remove();const p=data.sites.find(x=>x
  if(p){if(!p.pre)cut=.1;else if(cut<.2)cut=.5;for(const [m,k] of [[A,'pre'],[B,'post']])if(p[k]&&!m.getSource(id)){m.addSource(id,{type:'image',url:new URL(`img/${id}-${k}.jpg`,location.href).href,coordinates:quad(p.c[0]-.0036,p.c[1]-.0027,p.c[0]+.0036,p.c[1]+.0027)});m.addLayer({id,type:'raster',source:id,paint:{'raster-fade-duration':0}},m===B?'nof':undefined)}
  }
  view(first);
- idle();draw();if(!first)$('aside').scrollTo?.({top:0})}
+ idle();draw();if(!first)$('#ven aside').scrollTo?.({top:0})}
 
 $('#time').onclick=e=>{const b=e.target.closest('button');if(b){step=+b.dataset.i;draw();$('#time [aria-current]').focus()}};
 $('#list').onclick=e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.s};
-$('#detail').onclick=e=>{const t=e.target;if(t.id==='all')location.hash='coast';else if(t.matches('.cite'))proof(t);else if(t.dataset.c)spot(t.dataset.c.split(',').map(Number),'Cell in the image note');else if(t.id==='next'){const c=data.briefs.find(x=>x.id===site).check;nth=(nth+1)%c.length;spot(c[nth],'Cell to check');if(c.length>1)t.textContent=`Show the next one (${nth+1} of ${c.length})`}};
+$('#detail').onclick=e=>{const t=e.target;if(t.id==='all')location.hash='venezuela';else if(t.matches('.cite'))proof(t);else if(t.dataset.c)spot(t.dataset.c.split(',').map(Number),'Cell in the image note');else if(t.id==='next'){const c=data.briefs.find(x=>x.id===site).check;nth=(nth+1)%c.length;spot(c[nth],'Cell to check');if(c.length>1)t.textContent=`Show the next one (${nth+1} of ${c.length})`}};
 $('#deep').onclick=()=>tilt(!deep);$('#left').onclick=()=>turn(45);$('#right').onclick=()=>turn(-45);
 $('#toggles').onchange=e=>{on[e.target.dataset.k]=e.target.checked;draw();$('#t-'+e.target.dataset.k).focus()};
-const route=()=>{const h=location.hash.slice(1);return data.sites.some(s=>s.id===h)?h:h==='coast'?null:'caribe'};
-addEventListener('hashchange',()=>go(route()));
+const route=()=>{const h=location.hash.slice(1);return data.sites.some(s=>s.id===h)?h:null};
 
 Promise.all([...['areas','roads','health','needs','quakes','sites','places','briefs','signal','score'].map(n=>fetch(`data/${n}.json`).then(r=>r.json()).then(j=>data[n]=j)),wait(A),wait(B)]).then(()=>{
  B.addSource('areas',{type:'geojson',data:data.areas});
@@ -123,6 +123,7 @@ Promise.all([...['areas','roads','health','needs','quakes','sites','places','bri
  data.sites.forEach(p=>pin(p.c,'site',p.name,'',()=>location.hash=p.id).addTo(B));
  for(const m of [A,B])data.places.forEach(p=>{const d=document.createElement('div');d.className='pl '+p.k;d.textContent=p.n;new maplibregl.Marker({element:d,offset:p.k==='suburb'?[0,0]:[0,-46]}).setLngLat(p.c).addTo(m);d.removeAttribute('role');d.removeAttribute('tabindex');d.removeAttribute('aria-label')});
  {const d=document.createElement('div');d.className='pl gap';d.textContent='No open before image of Macuto';new maplibregl.Marker({element:d}).setLngLat([-66.886,10.59]).addTo(A);d.removeAttribute('role');d.removeAttribute('tabindex');d.removeAttribute('aria-label')}
- near();go(route(),true)}).catch(e=>{$('#load').hidden=false;$('#load').textContent='The map could not load. Reload the page to try again.';console.error(e)});
+ near();go(route(),true);if(!site)tilt(true,true)}).catch(e=>{$('#load').hidden=false;$('#load').textContent='The map could not load. Reload the page to try again.';console.error(e)});
 new ResizeObserver(()=>{if(data.sites)split()}).observe($('#stage'));
-}
+ window.showVenezuela=id=>{if(!data.sites||!B.getSource("signal"))return;A.resize();B.resize();go(id)};
+};
