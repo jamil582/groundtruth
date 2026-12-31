@@ -30,7 +30,7 @@ Answer from the passages only, as one plain, complete sentence of at most 25 wor
     if not r:continue
     er=[];i,x=next(((i,x) for i,x in P if len(r['quote'])>19 and nm(r['quote']) in nm(x)),('',''))
     if not i:er.append('the quote is not an exact copy from one passage')
-    if i and nums(r['text'])-nums(x)-nums(e['place']):er.append('a number in the sentence is not in the passage')
+    if i and nums(r['text'])-nums(x)-{str(int(v)) for v in D[i]['date'].split('-')}-nums(e['place']):er.append('a number in the sentence is not in the passage')
     if len(r['text'].split())>30 or re.search(r'[\[\]"“]|\b([Ss]ources?|[Pp]assages?)\b',r['text']):er.append('write one short plain sentence without quotation marks')
     if not er:
       v=js(f"Does the source state the claim? Be strict about places, numbers, causes and certainty. Leaving out other details is fine.\n\nClaim: {r['text']}\nSource: {e['place']}, {e['title']}, {e['type']} of {e['date']}. {D[i]['t']}, {D[i]['date']}: {x}",VS,0)
@@ -40,6 +40,7 @@ Answer from the passages only, as one plain, complete sentence of at most 25 wor
     print('REJ',e['id'],r['text'][:90],er);why='\nAn earlier answer was rejected: '+'; '.join(er)[:300]
 def brief(e):return [c for c in T(6).map(lambda a:claim(e,*a),e['asks']) if c]
 if __name__=='__main__':
+  EVENTS=[e for e in EVENTS if len(sys.argv)<2 or e['id'] in sys.argv[1:]]
   for e,c in zip(EVENTS,T(4).map(brief,EVENTS)):
     e.pop('asks');e['claims']=c
     json.dump(e,open(f"site/events/{e['id']}.json",'w'),ensure_ascii=False,indent=1)

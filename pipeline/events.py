@@ -14,7 +14,9 @@ EV={
  'bordeaux':{'src':'Bordeaux-France-Wildfire-July-2026','pre':'B13000110028C410','post':'B160001101B07110','box':(-1.1185,44.838,-1.045,44.898),'px':1080,'gamma':(.8,.8),
   'spots':{'west':(-1.1025,44.8575,.006),'north':(-1.0875,44.8875,.006),'road':(-1.108,44.85,.006)}},
  'madagascar':{'src':'Typhoon-Gezani-Feb-2026','pre':'B150001101A36400','post':'B140001100103610','box':(49.365,-18.178,49.4125,-18.132),'px':1280,'gamma':(.85,.65),
-  'spots':{'canal':(49.395,-18.165,.005),'inland':(49.38,-18.16,.005),'stadium':(49.385,-18.145,.005)}}}
+  'spots':{'canal':(49.395,-18.165,.005),'inland':(49.38,-18.16,.005),'stadium':(49.385,-18.145,.005)}},
+ 'spokane':{'src':'Spokane-Washington-Wildfire-Aug-2026','pre':'B040001100002710','post':'B050001100414A10','box':(-117.548,47.686,-117.455,47.739),'px':1300,'gamma':(.8,.8),
+  'spots':{'north':(-117.4935,47.7225,.005),'pines':(-117.4935,47.7165,.005),'east':(-117.4785,47.7225,.005)}}}
 def crop(ev,sid,box,W,H):
   out=np.zeros((H,W,3),'uint8')
   with rasterio.open(f'/vsicurl/https://vantor-opendata.s3.amazonaws.com/events/{ev}/{sid}.tif') as d:
