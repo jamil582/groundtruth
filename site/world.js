@@ -99,7 +99,8 @@ async function route(first){const h=location.hash.slice(1),ven=VEN.includes(h);i
  if(!e){list();await stage({});if(was||!first)fly(home());spin=!calm;return}
  detail(e);await stage(e);if(cur!==e)return;if(e.areas)detail(e);frame(e,first)}
 
-G=mk('over');window.GTmap=G;
+try{G=mk('over')}catch(e){$('#panel').innerHTML='<p>This page needs 3D graphics (WebGL), and this browser has it turned off. Try another browser or device.</p>';throw e}
+window.GTmap=G;
 ['mousedown','touchstart','wheel'].forEach(k=>G.on(k,()=>spin=false));
 const turn=()=>{if(spin&&!cur&&!$('#world').hidden&&!G.isMoving())G.jumpTo({center:[G.getCenter().lng+.035,G.getCenter().lat]});requestAnimationFrame(turn)};
 const get=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json()});
