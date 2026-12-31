@@ -1,0 +1,137 @@
+{
+ "id": "ukraine",
+ "kind": "war",
+ "type": "War",
+ "title": "War in Ukraine",
+ "place": "Ukraine",
+ "date": "2022-02-24",
+ "center": [
+  31.4,
+  48.6
+ ],
+ "zoom": 5.1,
+ "headline": "Three regions hold more than half of the damage in Ukraine",
+ "summary": "By December 31, 2025, the war had caused an estimated US$195.1 billion in direct damage. Donetsk, Kharkiv and Zaporizhzhia account for 54% of it.",
+ "facts": [
+  {
+   "label": "Direct damage",
+   "value": "US$195.1 billion",
+   "date": "December 31, 2025",
+   "source": "d1"
+  },
+  {
+   "label": "Homes damaged or destroyed",
+   "value": "14%",
+   "date": "December 31, 2025",
+   "source": "d2"
+  },
+  {
+   "label": "People displaced inside Ukraine",
+   "value": "Nearly 3.7 million",
+   "date": "January 2026",
+   "source": "d3"
+  },
+  {
+   "label": "People in need of aid",
+   "value": "10.8 million",
+   "date": "2026 plan",
+   "source": "d3"
+  }
+ ],
+ "docs": {
+  "d1": {
+   "t": "Fifth Rapid Damage and Needs Assessment, by the World Bank, the Government of Ukraine, the European Union and the United Nations",
+   "x": "Total damage to December 31, 2025: US$195.1 billion. The largest totals by region are Donetsk, US$53.0 billion; Kharkiv, US$32.3 billion; Zaporizhzhia, US$19.3 billion; Luhansk, US$15.5 billion; and Kherson, US$14.1 billion. Recovery needs total US$587.7 billion.",
+   "u": "https://documents1.worldbank.org/curated/en/099022026094036395/pdf/P514499-22f93f3a-4278-42bc-b907-db9553d12069.pdf",
+   "date": "December 31, 2025",
+   "made": true
+  },
+  "d2": {
+   "t": "World Bank on the same assessment",
+   "x": "As of December 31, 2025, 14 percent of housing has been damaged or destroyed, impacting over three million households.",
+   "u": "https://www.worldbank.org/en/news/press-release/2026/02/23/updated-ukraine-recovery-and-reconstruction-needs-assessment-released",
+   "date": "February 23, 2026"
+  },
+  "d3": {
+   "t": "Humanitarian Needs and Response Plan 2026, Ukraine",
+   "x": "In 2026, 10.8 million people will be in need of humanitarian assistance, compared to 12.7 million in 2025. This reduction does not signal an improvement in conditions. … Of nearly 3.7 million people internally displaced, 73 per cent have been displaced for more than two years",
+   "u": "https://www.unhcr.org/ua/sites/ua/files/2026-01/Ukraine%20HNRP%202026%20Humanitarian%20Needs%20and%20Response%20Plan%20EN.pdf",
+   "date": "January 2026"
+  },
+  "d4": {
+   "t": "UN Financial Tracking Service: aid funding, 2026",
+   "x": "Ukraine Humanitarian Needs and Response Plan 2026: US$2,303,961,975 required and US$1,825,176,805 received, 79 per cent, as reported to the Financial Tracking Service by December 30, 2026.",
+   "u": "https://data.humdata.org/dataset/hdx-hapi-funding",
+   "date": "December 30, 2026",
+   "made": true
+  }
+ },
+ "areas": "events/ukraine-areas.json",
+ "measure": {
+  "label": "Damage in each region",
+  "unit": "billion US$",
+  "date": "December 31, 2025",
+  "source": "d1"
+ },
+ "sources": [
+  {
+   "name": "World Bank, Government of Ukraine, European Union and United Nations, Fifth Rapid Damage and Needs Assessment",
+   "url": "https://documents1.worldbank.org/curated/en/099022026094036395/pdf/P514499-22f93f3a-4278-42bc-b907-db9553d12069.pdf",
+   "licence": "© World Bank, non-commercial use with attribution"
+  },
+  {
+   "name": "OCHA, Ukraine Humanitarian Needs and Response Plan 2026 (quoted)",
+   "url": "https://www.unhcr.org/ua/sites/ua/files/2026-01/Ukraine%20HNRP%202026%20Humanitarian%20Needs%20and%20Response%20Plan%20EN.pdf",
+   "licence": "© United Nations, short quotes with attribution"
+  },
+  {
+   "name": "OCHA needs by region, 2025, via HDX",
+   "url": "https://data.humdata.org/dataset/ukraine-humanitarian-needs",
+   "licence": "CC BY"
+  },
+  {
+   "name": "OCHA Financial Tracking Service, via HDX",
+   "url": "https://data.humdata.org/dataset/hdx-hapi-funding",
+   "licence": "CC BY"
+  },
+  {
+   "name": "Boundaries: Kartographia and OCHA, via HDX",
+   "url": "https://data.humdata.org/dataset/cod-ab-ukr",
+   "licence": "CC BY-IGO"
+  }
+ ],
+ "limits": [
+  "Damage is measured in money, so regions with costly industry and housing rank higher. It does not count people.",
+  "US$6.8 billion of damage is not assigned to a region. Regional figures are rounded and may not add up exactly.",
+  "People in need by region are from the 2025 plan. No open regional figures for 2026 were found.",
+  "There are no figures for Crimea and Sevastopol in these sources.",
+  "Regional displacement estimates by IOM exist, but their licence does not allow reuse here."
+ ],
+ "claims": [
+  {
+   "text": "According to the UN-led aid plan for Ukraine, issued in January 2026, nearly 3.7 million people are internally displaced, with 73% displaced for more than two years as of 2026.",
+   "source": "d3",
+   "quote": "Of nearly 3.7 million people internally displaced, 73 per cent have been displaced for more than two years"
+  },
+  {
+   "text": "The World Bank reports that, as of December 31, 2025, 14% of housing in Ukraine is damaged or destroyed, affecting over 3 million households.",
+   "source": "d2",
+   "quote": "As of December 31, 2025, 14 percent of housing has been damaged or destroyed, impacting over three million households."
+  },
+  {
+   "text": "A joint World Bank and partners assessment reports US$195.1 billion in total damage to Ukraine by December 31, 2025, with Donetsk, Kharkiv and Zaporizhzhia the hardest hit.",
+   "source": "d1",
+   "quote": "Total damage to December 31, 2025: US$195.1 billion."
+  },
+  {
+   "text": "The UN-led aid plan for Ukraine reports 10.8 million people will need assistance in 2026, down from 12.7 million in 2025.",
+   "source": "d3",
+   "quote": "In 2026, 10.8 million people will be in need of humanitarian assistance, compared to 12.7 million in 2025."
+  },
+  {
+   "text": "US$1.8 billion of the US$2.3 billion required was received, 79%, by December 30, 2026, per the UN's Financial Tracking Service.",
+   "source": "d4",
+   "quote": "Ukraine Humanitarian Needs and Response Plan 2026: US$2,303,961,975 required and US$1,825,176,805 received, 79 per cent, as reported to the Financial Tracking Service by December 30, 2026."
+  }
+ ]
+}

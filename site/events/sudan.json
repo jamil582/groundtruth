@@ -1,0 +1,149 @@
+{
+ "id": "sudan",
+ "kind": "war",
+ "type": "War",
+ "title": "War in Sudan",
+ "place": "Sudan",
+ "date": "2023-04-15",
+ "center": [
+  30.2,
+  15.6
+ ],
+ "zoom": 4.6,
+ "headline": "Nearly two in three displaced people in Sudan are sheltering in Darfur",
+ "summary": "Since fighting began on April 15, 2023, millions of people have fled their homes. On October 27, 2026, IOM counted 8,594,507 people displaced inside Sudan, 65% of them in the five Darfur states.",
+ "facts": [
+  {
+   "label": "People displaced inside Sudan",
+   "value": "8.6 million",
+   "date": "October 27, 2026",
+   "source": "d1"
+  },
+  {
+   "label": "People who have returned",
+   "value": "5.4 million",
+   "date": "October 27, 2026",
+   "source": "d1"
+  },
+  {
+   "label": "In crisis-level hunger or worse",
+   "value": "19.5 million",
+   "date": "February to May 2026",
+   "source": "d2"
+  },
+  {
+   "label": "Aid plan funded",
+   "value": "56%",
+   "date": "December 30, 2026",
+   "source": "d4"
+  }
+ ],
+ "docs": {
+  "d1": {
+   "t": "IOM displacement snapshot 11, Sudan",
+   "x": "An estimated 8,594,507 internally displaced persons (IDPs) were recorded across all 18 states. The states hosting the most IDPs were: South Darfur (1,755,350 IDPs), North Darfur (1,662,082 IDPs), and Central Darfur (998,137 IDPs). An estimated 5,395,491 returned individuals were recorded across ten states. The states hosting the most returnees were Khartoum (2,884,725 returned individuals) and Aj Jazirah (1,312,110 returned individuals). Eighty-one per cent of returnees moved back from internal displacement, while 19 per cent returned from abroad.",
+   "u": "https://data.humdata.org/dataset/sudan-displacement-situation-countrywide-idps-iom-dtm",
+   "date": "October 27, 2026"
+  },
+  "d2": {
+   "t": "Food insecurity analysis (IPC), Sudan",
+   "x": "February to May 2026: of 47,535,794 people analysed, 19,466,533 (41 per cent) faced crisis-level hunger or worse (Phase 3 or above). 134,808 of them were in catastrophe (Phase 5).",
+   "u": "https://data.humdata.org/dataset/hdx-hapi-food-security",
+   "date": "February to May 2026",
+   "made": true
+  },
+  "d3": {
+   "t": "Humanitarian needs, Sudan 2026",
+   "x": "2026 plan: 33,699,770 people in need of aid in Sudan, of whom 20,419,163 were targeted for help.",
+   "u": "https://data.humdata.org/dataset/global-hpc-hno",
+   "date": "2026 plan",
+   "made": true
+  },
+  "d4": {
+   "t": "UN Financial Tracking Service: aid funding, 2026",
+   "x": "Sudan Humanitarian Needs and Response Plan 2026: US$2,866,228,593 required and US$1,591,208,086 received, 56 per cent, as reported to the Financial Tracking Service by December 30, 2026.",
+   "u": "https://data.humdata.org/dataset/hdx-hapi-funding",
+   "date": "December 30, 2026",
+   "made": true
+  },
+  "d5": {
+   "t": "UNOSAT damage assessment, El Fasher",
+   "x": "In total, more than 23,600 structures are estimated to have been damaged or destroyed in these areas. This is a preliminary analysis and has not yet been validated in the field.",
+   "u": "https://data.humdata.org/dataset/el-fasher-damage-assessment-overview",
+   "date": "Images to July 31, 2024"
+  }
+ },
+ "areas": "events/sudan-areas.json",
+ "measure": {
+  "label": "Displaced people sheltering in each state",
+  "unit": "people",
+  "date": "October 27, 2026",
+  "source": "d1"
+ },
+ "sources": [
+  {
+   "name": "IOM Displacement Tracking Matrix, Sudan",
+   "url": "https://data.humdata.org/dataset/sudan-displacement-situation-countrywide-idps-iom-dtm",
+   "licence": "CC BY"
+  },
+  {
+   "name": "Integrated Food Security Phase Classification, via HDX",
+   "url": "https://data.humdata.org/dataset/hdx-hapi-food-security",
+   "licence": "CC BY"
+  },
+  {
+   "name": "OCHA Humanitarian Programme Cycle needs, via HDX",
+   "url": "https://data.humdata.org/dataset/global-hpc-hno",
+   "licence": "CC BY-IGO"
+  },
+  {
+   "name": "OCHA Financial Tracking Service, via HDX",
+   "url": "https://data.humdata.org/dataset/hdx-hapi-funding",
+   "licence": "CC BY"
+  },
+  {
+   "name": "UNOSAT, El Fasher damage assessment",
+   "url": "https://data.humdata.org/dataset/el-fasher-damage-assessment-overview",
+   "licence": "CC BY-SA"
+  },
+  {
+   "name": "Boundaries: OCHA, via HDX",
+   "url": "https://data.humdata.org/dataset/cod-ab-sdn",
+   "licence": "CC BY-IGO"
+  }
+ ],
+ "limits": [
+  "The displacement count includes people displaced before April 2023. IOM calls its figures preliminary, and some come from phone interviews because areas are unsafe.",
+  "Hunger figures are from February to May 2026. A later projection covers only part of the country, so it is not shown.",
+  "The El Fasher damage count is from satellite images up to July 31, 2024, was not checked on the ground, and is out of date.",
+  "The status of Abyei and the Hala'ib Triangle is not settled. Borders shown do not imply endorsement.",
+  "Deaths are not shown. Estimates differ widely."
+ ],
+ "claims": [
+  {
+   "text": "An estimated 8.6 million people are displaced inside Sudan, according to IOM on October 27, 2026.",
+   "source": "d1",
+   "quote": "An estimated 8,594,507 internally displaced persons (IDPs) were recorded across all 18 states."
+  },
+  {
+   "text": "IOM reported on October 27, 2026, that an estimated 5.4 million people returned to their home areas, mostly from within Sudan, with Khartoum receiving the most.",
+   "source": "d1",
+   "quote": "An estimated 5,395,491 returned individuals were recorded across ten states."
+  },
+  {
+   "text": "In Sudan from February to May 2026, IPC hunger analysis shows 19.5 million people, or 41% of those studied, faced crisis-level hunger or worse.",
+   "source": "d2",
+   "quote": "February to May 2026: of 47,535,794 people analysed, 19,466,533 (41 per cent) faced crisis-level hunger or worse (Phase 3 or above)."
+  },
+  {
+   "text": "UNOSAT reports an estimated more than 23,600 structures were damaged or destroyed in El Fasher as of July 31, 2024, based on a preliminary analysis.",
+   "source": "d5",
+   "quote": "In total, more than 23,600 structures are estimated to have been damaged or destroyed in these areas. This is a preliminary analysis and has not yet been validated in the field."
+  },
+  {
+   "text": "The UN's Financial Tracking Service reported that, as of December 30, 2026, about US$1.6 billion of the US$2.9 billion Sudan aid plan had been funded.",
+   "source": "d4",
+   "quote": "Sudan Humanitarian Needs and Response Plan 2026: US$2,866,228,593 required and US$1,591,208,086 received, 56 per cent, as reported to the Financial Tracking Service by December 30, 2026."
+  }
+ ]
+}
