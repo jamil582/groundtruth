@@ -94,9 +94,9 @@ def picks(L,n=5):
   short=[ids[x['index']] for x in r['results']]
   # Left alone, the model can fill the list with droughts and skip the deadliest event, so three rules are checked in code.
   I={x['id']:x for x in L};must=set()
-  for k in('deaths','displaced'):
-    b=max(L,key=lambda x:x.get('deaths',0) if k=='deaths' else x.get('people',0) if x.get('peopleIs')=='displaced' else 0)
-    if b.get('deaths' if k=='deaths' else 'people'):must.add(b['id'])
+  for score in(lambda x:x.get('deaths') or 0,lambda x:(x.get('people') or 0) if x.get('peopleIs')=='displaced' else 0):
+    b=max(L,key=score)
+    if score(b):must.add(b['id'])
   short+=[i for i in must if i not in short]
   src='\n'.join(f'[{i}] {D[i]}' for i in short);why=''
   for t in(0,.2,.4,.6,.8):
