@@ -3,6 +3,7 @@
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),web=u=>/^https:\/\//.test(u||'')?esc(u):'';
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,phone=()=>innerWidth<860,num=n=>Number(n).toLocaleString('en-US');
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim(),COL={disaster:'--coral',war:'--sand'},LV={green:'--mist',orange:'--road',red:'--coral'};
+const lv=x=>`var(${LV[x.level]||'--line'})`;let fires=false;
 const day=d=>/^\d{4}-\d\d-\d\d/.test(d||'')?new Date(d.slice(0,10)+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}):esc(d);
 const VEN=['venezuela','coast','caribe','caraballeda','corales','macuto','laguaira','vargas','playagrande','atlantida'];
 let EV=[],live={items:[],updated:null},cur=null,G,H=null,cut=.5,busy=false,spin=!calm,pop=null,marks=[],started=false;
@@ -56,11 +57,17 @@ function frame(e,quick){
 
 function list(){
  const row=e=>`<button class="ev ${e.kind}" data-go="${esc(e.id)}" style="--k:var(${COL[e.kind]})"><i></i><b>${esc(e.title)}</b><span>${esc(e.type)}, ${e.kind==='war'&&!/^2026/.test(e.date)?'since '+day(e.date):day(e.date)}</span><span>${esc(e.headline)}</span></button>`;
- const by=k=>EV.filter(e=>e.kind===k),L=live.items.slice().sort((a,b)=>'green orange red'.indexOf(b.level)-'green orange red'.indexOf(a.level)||(b.start>a.start?1:-1));
- const when=live.updated?new Date(live.updated).toLocaleString('en-US',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}):'';
+ const by=k=>EV.filter(e=>e.kind===k),I=live.items||[],P=(live.picks||[]).filter(p=>I.some(x=>x.id===p.id)),Q=I.filter(x=>x.type==='Earthquake').sort((a,b)=>a.start<b.start?1:-1),big=Q.slice(0,5);
+ const clock=t=>new Date(t).toLocaleString('en-US',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}),nf=I.filter(x=>x.type==='Wildfire').length;
+ const from=(live.sources||[]).map(x=>`${x.live?'Live now':'Saved copy'}: ${esc(x.name)}, ${clock(x.updated)}`).join('<br>');
+ const now=I.length?`<h2>Happening now</h2><p class="src">${from}</p>
+ ${P.length?`<ul class="lv">${P.map(p=>{const x=I.find(x=>x.id===p.id);return`<li><button data-live="${esc(p.id)}" style="--k:${lv(x)}"><i></i>${esc(p.text)}</button></li>`}).join('')}</ul><p class="src">Picked and written by Cohere's Rerank 5 and Command A+ from the saved copy, then checked against the feed.</p>`:''}
+ <h2>Latest earthquakes</h2><ul class="lv">${big.map(x=>`<li><button data-live="${esc(x.id)}" style="--k:${lv(x)}"><i></i>${esc(x.title)}<small>${clock(x.start)}</small></button></li>`).join('')}</ul>
+ <p class="src">${Q.length} of magnitude 4.5 or more in the past week. Yellow and coral dots are orange and red alerts.</p>
+ ${nf?`<label class="tick"><input type="checkbox" id="fires" ${fires?'checked':''}>Show ${nf} wildfire notices on the globe</label>`:''}`:'';
  $('#panel').innerHTML=`<h2>Disasters</h2>${by('disaster').map(row).join('')}${by('war').length?`<h2>Wars, by what people need</h2>${by('war').map(row).join('')}`:''}
- ${L.length?`<h2>Happening now</h2><p class="src">${live.live?`Live from public feeds, checked ${when}.`:`Saved from public feeds on ${when}. This page can't refresh itself here.`}</p><ul class="lv">${L.slice(0,8).map(x=>`<li><button data-live="${esc(x.id)}" style="--k:var(${LV[x.level]||'--mist'})"><i></i>${esc(x.title)}${x.why?`<small>${esc(x.why)}</small>`:`<small>${day(x.start)}</small>`}</button></li>`).join('')}</ul>${L.length>8?`<p class="src">${L.length-8} smaller alerts are on the globe.</p>`:''}`:''}
- <p class="src" style="margin-top:28px">A demonstration built from public data. It is not for use in a live emergency. Globe: Natural Earth.</p>`}
+ ${now}
+ <p class="src" style="margin-top:28px">A demonstration built from public data. It is not for use in a live emergency. Alerts: <a href="https://earthquake.usgs.gov/earthquakes/feed/">USGS</a> and <a href="https://data.humdata.org/dataset/gdacs-rss-information">GDACS</a>, CC BY. Globe: Natural Earth.</p>`}
 
 function detail(e){const ids=[...new Set((e.claims||[]).map(c=>c.source))],n=id=>ids.indexOf(id)+1,rows=e.geo?e.geo.features.map(f=>f.properties).filter(p=>+p.value).sort((a,b)=>b.value-a.value):[];
  $('#panel').innerHTML=`<a class="home" href="#world">All disasters and wars</a><h3>${esc(e.headline)}</h3><p>${esc(e.summary)}</p>
@@ -72,10 +79,13 @@ function detail(e){const ids=[...new Set((e.claims||[]).map(c=>c.source))],n=id=
 function proof(t){const c=cur.claims[+t.dataset.claim],d=cur.docs[c.source],box=$('#panel .proof'),was=t.getAttribute('aria-expanded')==='true';$('#panel').querySelectorAll('.cite').forEach(x=>x.setAttribute('aria-expanded','false'));box.hidden=was;if(was)return;t.setAttribute('aria-expanded','true');
  const q=c.quote.trim(),i=d.x.toLowerCase().indexOf(q.toLowerCase());box.innerHTML=`<b>${web(d.u)?`<a href="${web(d.u)}">${esc(d.t)}</a>`:esc(d.t)}</b>${i<0?esc(d.x):`${esc(d.x.slice(0,i))}<mark>${esc(d.x.slice(i,i+q.length))}</mark>${esc(d.x.slice(i+q.length))}`}`}
 
-const alertPop=x=>{pop?.remove();pop=new maplibregl.Popup({maxWidth:'270px'}).setLngLat(x.c).setHTML(`<b>${esc(x.title)}</b>${day(x.start)}. ${x.why?esc(x.why)+' ':''}${web(x.url)?`<a href="${web(x.url)}">${esc(x.source)}</a>`:esc(x.source)}`).addTo(G)};
+const alertPop=x=>{pop?.remove();const f=[x.deaths&&`${num(x.deaths)} deaths recorded by GDACS`,x.people&&`${num(x.people)} people ${esc(x.peopleIs)}`,x.area&&`${num(x.area)} ${esc(x.areaUnit)} affected`,x.wide&&'The dot marks the middle of a large region'].filter(Boolean).map(t=>t+'. ').join('');
+ pop=new maplibregl.Popup({maxWidth:'270px'}).setLngLat(x.c).setHTML(`<b>${esc(x.title)}</b>${x.type==='Earthquake'?'':'Since '}${day(x.start)}. ${f}${x.level?`Alert level ${esc(x.level)}. `:'Not rated. '}${web(x.url)?`<a href="${web(x.url)}">${esc(x.source)}</a>`:esc(x.source)}`).addTo(G)};
+const paint=()=>G.getSource('live')?.setData({type:'FeatureCollection',features:(live.items||[]).filter(x=>fires||x.type!=='Wildfire'||x.level!=='green').reverse().map(x=>({type:'Feature',properties:{id:x.id,l:x.level||'none',m:x.mag||5},geometry:{type:'Point',coordinates:x.c}}))});
+$('#panel').onchange=e=>{if(e.target.id==='fires'){fires=e.target.checked;paint()}};
 $('#panel').onclick=ev=>{const t=ev.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.go)location.hash=d.go;
- else if(d.live){const x=live.items.find(i=>i.id===d.live);fly({center:x.c,zoom:3.6,duration:1600});alertPop(x)}
+ else if(d.live){const x=live.items.find(i=>i.id===d.live);fly({center:x.c,zoom:x.wide?2.2:3.6,duration:1600});if(phone())$('#globe').scrollIntoView({behavior:calm?'auto':'smooth'});alertPop(x)}
  else if(d.claim)proof(t);
  else if(d.spot){const s=cur.spots[+d.spot];fly({center:s.c,zoom:s.zoom||15,duration:1600});$('#note').textContent=s.note||''}
  else if(d.area){const f=cur.geo.features.find(f=>f.properties.name===d.area);area(f.properties,box({features:[f]}).getCenter())}};
@@ -93,14 +103,14 @@ G=mk('over');window.GTmap=G;
 ['mousedown','touchstart','wheel'].forEach(k=>G.on(k,()=>spin=false));
 const turn=()=>{if(spin&&!cur&&!$('#world').hidden&&!G.isMoving())G.jumpTo({center:[G.getCenter().lng+.035,G.getCenter().lat]});requestAnimationFrame(turn)};
 const get=u=>fetch(u).then(r=>{if(!r.ok)throw Error(u);return r.json()});
-Promise.all([get('events/index.json').then(k=>Promise.all(k.map(i=>get(`events/${i}.json`).catch(e=>(console.error(e),null))))),window.GTLive?GTLive.load().catch(e=>(console.error(e),live)):live,ready(G)]).then(([e,l])=>{
- EV=e.filter(Boolean).sort((a,b)=>b.date>a.date?1:-1);live=l;
- G.addSource('live',{type:'geojson',data:{type:'FeatureCollection',features:live.items.map(x=>({type:'Feature',properties:{id:x.id,l:x.level},geometry:{type:'Point',coordinates:x.c}}))}});
- G.addLayer({id:'live',type:'circle',source:'live',paint:{'circle-radius':['match',['get','l'],'red',9,'orange',7,4],'circle-color':['match',['get','l'],'red',css('--coral'),'orange',css('--road'),css('--mist')],'circle-opacity':.85,'circle-stroke-width':['match',['get','l'],'green',0,5],'circle-stroke-color':['match',['get','l'],'red',css('--coral'),css('--road')],'circle-stroke-opacity':.3}});
+Promise.all([get('events/index.json').then(k=>Promise.all(k.map(i=>get(`events/${i}.json`).catch(e=>(console.error(e),null))))),ready(G)]).then(([e])=>{
+ EV=e.filter(Boolean).sort((a,b)=>b.date>a.date?1:-1);
+ G.addSource('live',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+ G.addLayer({id:'live',type:'circle',source:'live',paint:{'circle-radius':['match',['get','l'],'red',9,'orange',7,['interpolate',['linear'],['get','m'],4.5,3,7,9]],'circle-color':['match',['get','l'],'red',css('--coral'),'orange',css('--road'),'green',css('--mist'),'#4f8388'],'circle-opacity':.9,'circle-stroke-width':['match',['get','l'],'red',6,'orange',5,1],'circle-stroke-color':['match',['get','l'],'red',css('--coral'),'orange',css('--road'),css('--foam')],'circle-stroke-opacity':['match',['get','l'],'red',.3,'orange',.3,.55]}});
  G.on('click','live',ev=>{if(!cur)alertPop(live.items.find(x=>x.id===ev.features[0].properties.id))});
  G.on('click','x-col',ev=>area(ev.features[0].properties,ev.lngLat));
  for(const l of ['live','x-col']){G.on('mouseenter',l,()=>G.getCanvas().style.cursor='pointer');G.on('mouseleave',l,()=>G.getCanvas().style.cursor='')}
  marks=EV.map(e=>{const b=document.createElement('button');b.className=`mk ${e.kind} ${e.side||''}`;b.style.setProperty('--k',`var(${COL[e.kind]})`);b.innerHTML=`<i></i><span>${esc(e.title)}</span>`;b.onclick=()=>location.hash=e.id;const m=new maplibregl.Marker({element:b,opacityWhenCovered:'0'}).setLngLat(e.center);b.setAttribute('aria-label',`${e.title}, ${e.type}`);return m});
- route(true);turn();addEventListener('hashchange',()=>route())}).catch(e=>{$('#panel').innerHTML='<p>The globe could not load. Reload the page to try again.</p>';console.error(e)});
+ route(true);turn();window.GTLive?.watch(l=>{live=l;paint();if(!cur&&!$('#world').hidden){const y=$('#world aside').scrollTop,a=document.activeElement?.dataset?.live;list();$('#world aside').scrollTop=y;if(a)$(`[data-live="${CSS.escape(a)}"]`)?.focus()}},5);addEventListener('hashchange',()=>route())}).catch(e=>{$('#panel').innerHTML='<p>The globe could not load. Reload the page to try again.</p>';console.error(e)});
 new ResizeObserver(()=>slide()).observe($('#globe'));
 }
