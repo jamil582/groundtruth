@@ -10,7 +10,7 @@ let EV=[],live={items:[],updated:null},cur=null,G,H=null,cut=.5,busy=false,spin=
 
 const style=()=>({version:8,projection:{type:'globe'},sky:{'sky-color':'#061315','horizon-color':'#1d5159','sky-horizon-blend':.6,'atmosphere-blend':['interpolate',['linear'],['zoom'],0,.9,5,.5,8,0]},
  sources:{earth:{type:'image',url:new URL('img/earth.jpg',location.href).href,coordinates:[[-180,85.0511],[180,85.0511],[180,-85.0511],[-180,-85.0511]]},borders:{type:'geojson',data:new URL('data/borders.json',location.href).href}},
- layers:[{id:'bg',type:'background',paint:{'background-color':'#0a2226'}},{id:'earth',type:'raster',source:'earth',paint:{'raster-fade-duration':0,'raster-opacity':['interpolate',['linear'],['zoom'],7,1,10,.35]}},
+ layers:[{id:'bg',type:'background',paint:{'background-color':'#0a2226'}},{id:'earth',type:'raster',source:'earth',paint:{'raster-fade-duration':0,'raster-opacity':['interpolate',['linear'],['zoom'],7,1,10,.18]}},
  {id:'borders',type:'line',source:'borders',paint:{'line-color':'#eef4ef','line-width':.7,'line-opacity':['interpolate',['linear'],['zoom'],2,.28,6,.4,8,0]}}]});
 const mk=id=>new maplibregl.Map({container:id,style:style(),center:[-40,14],zoom:phone()?1.1:2.35,minZoom:.4,maxZoom:18,maxPitch:70,attributionControl:false});
 const home=()=>({center:[-30,16],zoom:phone()?1.1:2.35,pitch:0,bearing:0});
@@ -25,7 +25,7 @@ bar.onpointerup=bar.onpointercancel=()=>bar.onpointermove=null;
 bar.onkeydown=e=>{const k={ArrowLeft:-.04,ArrowRight:.04}[e.key];if(k){put(cut+k);e.preventDefault()}};
 
 const clear=m=>{for(const l of m.getStyle().layers)if(l.id.startsWith('x-'))m.removeLayer(l.id);for(const s of Object.keys(m.getStyle().sources))if(s.startsWith('x-'))m.removeSource(s)};
-const photo=(m,id,url,corners)=>{m.addSource('x-'+id,{type:'image',url:new URL(url,location.href).href,coordinates:corners});m.addLayer({id:'x-'+id,type:'raster',source:'x-'+id,paint:{'raster-fade-duration':0}})};
+const photo=(m,id,url,corners,min=0)=>{m.addSource('x-'+id,{type:'image',url:new URL(url,location.href).href,coordinates:corners});m.addLayer({id:'x-'+id,type:'raster',source:'x-'+id,minzoom:min,paint:{'raster-fade-duration':0}})};
 // MapLibre can't look up what was clicked on these layers while the map is a globe, so work it out here.
 const inside=(p,g)=>(g.type==='Polygon'?[g.coordinates]:g.coordinates).some(P=>P.reduce((odd,r)=>{for(let i=0,j=r.length-1;i<r.length;j=i++)if(r[i][1]>p[1]!==r[j][1]>p[1]&&p[0]<(r[j][0]-r[i][0])*(p[1]-r[i][1])/(r[j][1]-r[i][1])+r[i][0])odd=!odd;return odd},false));
 function hitArea(q){const c=G.getCenter(),a=G.project(c),b=G.project([c.lng+.1,c.lat]),px=Math.hypot(a.x-b.x,a.y-b.y)/(11132*Math.cos(c.lat*Math.PI/180))*Math.sin(G.getPitch()*Math.PI/180);
@@ -44,7 +44,7 @@ const relief=(m,e)=>{const d=e.dem;lands[e.id]??=Promise.all([fetch(d.list).then
 async function stage(e){for(const m of [G,H])m?.setTerrain(null);
  clear(G);if(H)clear(H);$('#wkey').hidden=true;pop?.remove();
  if(e.images){under();await ready(H);if(cur!==e)return;const im=e.images;photo(H,'main',im.pre,im.corners);photo(G,'main',im.post,im.corners);
-  (e.spots||[]).forEach((s,i)=>{if(s.pre&&s.post&&s.corners){photo(H,'s'+i,s.pre,s.corners);photo(G,'s'+i,s.post,s.corners)}});
+  (e.spots||[]).forEach((s,i)=>{if(s.pre&&s.post&&s.corners){photo(H,'s'+i,s.pre,s.corners,(s.zoom||15)-1.5);photo(G,'s'+i,s.post,s.corners,(s.zoom||15)-1.5)}});
   $('#wB').textContent='Before, '+day(im.preDate).replace(/, 2026$/,'');$('#wA').textContent='After, '+day(im.postDate).replace(/, 2026$/,'');if(e.dem)for(const m of [G,H])relief(m,e);cut=.5}
  if(e.areas){const g=e.geo??=await fetch(e.areas).then(r=>r.json());if(cur!==e)return;const v=g.features.map(f=>+f.properties.value||0),max=Math.max(...v),b=box(g),tall=(b.getNorth()-b.getSouth())*111000*.32;
   const t=['/',['to-number',['get','value'],0],max],c=['interpolate',['linear'],t,0,'#6d6a55',.25,css('--sand'),1,css('--coral')];
@@ -58,7 +58,9 @@ const area=(p,at)=>{pop?.remove();const rows=typeof p.rows==='string'?JSON.parse
 function fly(o,quick){spin=false;G.stop();calm||quick?G.jumpTo(o):G.flyTo({duration:3200,...o})}
 function frame(e,quick){
  if(e.areas&&e.bounds){const c=G.cameraForBounds(e.bounds,{padding:phone()?30:70});fly({center:c.center,zoom:c.zoom-.15,pitch:50,bearing:-12},quick)}
- else if(e.images){const k=e.images.corners,c=G.cameraForBounds([k[3],k[1]],{padding:0});fly({center:e.center,zoom:Math.max(c.zoom,e.zoom||0),pitch:e.dem?58:0,bearing:e.dem?.bearing||0},quick)}
+ else if(e.images){const k=e.images.corners,c=G.cameraForBounds([k[3],k[1]],{padding:0});// Fill the screen with the photo rather than leaving bands beside it.
+  const m=y=>Math.log(Math.tan(Math.PI/4+y*Math.PI/360))*180/Math.PI,g=$('#globe'),fill=e.dem?0:Math.min(.8,Math.abs(Math.log2(g.clientWidth/(k[1][0]-k[3][0])/(g.clientHeight/(m(k[1][1])-m(k[3][1]))))));
+  fly({center:e.center,zoom:c.zoom+fill,pitch:e.dem?58:0,bearing:e.dem?.bearing||0},quick)}
  else fly({center:e.center,zoom:e.zoom||6,pitch:0,bearing:0},quick)}
 
 function list(){
@@ -75,9 +77,11 @@ function list(){
  ${now}
  <p class="src" style="margin-top:28px">A demonstration built from public data. It is not for use in a live emergency. Alerts: <a href="https://earthquake.usgs.gov/earthquakes/feed/">USGS</a> and <a href="https://data.humdata.org/dataset/gdacs-rss-information">GDACS</a>, CC BY. Globe: Natural Earth.</p>`}
 
+// "Homes destroyed, at least" with 240 reads better as "At least 240".
+const LEAD=/, (at least|more than|over)$/,least=f=>{const m=f.label.match(LEAD);return m?m[1][0].toUpperCase()+m[1].slice(1)+' '+f.value:f.value};
 function detail(e){const ids=[...new Set((e.claims||[]).map(c=>c.source))],n=id=>ids.indexOf(id)+1,rows=e.geo?e.geo.features.map(f=>f.properties).filter(p=>+p.value).sort((a,b)=>b.value-a.value):[];
  $('#panel').innerHTML=`<a class="home" href="#world">Back to the globe</a><h3>${esc(e.headline)}</h3><p>${esc(e.summary)}</p>
- ${e.facts?`<dl class="facts">${e.facts.map(f=>`<div><dt>${esc(f.label)}<br><span class="src">${[day(f.date),esc((e.docs?.[f.source]?.t||'').replace(/ \(our summary.*/,''))].filter(Boolean).join(', ')}</span></dt><dd>${esc(f.value)}</dd></div>`).join('')}</dl>`:''}
+ ${e.facts?`<dl class="facts">${e.facts.map(f=>`<div><dt>${esc(f.label.replace(LEAD,''))}<br><span class="src">${[day(f.date),esc((e.docs?.[f.source]?.t||'').replace(/ \(our summary.*/,''))].filter(Boolean).join(', ')}</span></dt><dd>${esc(least(f))}</dd></div>`).join('')}</dl>`:''}
  ${e.spots?.length?`<h2>Look closer</h2><div id="spots">${e.spots.map((s,i)=>`<button data-spot="${i}">${esc(s.name)}</button>`).join('')}</div><p id="note" class="src"></p>`:''}
  ${rows.length?`<h2>${esc(e.measure.label)}</h2>${rows.slice(0,10).map(p=>`<button class="war-row" data-area="${esc(p.name)}"><span>${esc(p.name)}</span><i style="--w:${p.value/rows[0].value*100}%"></i><b>${num(p.value)}</b></button>`).join('')}${rows.length>10?`<p class="src">The ten highest of ${rows.length}.</p>`:''}`:''}
  ${e.claims?.length?`<h2>Brief</h2><p class="src">Written by Cohere Command A+ from the sources below. Tap a number to see the passage behind each sentence.${Object.values(e.docs).some(d=>/our summary of its data/.test(d.t))?' Where the source is a table of figures, the passage is our summary of it.':''}</p><p>${e.claims.map((c,i)=>`${esc(c.text)} <button class="cite" data-claim="${i}" aria-expanded="false" aria-label="Source ${n(c.source)}">${n(c.source)}</button>`).join(' ')}</p><div class="proof" hidden></div>`:''}

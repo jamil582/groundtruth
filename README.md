@@ -13,7 +13,7 @@
 | 1. Map, timeline and evidence layers | Built |
 | 2. Cited incidents from images and reports, with Cohere Command A+, Embed 5 and Rerank 5 | Built |
 | Globe, three wars and live alerts | Built |
-| More 2026 disasters | In progress |
+| Four more 2026 disasters: Nepal, Colombia, France, Madagascar | Built |
 | 3. Decision desk: compare responses, approve or reject, keep a log | Not started |
 | 4. Public demo with measured accuracy | Not started |
 
@@ -40,6 +40,7 @@ The held-out cells were used twice while choosing between approaches, so the fir
 ## The globe
 
 - **Wars** are shown only through published displacement, damage and aid needs, by region. Every figure is dated and attributed. There are no troop positions, strike locations or incident points.
+- **Disasters** open on before and after satellite images, with close-ups and a cited brief. Rebuild them with `pipeline/events.py`, `pipeline/events_dem.py` and `pipeline/cohere/event_briefs.py`.
 - **Live alerts** come from USGS and GDACS. The page reads USGS directly where its host allows it, and otherwise shows a saved, dated copy. Refresh the copy with `python3 pipeline/live.py`.
 - `site/events/<id>.json` holds each disaster or war, and `site/world.js` draws it.
 
@@ -90,6 +91,9 @@ The Cohere scripts are in `pipeline/cohere` and read `COHERE_API_KEY`. They are 
 | Parish boundaries | [COD-AB Venezuela](https://data.humdata.org/dataset/cod-ab-ven) | CC BY-IGO |
 | Reports | [Wikipedia](https://en.wikipedia.org/wiki/2026_Venezuela_earthquakes) | CC BY-SA 4.0 |
 | Land heights | Copernicus DEM GLO-30, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved | Free use with attribution |
+| Nepal, Colombia, France and Madagascar images, © Vantor 2026 | [Vantor Open Data](https://vantor-opendata.s3.amazonaws.com/events/catalog.json) | CC BY-NC 4.0 |
+| Building data for Nepal, Pereira and Bordeaux | Microsoft AI for Good Lab, via HDX | CC BY 4.0 |
+| Figures for those four events | Wikipedia (CC BY-SA 4.0); short quotes from ADRC, World Bank, AP, UNICEF, UN Geneva and Feux de Forêt, read through a web fetch tool | As listed |
 | Sudan | IOM displacement (CC BY), IPC hunger analysis (CC BY), UNOSAT El Fasher damage (CC BY-SA), OCHA needs (CC BY-IGO) | As listed |
 | Ukraine | World Bank and partners' damage assessment (© World Bank, non-commercial use with attribution), OCHA plan (short quotes), OCHA needs (CC BY) | As listed |
 | Gaza | OCHA reports (short quotes), IPC hunger analysis (CC BY), UNOSAT damage (CC BY-SA) | As listed |
