@@ -1,0 +1,848 @@
+{
+ "model": "Cohere Command A+",
+ "questions": [
+  {
+   "id": "supplies",
+   "asof": "June 27",
+   "step": 1,
+   "q": "Which health centre should get the first supply truck?",
+   "aim": "Help the most patients soonest, with a truck that can get there.",
+   "pro": "still treating patients; many patients or injuries; patients who could not be treated; more supplies missing; access routes not blocked",
+   "con": "not treating patients; access routes blocked; fewer supplies missing than elsewhere; patient or injury numbers not given; power or water cut",
+   "options": [
+    {
+     "id": "h2",
+     "for": [
+      {
+       "text": "380 patients were being treated during the visit.",
+       "evidence": [
+        {
+         "record": "h2",
+         "quote": "380 patients were being treated during the visit."
+        }
+       ]
+      },
+      {
+       "text": "Access routes to the hospital were not blocked.",
+       "evidence": [
+        {
+         "record": "h2",
+         "quote": "Access routes were not blocked."
+        }
+       ]
+      }
+     ],
+     "against": [
+      {
+       "text": "Power was cut at the hospital.",
+       "evidence": [
+        {
+         "record": "h2",
+         "quote": "Power was cut."
+        }
+       ]
+      }
+     ],
+     "name": "Hospital José María Vargas",
+     "c": [
+      -66.92168,
+      10.60351
+     ],
+     "facts": {
+      "Treating patients": "Yes",
+      "Supplies missing": "16 of 29",
+      "Injury cases": "About 498",
+      "Access routes": "Not blocked"
+     }
+    },
+    {
+     "id": "h4",
+     "for": [
+      {
+       "text": "The centre was still able to treat patients.",
+       "evidence": [
+        {
+         "record": "h4",
+         "quote": "Still able to treat patients."
+        }
+       ]
+      },
+      {
+       "text": "About 310 injury cases were reported.",
+       "evidence": [
+        {
+         "record": "h4",
+         "quote": "About 310 injury cases were reported."
+        }
+       ]
+      }
+     ],
+     "against": [
+      {
+       "text": "Power was cut.",
+       "evidence": [
+        {
+         "record": "h4",
+         "quote": "Power was cut."
+        }
+       ]
+      },
+      {
+       "text": "Water was cut.",
+       "evidence": [
+        {
+         "record": "h4",
+         "quote": "Water was cut."
+        }
+       ]
+      }
+     ],
+     "name": "Pariata",
+     "c": [
+      -66.95173,
+      10.59385
+     ],
+     "facts": {
+      "Treating patients": "Yes",
+      "Supplies missing": "15 of 29",
+      "Injury cases": "About 310",
+      "Access routes": "Not blocked"
+     }
+    },
+    {
+     "id": "h3",
+     "for": [
+      {
+       "text": "Hospital Naval was still able to treat patients.",
+       "evidence": [
+        {
+         "record": "h3",
+         "quote": "Still able to treat patients."
+        }
+       ]
+      },
+      {
+       "text": "Hospital Naval reported about 176 injury cases.",
+       "evidence": [
+        {
+         "record": "h3",
+         "quote": "About 176 injury cases were reported."
+        }
+       ]
+      }
+     ],
+     "against": [
+      {
+       "text": "Access routes to Hospital Naval were blocked.",
+       "evidence": [
+        {
+         "record": "h3",
+         "quote": "Access routes were blocked."
+        }
+       ]
+      },
+      {
+       "text": "Power was cut at Hospital Naval.",
+       "evidence": [
+        {
+         "record": "h3",
+         "quote": "Power was cut."
+        }
+       ]
+      }
+     ],
+     "name": "Hospital Naval",
+     "c": [
+      -67.02928,
+      10.60151
+     ],
+     "facts": {
+      "Treating patients": "Yes",
+      "Supplies missing": "12 of 29",
+      "Injury cases": "About 176",
+      "Access routes": "Blocked"
+     }
+    }
+   ],
+   "recommended": "h2",
+   "why": [
+    {
+     "text": "Hospital José María Vargas had running water, while Pariata and Hospital Naval had water cut.",
+     "evidence": [
+      {
+       "record": "h2",
+       "quote": "Water was still running."
+      },
+      {
+       "record": "h4",
+       "quote": "Water was cut."
+      },
+      {
+       "record": "h3",
+       "quote": "Water was cut."
+      }
+     ]
+    }
+   ],
+   "trace": [
+    "Listed 5 health centre records",
+    "Read Pariata, Materno de Macuto, Ambulatorio La Guaira, Hospital Naval, Hospital José María Vargas"
+   ],
+   "runs": 10,
+   "picks": [
+    [
+     "Hospital José María Vargas",
+     10
+    ]
+   ]
+  },
+  {
+   "id": "roads",
+   "asof": "July 2",
+   "step": 3,
+   "q": "Which road report should a crew check first?",
+   "aim": "Restore the access that matters most for reaching health care and delivering aid.",
+   "pro": "a major blockage; marked on both dates; close to a health centre that is treating patients",
+   "con": "a minor blockage; size not given; marked on one date only; farther from a health centre",
+   "options": [
+    {
+     "id": "r3",
+     "for": [
+      {
+       "text": "Materno de Macuto health centre is 0.8 km from Macuto road 2 and still treats patients.",
+       "evidence": [
+        {
+         "record": "r3",
+         "quote": "The nearest health centre is Materno de Macuto, 0.8 km away in a straight line."
+        },
+        {
+         "record": "h5",
+         "quote": "Still able to treat patients."
+        }
+       ]
+      },
+      {
+       "text": "A possible major debris blockage was marked at Macuto road 2 on satellite images.",
+       "evidence": [
+        {
+         "record": "r3",
+         "quote": "Volunteers marked a possible major debris blockage here on satellite images."
+        }
+       ]
+      }
+     ],
+     "against": [],
+     "name": "Macuto road 2",
+     "c": [
+      -66.8983,
+      10.60422
+     ],
+     "facts": {
+      "Marked as": "Major, debris",
+      "Also marked June 29": "Yes",
+      "Nearest health centre": "Materno de Macuto, 0.8 km"
+     }
+    },
+    {
+     "id": "r5",
+     "for": [
+      {
+       "text": "Volunteers marked a possible major debris blockage on Macuto road 3.",
+       "evidence": [
+        {
+         "record": "r5",
+         "quote": "Volunteers marked a possible major debris blockage here on satellite images."
+        }
+       ]
+      },
+      {
+       "text": "Materno de Macuto health centre, 1.2 km away, was still able to treat patients.",
+       "evidence": [
+        {
+         "record": "r5",
+         "quote": "The nearest health centre is Materno de Macuto, 1.2 km away in a straight line."
+        },
+        {
+         "record": "h5",
+         "quote": "Still able to treat patients."
+        }
+       ]
+      }
+     ],
+     "against": [],
+     "name": "Macuto road 3",
+     "c": [
+      -66.90233,
+      10.60309
+     ],
+     "facts": {
+      "Marked as": "Major, debris",
+      "Also marked June 29": "Yes",
+      "Nearest health centre": "Materno de Macuto, 1.2 km"
+     }
+    },
+    {
+     "id": "r4",
+     "for": [
+      {
+       "text": "Las Colinas was marked as a possible blockage on both July 1 and June 29.",
+       "evidence": [
+        {
+         "record": "r4",
+         "quote": "Volunteers marked a possible minor debris blockage here on satellite images."
+        },
+        {
+         "record": "r4",
+         "quote": "A possible blockage was also marked here on June 29."
+        }
+       ]
+      },
+      {
+       "text": "Las Colinas is 0.5 km from Hospital Naval, which was still able to treat patients.",
+       "evidence": [
+        {
+         "record": "r4",
+         "quote": "The nearest health centre is Hospital Naval, 0.5 km away in a straight line."
+        },
+        {
+         "record": "h3",
+         "quote": "Still able to treat patients."
+        }
+       ]
+      }
+     ],
+     "against": [
+      {
+       "text": "Volunteers marked a possible minor debris blockage at Las Colinas, and it was not verified on the ground.",
+       "evidence": [
+        {
+         "record": "r4",
+         "quote": "Volunteers marked a possible minor debris blockage here on satellite images."
+        },
+        {
+         "record": "r4",
+         "quote": "It was not verified on the ground."
+        }
+       ]
+      }
+     ],
+     "name": "Las Colinas",
+     "c": [
+      -67.03372,
+      10.60105
+     ],
+     "facts": {
+      "Marked as": "Minor, debris",
+      "Also marked June 29": "Yes",
+      "Nearest health centre": "Hospital Naval, 0.5 km"
+     }
+    }
+   ],
+   "recommended": "r3",
+   "why": [
+    {
+     "text": "Macuto road 2 was marked as a possible major blockage, while Macuto road 3 also major and Las Colinas minor.",
+     "evidence": [
+      {
+       "record": "r3",
+       "quote": "Volunteers marked a possible major debris blockage here on satellite images."
+      },
+      {
+       "record": "r5",
+       "quote": "Volunteers marked a possible major debris blockage here on satellite images."
+      },
+      {
+       "record": "r4",
+       "quote": "Volunteers marked a possible minor debris blockage here on satellite images."
+      }
+     ]
+    }
+   ],
+   "trace": [
+    "Listed 5 road report records",
+    "Read Macuto road 2, Las Colinas, Macuto road 3, El Teleférico, Macuto road 1",
+    "Listed 5 health centre records",
+    "Read Ambulatorio La Guaira, Hospital Naval, Hospital José María Vargas, Materno de Macuto, Pariata",
+    "Measured Macuto road 2 to Materno de Macuto: 0.8 km",
+    "Measured Las Colinas to Hospital Naval: 0.5 km",
+    "Measured Macuto road 3 to Materno de Macuto: 1.2 km",
+    "Measured El Teleférico to Materno de Macuto: 0.8 km",
+    "Measured Macuto road 1 to Materno de Macuto: 1.3 km"
+   ],
+   "runs": 10,
+   "picks": [
+    [
+     "Macuto road 2",
+     10
+    ]
+   ]
+  },
+  {
+   "id": "water",
+   "asof": "July 4",
+   "step": 3,
+   "q": "Which parish should get the first safe water delivery?",
+   "aim": "Reach the people with the greatest need for water, in a place trucks can get to.",
+   "pro": "safe water named as the first need; severely affected; many people displaced; electricity not enough; can be reached",
+   "con": "safe water ranked lower or tied with another need; rated only moderately affected; about 25% or fewer displaced; hard to reach; only 2 or 3 people interviewed",
+   "options": [
+    {
+     "id": "p05",
+     "for": [
+      {
+       "text": "Safe water was identified as the first need in El Junko parish.",
+       "evidence": [
+        {
+         "record": "p05",
+         "quote": "First need: safe water."
+        }
+       ]
+      },
+      {
+       "text": "The parish was rated extremely severely affected by interviewees.",
+       "evidence": [
+        {
+         "record": "p05",
+         "quote": "They rated the parish extremely severely affected."
+        }
+       ]
+      }
+     ],
+     "against": [
+      {
+       "text": "Only two people were interviewed in El Junko parish.",
+       "evidence": [
+        {
+         "record": "p05",
+         "quote": "2 people interviewed."
+        }
+       ]
+      },
+      {
+       "text": "About 25% of people were displaced inside El Junko parish.",
+       "evidence": [
+        {
+         "record": "p05",
+         "quote": "People displaced inside the parish: a few, about 25%."
+        }
+       ]
+      }
+     ],
+     "name": "El Junko parish",
+     "c": [
+      -67.0791,
+      10.4824
+     ],
+     "facts": {
+      "Safe water is": "First need",
+      "How badly affected": "Extremely severely",
+      "Could be reached": "Unclear",
+      "People interviewed": "2"
+     }
+    },
+    {
+     "id": "p06",
+     "for": [
+      {
+       "text": "Safe water was the first need in La Guaira parish.",
+       "evidence": [
+        {
+         "record": "p06",
+         "quote": "First need: safe water."
+        }
+       ]
+      },
+      {
+       "text": "La Guaira parish could be reached.",
+       "evidence": [
+        {
+         "record": "p06",
+         "quote": "The parish could be reached."
+        }
+       ]
+      }
+     ],
+     "against": [
+      {
+       "text": "About 25% of people had left the parish.",
+       "evidence": [
+        {
+         "record": "p06",
+         "quote": "People had left the parish: a few, about 25%."
+        }
+       ]
+      },
+      {
+       "text": "The parish was rated as moderately affected.",
+       "evidence": [
+        {
+         "record": "p06",
+         "quote": "They rated the parish moderately affected."
+        }
+       ]
+      }
+     ],
+     "name": "La Guaira parish",
+     "c": [
+      -66.9251,
+      10.5843
+     ],
+     "facts": {
+      "Safe water is": "First need",
+      "How badly affected": "Moderately",
+      "Could be reached": "Yes",
+      "People interviewed": "4"
+     }
+    },
+    {
+     "id": "p09",
+     "for": [
+      {
+       "text": "Safe water was identified as the first need in Naiguatá parish.",
+       "evidence": [
+        {
+         "record": "p09",
+         "quote": "First need: safe water."
+        }
+       ]
+      }
+     ],
+     "against": [
+      {
+       "text": "The parish was rated as moderately affected.",
+       "evidence": [
+        {
+         "record": "p09",
+         "quote": "They rated the parish moderately affected."
+        }
+       ]
+      },
+      {
+       "text": "Three people were interviewed in the parish.",
+       "evidence": [
+        {
+         "record": "p09",
+         "quote": "3 people interviewed."
+        }
+       ]
+      }
+     ],
+     "name": "Naiguatá parish",
+     "c": [
+      -66.662,
+      10.5833
+     ],
+     "facts": {
+      "Safe water is": "First need",
+      "How badly affected": "Moderately",
+      "Could be reached": "Yes",
+      "People interviewed": "3"
+     }
+    }
+   ],
+   "recommended": "p05",
+   "why": [
+    {
+     "text": "El Junko had insufficient electricity, while La Guaira and Naiguatá had enough electricity.",
+     "evidence": [
+      {
+       "record": "p05",
+       "quote": "On power, electricity was not enough, 1 to 7 hours a day."
+      },
+      {
+       "record": "p06",
+       "quote": "On power, electricity was enough, 12 or more hours a day."
+      },
+      {
+       "record": "p09",
+       "quote": "On power, electricity was enough, 12 or more hours a day."
+      }
+     ]
+    },
+    {
+     "text": "El Junko parish was rated extremely severely affected, while La Guaira and Naiguatá parishes were rated moderately affected.",
+     "evidence": [
+      {
+       "record": "p05",
+       "quote": "They rated the parish extremely severely affected."
+      },
+      {
+       "record": "p06",
+       "quote": "They rated the parish moderately affected."
+      },
+      {
+       "record": "p09",
+       "quote": "They rated the parish moderately affected."
+      }
+     ]
+    }
+   ],
+   "trace": [
+    "Listed 11 parish records",
+    "Read Carayaca parish, La Guaira parish, Macuto parish, Caraballeda parish, Carlos Soublette parish, El Junko parish, Maiquetía parish, Caruao parish, Naiguatá parish, Urimare parish, Catia La Mar parish"
+   ],
+   "runs": 10,
+   "picks": [
+    [
+     "El Junko parish",
+     5
+    ],
+    [
+     "La Guaira parish",
+     2
+    ],
+    [
+     "Carlos Soublette parish",
+     1
+    ],
+    [
+     "Naiguatá parish",
+     1
+    ],
+    [
+     "Catia La Mar parish",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "survey",
+   "asof": "July 14",
+   "step": 4,
+   "q": "Which place should a ground team survey first?",
+   "aim": "Find damage that may have been missed in the satellite checks.",
+   "pro": "many strong signals that volunteers did not confirm; many flagged areas left unconfirmed; no clear image from before",
+   "con": "few strong signals left unconfirmed; much of the damage already confirmed; a clear image from before is available",
+   "options": [
+    {
+     "id": "s7",
+     "for": [
+      {
+       "text": "71 of 88 flagged areas in Playa Grande remain unconfirmed by volunteers.",
+       "evidence": [
+        {
+         "record": "s7",
+         "quote": "Volunteers confirmed damage in 17 of the 88 areas that AI models flagged here, leaving 71 not confirmed."
+        }
+       ]
+      },
+      {
+       "text": "11 cells in Playa Grande were among the strongest damage signals but remained unconfirmed.",
+       "evidence": [
+        {
+         "record": "s7",
+         "quote": "11 cells here ranked among the 200 strongest damage signals on the coast, but volunteers did not confirm damage there."
+        }
+       ]
+      }
+     ],
+     "against": [
+      {
+       "text": "A clear image from before the earthquakes was available for Playa Grande.",
+       "evidence": [
+        {
+         "record": "s7",
+         "quote": "A clear image from before the earthquakes is available here."
+        }
+       ]
+      }
+     ],
+     "name": "Playa Grande",
+     "c": [
+      -67.013,
+      10.61
+     ],
+     "facts": {
+      "Strong signals to check": "11",
+      "Confirmed damage": "17 of 88 areas",
+      "Before image": "Yes"
+     }
+    },
+    {
+     "id": "s8",
+     "for": [
+      {
+       "text": "Volunteers confirmed damage in only 15 of 132 flagged areas, leaving 117 unconfirmed.",
+       "evidence": [
+        {
+         "record": "s8",
+         "quote": "Volunteers confirmed damage in 15 of the 132 areas that AI models flagged here, leaving 117 not confirmed."
+        }
+       ]
+      },
+      {
+       "text": "Two cells ranked among the 200 strongest signals, but volunteers did not confirm damage.",
+       "evidence": [
+        {
+         "record": "s8",
+         "quote": "2 cells here ranked among the 200 strongest damage signals on the coast, but volunteers did not confirm damage there."
+        }
+       ]
+      }
+     ],
+     "against": [
+      {
+       "text": "A clear image from before the earthquakes is available here.",
+       "evidence": [
+        {
+         "record": "s8",
+         "quote": "A clear image from before the earthquakes is available here."
+        }
+       ]
+      }
+     ],
+     "name": "La Atlántida",
+     "c": [
+      -67.03,
+      10.608
+     ],
+     "facts": {
+      "Strong signals to check": "2",
+      "Confirmed damage": "15 of 132 areas",
+      "Before image": "Yes"
+     }
+    },
+    {
+     "id": "s3",
+     "for": [
+      {
+       "text": "Two Los Corales cells ranked among the 200 strongest coast damage signals, but volunteers did not confirm them.",
+       "evidence": [
+        {
+         "record": "s3",
+         "quote": "2 cells here ranked among the 200 strongest damage signals on the coast, but volunteers did not confirm damage there."
+        }
+       ]
+      },
+      {
+       "text": "Volunteers confirmed damage in only 39 of 86 flagged Los Corales areas, leaving 47 unconfirmed.",
+       "evidence": [
+        {
+         "record": "s3",
+         "quote": "Volunteers confirmed damage in 39 of the 86 areas that AI models flagged here, leaving 47 not confirmed."
+        }
+       ]
+      }
+     ],
+     "against": [],
+     "name": "Los Corales",
+     "c": [
+      -66.8553,
+      10.6172
+     ],
+     "facts": {
+      "Strong signals to check": "2",
+      "Confirmed damage": "39 of 86 areas",
+      "Before image": "No"
+     }
+    }
+   ],
+   "recommended": "s7",
+   "why": [
+    {
+     "text": "Playa Grande had 11 strong signals not confirmed, more than La Atlántida’s 2 and Los Corales’ 2.",
+     "evidence": [
+      {
+       "record": "s7",
+       "quote": "11 cells here ranked among the 200 strongest damage signals on the coast, but volunteers did not confirm damage there."
+      },
+      {
+       "record": "s8",
+       "quote": "2 cells here ranked among the 200 strongest damage signals on the coast, but volunteers did not confirm damage there."
+      },
+      {
+       "record": "s3",
+       "quote": "2 cells here ranked among the 200 strongest damage signals on the coast, but volunteers did not confirm damage there."
+      }
+     ]
+    }
+   ],
+   "trace": [
+    "Listed 8 place records",
+    "Read Urbanización José María Vargas, Macuto and El Cojo, La Guaira old town and port, Caraballeda marina, Los Corales, Playa Grande, La Atlántida, Urbanización Caribe"
+   ],
+   "runs": 10,
+   "picks": [
+    [
+     "Playa Grande",
+     6
+    ],
+    [
+     "La Atlántida",
+     2
+    ],
+    [
+     "Los Corales",
+     2
+    ]
+   ]
+  }
+ ],
+ "docs": {
+  "h2": {
+   "t": "Hospital José María Vargas, June 25",
+   "x": "Still able to treat patients. The emergency area was open. 380 patients were being treated during the visit. Of 29 medicines and supplies checked, 16 were missing, 13 were partly in stock and none were fully in stock. About 498 injury cases were reported. Some patients could not be treated, about 40. Power was cut. Water was still running. Access routes were not blocked. It had no ambulance. Cold storage was working.",
+   "u": "https://data.humdata.org/dataset/venezuela-earthquake-rapid-assessment-of-health-facilities"
+  },
+  "h4": {
+   "t": "Pariata, June 25",
+   "x": "Still able to treat patients. The emergency area was open. Of 29 medicines and supplies checked, 15 were missing, 14 were partly in stock and none were fully in stock. About 310 injury cases were reported. Some patients could not be treated. Power was cut. Water was cut. Access routes were not blocked. It had no ambulance. Cold storage was not working.",
+   "u": "https://data.humdata.org/dataset/venezuela-earthquake-rapid-assessment-of-health-facilities"
+  },
+  "h3": {
+   "t": "Hospital Naval, June 25",
+   "x": "Still able to treat patients. The emergency area was open. Of 29 medicines and supplies checked, 12 were missing, 17 were partly in stock and none were fully in stock. About 176 injury cases were reported. Some patients could not be treated. Power was cut. Water was cut. Access routes were blocked. It had no ambulance. Cold storage was working.",
+   "u": "https://data.humdata.org/dataset/venezuela-earthquake-rapid-assessment-of-health-facilities"
+  },
+  "r3": {
+   "t": "Macuto road 2, July 1",
+   "x": "Volunteers marked a possible major debris blockage here on satellite images. It was not verified on the ground. A possible blockage was also marked here on June 29. The nearest health centre is Materno de Macuto, 0.8 km away in a straight line.",
+   "u": "https://data.humdata.org/dataset/venezuela-earthquake-road-blockages"
+  },
+  "h5": {
+   "t": "Materno de Macuto, June 25",
+   "x": "Still able to treat patients. The emergency area was open. Patients were being treated in the car park. Of 29 medicines and supplies checked, 11 were missing, 18 were partly in stock and none were fully in stock. Some patients could not be treated. Power was cut. Water was cut. Access routes were blocked. It had ambulances. Cold storage was working.",
+   "u": "https://data.humdata.org/dataset/venezuela-earthquake-rapid-assessment-of-health-facilities"
+  },
+  "r5": {
+   "t": "Macuto road 3, July 1",
+   "x": "Volunteers marked a possible major debris blockage here on satellite images. It was not verified on the ground. A possible blockage was also marked here on June 29. The nearest health centre is Materno de Macuto, 1.2 km away in a straight line.",
+   "u": "https://data.humdata.org/dataset/venezuela-earthquake-road-blockages"
+  },
+  "r4": {
+   "t": "Las Colinas, July 1",
+   "x": "Volunteers marked a possible minor debris blockage here on satellite images. It was not verified on the ground. A possible blockage was also marked here on June 29. The nearest health centre is Hospital Naval, 0.5 km away in a straight line.",
+   "u": "https://data.humdata.org/dataset/venezuela-earthquake-road-blockages"
+  },
+  "p05": {
+   "t": "El Junko parish, July 1 to 3",
+   "x": "2 people interviewed. They rated the parish extremely severely affected. First need: safe water. Second: mental health support or shelter. Third: food. The parish was described differently by each person when asked if it could be reached. On power, electricity was not enough, 1 to 7 hours a day. People had left the parish: about half. People displaced inside the parish: a few, about 25%.",
+   "u": "https://data.humdata.org/dataset/venezuela-earthquakes-rapid-needs-assessment-rna"
+  },
+  "p06": {
+   "t": "La Guaira parish, July 1 to 3",
+   "x": "4 people interviewed. They rated the parish moderately affected. First need: safe water. Second: food. Third: health care. The parish could be reached. On power, electricity was enough, 12 or more hours a day. People had left the parish: a few, about 25%. People displaced inside the parish: a few, about 25%.",
+   "u": "https://data.humdata.org/dataset/venezuela-earthquakes-rapid-needs-assessment-rna"
+  },
+  "p09": {
+   "t": "Naiguatá parish, July 1 to 3",
+   "x": "3 people interviewed. They rated the parish moderately affected. First need: safe water. Second: sanitation and hygiene. Third: health care. The parish could be reached. On power, electricity was enough, 12 or more hours a day. People displaced inside the parish: a few, about 25%.",
+   "u": "https://data.humdata.org/dataset/venezuela-earthquakes-rapid-needs-assessment-rna"
+  },
+  "s7": {
+   "t": "Playa Grande, July 13",
+   "x": "Volunteers confirmed damage in 17 of the 88 areas that AI models flagged here, leaving 71 not confirmed. 11 cells here ranked among the 200 strongest damage signals on the coast, but volunteers did not confirm damage there. A clear image from before the earthquakes is available here. It is in Urimare parish.",
+   "u": "https://huggingface.co/datasets/hotosm/venezuela_eq_2026"
+  },
+  "s8": {
+   "t": "La Atlántida, July 13",
+   "x": "Volunteers confirmed damage in 15 of the 132 areas that AI models flagged here, leaving 117 not confirmed. 2 cells here ranked among the 200 strongest damage signals on the coast, but volunteers did not confirm damage there. A clear image from before the earthquakes is available here. It is in Urimare parish.",
+   "u": "https://huggingface.co/datasets/hotosm/venezuela_eq_2026"
+  },
+  "s3": {
+   "t": "Los Corales, July 13",
+   "x": "Volunteers confirmed damage in 39 of the 86 areas that AI models flagged here, leaving 47 not confirmed. 2 cells here ranked among the 200 strongest damage signals on the coast, but volunteers did not confirm damage there. No clear image from before the earthquakes is available here. It is in Caraballeda parish.",
+   "u": "https://huggingface.co/datasets/hotosm/venezuela_eq_2026"
+  }
+ }
+}

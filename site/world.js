@@ -101,7 +101,7 @@ $('#panel').onclick=ev=>{const t=ev.target.closest('button');if(!t)return;const 
  else if(d.area){const f=cur.geo.features.find(f=>f.properties.name===d.area);area(f.properties,box({features:[f]}).getCenter())}};
 
 function show(){marks.forEach(m=>cur?m.remove():m.addTo(G));G.setLayoutProperty('live','visibility',cur?'none':'visible')}
-async function route(first){const h=location.hash.slice(1),ven=VEN.includes(h);if(!first&&$('#ven').hidden===ven)scrollTo(0,0);
+async function route(first){const h=location.hash.slice(1),ven=VEN.includes(h)||h.startsWith('desk');if(!first&&$('#ven').hidden===ven)scrollTo(0,0);
  if(!first&&!ven){scrollTo(0,0);$('#world aside').scrollTop=0}
  $('#world').hidden=ven;$('#ven').hidden=!ven;
  if(ven){document.title='Groundtruth, Venezuela';if(!started){started=true;startVenezuela()}else window.showVenezuela?.(h==='venezuela'||h==='coast'?null:h);return}

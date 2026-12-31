@@ -123,7 +123,13 @@ Promise.all([...['areas','roads','health','needs','quakes','sites','places','bri
  data.sites.forEach(p=>pin(p.c,'site',p.name,'',()=>location.hash=p.id).addTo(B));
  for(const m of [A,B])data.places.forEach(p=>{const d=document.createElement('div');d.className='pl '+p.k;d.textContent=p.n;new maplibregl.Marker({element:d,offset:p.k==='suburb'?[0,0]:[0,-46]}).setLngLat(p.c).addTo(m);d.removeAttribute('role');d.removeAttribute('tabindex');d.removeAttribute('aria-label')});
  {const d=document.createElement('div');d.className='pl gap';d.textContent='No open before image of Macuto';new maplibregl.Marker({element:d}).setLngLat([-66.886,10.59]).addTo(A);d.removeAttribute('role');d.removeAttribute('tabindex');d.removeAttribute('aria-label')}
- near();go(route(),true);if(!site)tilt(true,true)}).catch(e=>{$('#load').hidden=false;$('#load').textContent='The map could not load. Reload the page to try again.';console.error(e)});
+ near();go(route(),true);if(!site)tilt(true,true);
+ GTDesk.start({map:i=>STEPS[i].img?B:A,step:i=>{step=i;site=null;cut=.04;draw()},whole:()=>view(),resize:()=>{A.resize();B.resize()},
+  fly:c=>B[calm?'jumpTo':'flyTo']({center:c,zoom:15.4,pitch:deep?55:0,duration:1800}),
+  frame:b=>{const wide=b.getEast()-b.getWest()>.2;for(const m of [A,B]){m.stop();m.setTerrain(null);m.setMinZoom(wide?8.5:10);m.setMaxBounds(wide?[[-67.7,10.1],[-66.2,11.1]]:[[-67.22,10.42],[-66.65,10.79]]);if(deep&&!wide)m.setTerrain({source:'dem',exaggeration:1.4})}B.fitBounds(b,{padding:innerWidth<860?{top:90,bottom:110,left:60,right:90}:{top:130,bottom:150,left:110,right:170},maxZoom:14.6,pitch:deep&&!wide?48:0,bearing:0,duration:calm?0:2200})},
+  free:()=>{for(const m of [A,B]){m.stop();m.setTerrain(null);m.setMinZoom(10);m.setMaxBounds([[-67.22,10.42],[-66.65,10.79]]);if(deep)m.setTerrain({source:'dem',exaggeration:1.4})}}})
+  .then(()=>desk(location.hash.slice(1))).catch(e=>console.error(e))}).catch(e=>{$('#load').hidden=false;$('#load').textContent='The map could not load. Reload the page to try again.';console.error(e)});
 new ResizeObserver(()=>{if(data.sites)split()}).observe($('#stage'));
- window.showVenezuela=id=>{if(!data.sites||!B.getSource("signal"))return;A.resize();B.resize();go(id)};
+ const desk=h=>h?.startsWith('desk')&&GTDesk.open(h.slice(5));
+ window.showVenezuela=id=>{if(!data.sites||!B.getSource("signal"))return;if(id?.startsWith('desk')){A.resize();B.resize();site=null;ring?.remove();draw();return desk(id)}GTDesk.close();A.resize();B.resize();go(id)};
 };

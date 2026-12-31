@@ -14,8 +14,8 @@
 | 2. Cited incidents from images and reports, with Cohere Command A+, Embed 5 and Rerank 5 | Built |
 | Globe, three wars and live alerts | Built |
 | Four more 2026 disasters: Nepal, Colombia, France, Madagascar | Built |
-| 3. Decision desk: compare responses, approve or reject, keep a log | Not started |
-| 4. Public demo with measured accuracy | Not started |
+| 3. Decision desk: compare responses, approve or reject, keep a log | Built |
+| 4. Public demo and walkthrough video | Not started |
 
 ## How Cohere's models are used
 
@@ -23,7 +23,7 @@
 |---|---|
 | Embed 5 Pro | Turns each satellite image cell into a vector. A logistic regression trained on volunteers' checks scores 3,443 cells for damage. Also finds candidate reports for each place. |
 | Rerank 5 Pro | Orders those reports by how much they are about the place. |
-| Command A+ | Describes before and after images, and writes a short brief for each of eight places. |
+| Command A+ | Describes before and after images, and writes a short brief for each of eight places. Runs the decision desk's agent, with tools. |
 
 Every sentence in a brief carries a quote. Code rejects an answer if the quote or any number is not in its source, and a second Command A+ pass checks that the source supports the sentence. Mistakes can still get through. One claim was removed on review.
 
@@ -36,6 +36,25 @@ Every sentence in a brief carries a quote. Code rejects an answer if the quote o
 | Embed 5 classifier, all 3,443 cells, trained only on cells 200 m or more away | AUC 0.81; 85 of the strongest 100 and 134 of the strongest 200 were confirmed; 13% overall |
 
 The held-out cells were used twice while choosing between approaches, so the first row may be slightly optimistic. "Not confirmed" doesn't prove there was no damage, and some volunteer checks look wrong.
+
+## The decision desk
+
+Four questions from the weeks after the earthquakes. For each one, an agent looks up records with tools, compares three options and recommends one. A person approves or rejects every option, and must give a reason to approve something other than the agent's pick. Each choice is added to a log that can be downloaded.
+
+- The agent sees only records dated on or before the question's date.
+- Each sentence points to numbered sentences in a record, so quotes are exact. Code checks the numbers. Command A+ then checks that the words support the sentence and that the fact belongs on its side.
+- Each question was asked ten times with the options in a different order. The page shows how often the picks agreed, and says so when the agent is split.
+
+| Question | Picks in ten tries |
+|---|---|
+| Which health centre should get the first supply truck? (June 27) | Hospital José María Vargas 10 |
+| Which road report should a crew check first? (July 2) | Macuto road 2 10 |
+| Which parish should get the first safe water delivery? (July 4) | El Junko parish 5, La Guaira parish 2, Carlos Soublette parish 1, Naiguatá parish 1, Catia La Mar parish 1 |
+| Which place should a ground team survey first? (July 14) | Playa Grande 6, La Atlántida 2, Los Corales 2 |
+
+Agreement shows how steady the agent is, not whether it is right. What counts for and against each option was written for this demonstration and is shown on the page.
+
+Rebuild it with `pipeline/desk.py`, then `pipeline/cohere/decide.py`. The log is kept in the browser. When the page is hosted on claude.ai, it is also kept in the viewer's private storage.
 
 ## The globe
 
