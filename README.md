@@ -2,7 +2,7 @@
 
 **A disaster-response map of the La Guaira coast in Venezuela, after the magnitude 7.2 and 7.5 earthquakes of June 24, 2026.** Drag between before and after satellite images, and step through what was known on each date.
 
-![Before and after images of Urbanización Caribe](docs/map.jpg)
+![Damage signals in 3D along the coast](docs/map-3d.jpg)
 
 > This is a demonstration built from public data on a past event. It is not for use in a live emergency.
 
@@ -11,11 +11,29 @@
 | Step | State |
 |---|---|
 | 1. Map, timeline and evidence layers | Built |
-| 2. Cited incidents from images and reports, with Cohere Command A+, Embed 5 and Rerank 5 | Not started |
+| 2. Cited incidents from images and reports, with Cohere Command A+, Embed 5 and Rerank 5 | Built |
 | 3. Decision desk: compare responses, approve or reject, keep a log | Not started |
 | 4. Public demo with measured accuracy | Not started |
 
-No Cohere model is used yet.
+## How Cohere's models are used
+
+| Model | Job |
+|---|---|
+| Embed 5 Pro | Turns each satellite image cell into a vector. A logistic regression trained on volunteers' checks scores 3,443 cells for damage. Also finds candidate reports for each place. |
+| Rerank 5 Pro | Orders those reports by how much they are about the place. |
+| Command A+ | Describes before and after images, and writes a short brief for each of eight places. |
+
+Every sentence in a brief carries a quote. Code rejects an answer if the quote or any number is not in its source, and a second Command A+ pass checks that the source supports the sentence. Mistakes can still get through. One claim was removed on review.
+
+### Measured against volunteers
+
+| Test | Result |
+|---|---|
+| Embed 5 classifier, 260 held-out clear-cut cells (half damaged) | 78% agreement, AUC 0.886 (95% interval 0.847 to 0.924), precision 0.76, recall 0.82 |
+| Command A+ with no training, same cells | 70% agreement, AUC 0.734 |
+| Embed 5 classifier, all 3,443 cells, trained only on cells 200 m or more away | AUC 0.81; 85 of the strongest 100 and 134 of the strongest 200 were confirmed; 13% overall |
+
+The held-out cells were used twice while choosing between approaches, so the first row may be slightly optimistic. "Not confirmed" doesn't prove there was no damage, and some volunteer checks look wrong.
 
 ## What the map shows
 
@@ -40,7 +58,10 @@ bash pipeline/fetch.sh
 venv/bin/python pipeline/osm.py    # place names
 venv/bin/python pipeline/data.py   # map data
 venv/bin/python pipeline/img.py    # satellite images
+venv/bin/python pipeline/dem.py site  # land heights, needs the Copernicus tiles in raw/dem
 ```
+
+The Cohere scripts are in `pipeline/cohere` and read `COHERE_API_KEY`. They are the working scripts behind the published numbers, kept for reference; they expect to run from one folder, in this order: `cells`, `emb`, `clf`, `final`, `allpost`, `full`, `allscore`, `corpus`, `match`, `incidents`, `export`.
 
 ## Limits
 
@@ -59,6 +80,8 @@ venv/bin/python pipeline/img.py    # satellite images
 | Health centres | [Project HOPE](https://data.humdata.org/dataset/venezuela-earthquake-rapid-assessment-of-health-facilities) | CC BY |
 | Needs | [REACH Initiative](https://data.humdata.org/dataset/venezuela-earthquakes-rapid-needs-assessment-rna) | CC BY |
 | Parish boundaries | [COD-AB Venezuela](https://data.humdata.org/dataset/cod-ab-ven) | CC BY-IGO |
+| Reports | [Wikipedia](https://en.wikipedia.org/wiki/2026_Venezuela_earthquakes) | CC BY-SA 4.0 |
+| Land heights | Copernicus DEM GLO-30, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved | Free use with attribution |
 | Earthquakes | [USGS](https://earthquake.usgs.gov/) | Public domain |
 | Place names | © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, via OpenFreeMap | ODbL |
 

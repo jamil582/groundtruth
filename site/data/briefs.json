@@ -1,0 +1,829 @@
+[
+{
+"id": "caribe",
+"lines": [
+{
+"k": "damage",
+"claims": [
+{
+"text": "Urbanización Caribe had damage in 29 of 52 checked cells.",
+"source": "cells",
+"quote": "52 cells about 50 metres wide were checked. Volunteers confirmed damage in 29 of them."
+},
+{
+"text": "In one cell, rubble and bare soil filled the area with no roofs.",
+"source": "img1",
+"quote": "Rough rubble and bare soil fill the hexagon; no roofs or structures remain."
+},
+{
+"text": "La Guaira state saw dozens of buildings collapsed or partially collapsed.",
+"source": "R24",
+"quote": "Images on social media showed dozens of buildings collapsed completely or partially."
+}
+]
+},
+{
+"k": "access",
+"claims": [
+{
+"text": "No road blockages were observed within 1.5 km of Urbanización Caribe on June 29 and August 15.",
+"source": "road0",
+"quote": "Volunteers marked no road blockage within 1.5 km of this place on either date."
+},
+{
+"text": "The lack of observed blockages does not confirm the roads were open.",
+"source": "road0",
+"quote": "That does not prove the roads were open."
+}
+]
+},
+{
+"k": "people",
+"claims": [
+{
+"text": "The top three needs in Caraballeda parish were search and rescue, shelter, and family tracing and reunification.",
+"source": "needs",
+"quote": "Priority needs, in order: Search and rescue; Shelter; Family tracing and reunification."
+},
+{
+"text": "The nearest assessed health centre was Materno de Macuto, located 5.8 km away in a straight line.",
+"source": "health",
+"quote": "The nearest assessed health centre is Materno de Macuto, 5.8 km away in a straight line."
+},
+{
+"text": "The health centre had 18 items partly stocked, 11 missing, and none fully stocked.",
+"source": "health",
+"quote": "Of 29 medicines and supplies checked, 11 were missing and 18 partly in stock. None were fully in stock."
+}
+]
+}
+],
+"check": [
+[
+-66.83902,
+10.61477
+],
+[
+-66.83897,
+10.61559
+],
+[
+-66.84141,
+10.6127
+],
+[
+-66.84094,
+10.61406
+],
+[
+-66.84122,
+10.61555
+]
+],
+"docs": {
+"cells": {
+"t": "Damage checks from satellite images, June 29",
+"x": "Urbanización Caribe: 52 cells about 50 metres wide were checked. Volunteers confirmed damage in 29 of them."
+},
+"img1": {
+"t": "Image note, cell 1",
+"x": "Rough rubble and bare soil fill the hexagon; no roofs or structures remain. Volunteers marking damage here: 6 of 8.",
+"c": [
+-66.83979,
+10.61449
+]
+},
+"road0": {
+"t": "Road reports, June 29 and August 15",
+"x": "Volunteers marked no road blockage within 1.5 km of this place on either date. That does not prove the roads were open."
+},
+"needs": {
+"t": "Needs in Caraballeda parish, July 1 to 3",
+"x": "3 people interviewed rated the parish extremely severely affected. Priority needs, in order: Search and rescue; Shelter; Family tracing and reunification."
+},
+"health": {
+"t": "Materno de Macuto, supplies",
+"x": "The nearest assessed health centre is Materno de Macuto, 5.8 km away in a straight line. Of 29 medicines and supplies checked, 11 were missing and 18 partly in stock. None were fully in stock."
+},
+"R24": {
+"t": "Wikipedia: La Guaira",
+"x": "Images on social media showed dozens of buildings collapsed completely or partially. Those that remained standing sustained collapsed walls and shattered columns. Telecommunication services in the city were disabled. Video from a helicopter also showed many buildings flattened in the Playa Grande, Tanaguarenas and Los Corales neighbourhoods.",
+"u": "https://en.wikipedia.org/wiki/2026_Venezuela_earthquakes"
+}
+}
+},
+{
+"id": "caraballeda",
+"lines": [
+{
+"k": "damage",
+"claims": [
+{
+"text": "Volunteers confirmed damage in 37 of 79 checked cells at Caraballeda marina.",
+"source": "cells",
+"quote": "79 cells about 50 metres wide were checked. Volunteers confirmed damage in 37 of them."
+},
+{
+"text": "In one cell, a large rough speckled pale rubble patch replaced a multi-story building.",
+"source": "img1",
+"quote": "The same area now shows a large rough speckled pale rubble patch where the multi-story building stood"
+},
+{
+"text": "In some cells, buildings lost roofs and were covered in rubble, with a red-roofed building partially collapsed.",
+"source": "img4",
+"quote": "Central building replaced by rough rubble and debris; red-roofed building partially collapsed; light-roofed building missing roof; striped-roofed building damaged; pool still visible as blue area."
+}
+]
+},
+{
+"k": "access",
+"claims": [
+{
+"text": "No road blockage was observed within 1.5 km of the Caraballeda marina on June 29 and August 15.",
+"source": "road0",
+"quote": "Volunteers marked no road blockage within 1.5 km of this place on either date."
+},
+{
+"text": "A bridge connecting Caraballeda parish to La Guaira collapsed, disrupting relief efforts.",
+"source": "R36",
+"quote": "collapse of a bridge connecting the parish of Caraballeda to the rest of La Guaira"
+}
+]
+},
+{
+"k": "people",
+"claims": [
+{
+"text": "The three top needs in Caraballeda parish were search and rescue, shelter, and family tracing and reunification.",
+"source": "needs",
+"quote": "Priority needs, in order: Search and rescue; Shelter; Family tracing and reunification."
+},
+{
+"text": "Materno de Macuto was the nearest health centre, 5.1 km away, with 11 missing medicines and 18 partly stocked, none fully stocked.",
+"source": "health",
+"quote": "The nearest assessed health centre is Materno de Macuto, 5.1 km away in a straight line. Of 29 medicines and supplies checked, 11 were missing and 18 partly in stock. None were fully in stock."
+}
+]
+}
+],
+"check": [
+[
+-66.84696,
+10.61939
+],
+[
+-66.8449,
+10.61657
+],
+[
+-66.8463,
+10.61804
+],
+[
+-66.84773,
+10.6191
+],
+[
+-66.84661,
+10.61912
+]
+],
+"docs": {
+"cells": {
+"t": "Damage checks from satellite images, June 29",
+"x": "Caraballeda marina: 79 cells about 50 metres wide were checked. Volunteers confirmed damage in 37 of them."
+},
+"img1": {
+"t": "Image note, cell 1",
+"x": "The same area now shows a large rough speckled pale rubble patch where the multi-story building stood, scattered debris and temporary structures, and the road still visible but partially obstructed. Volunteers marking damage here: 3 of 7.",
+"c": [
+-66.84696,
+10.61939
+]
+},
+"img4": {
+"t": "Image note, cell 4",
+"x": "Central building replaced by rough rubble and debris; red-roofed building partially collapsed; light-roofed building missing roof; striped-roofed building damaged; pool still visible as blue area. Volunteers marking damage here: 7 of 7.",
+"c": [
+-66.84927,
+10.61853
+]
+},
+"road0": {
+"t": "Road reports, June 29 and August 15",
+"x": "Volunteers marked no road blockage within 1.5 km of this place on either date. That does not prove the roads were open."
+},
+"needs": {
+"t": "Needs in Caraballeda parish, July 1 to 3",
+"x": "3 people interviewed rated the parish extremely severely affected. Priority needs, in order: Search and rescue; Shelter; Family tracing and reunification."
+},
+"health": {
+"t": "Materno de Macuto, supplies",
+"x": "The nearest assessed health centre is Materno de Macuto, 5.1 km away in a straight line. Of 29 medicines and supplies checked, 11 were missing and 18 partly in stock. None were fully in stock."
+},
+"R36": {
+"t": "Wikipedia: Other damage",
+"x": "An aftershock on 26 June caused additional damage to buildings in Caracas as well as the collapse of a bridge connecting the parish of Caraballeda to the rest of La Guaira, disrupting relief efforts. On 2 July, one death occurred outside a hospital in Zulia due to a falling façade. The hospital was already damaged by the earthquakes the week prior.",
+"u": "https://en.wikipedia.org/wiki/2026_Venezuela_earthquakes"
+}
+}
+},
+{
+"id": "corales",
+"lines": [
+{
+"k": "damage",
+"claims": [
+{
+"text": "Volunteers confirmed damage in 39 of 86 checked cells at Los Corales.",
+"source": "cells",
+"quote": "Volunteers confirmed damage in 39 of them."
+},
+{
+"text": "In one cell, rubble replaced former roofs, indicating building collapse.",
+"source": "img1",
+"quote": "Rubble replaces former roofs, indicating building collapse."
+},
+{
+"text": "The Coral Park, Vallarta, Coral Mar and Coral Beach buildings were destroyed in Los Corales.",
+"source": "R25",
+"quote": "In Los Corales, the Coral Park, Vallarta, Coral Mar and Coral Beach buildings were destroyed."
+}
+]
+},
+{
+"k": "access",
+"claims": [
+{
+"text": "No road blockage was observed within 1.5 km of Los Corales on June 29 and August 15.",
+"source": "road0",
+"quote": "Volunteers marked no road blockage within 1.5 km of this place on either date."
+}
+]
+},
+{
+"k": "people",
+"claims": [
+{
+"text": "The three top needs in Caraballeda parish were Search and rescue, Shelter, and Family tracing and reunification.",
+"source": "needs",
+"quote": "Priority needs, in order: Search and rescue; Shelter; Family tracing and reunification."
+},
+{
+"text": "The nearest health centre was Materno de Macuto, 4.1 km away.",
+"source": "health",
+"quote": "The nearest assessed health centre is Materno de Macuto, 4.1 km away in a straight line."
+},
+{
+"text": "At Materno de Macuto, 11 of 29 medicines were missing, 18 were partly stocked, and none were fully stocked.",
+"source": "health",
+"quote": "Of 29 medicines and supplies checked, 11 were missing and 18 partly in stock. None were fully in stock."
+}
+]
+}
+],
+"check": [
+[
+-66.85303,
+10.61833
+],
+[
+-66.85338,
+10.6186
+]
+],
+"docs": {
+"cells": {
+"t": "Damage checks from satellite images, June 29",
+"x": "Los Corales: 86 cells about 50 metres wide were checked. Volunteers confirmed damage in 39 of them."
+},
+"img1": {
+"t": "Image note, cell 1",
+"x": "Rubble replaces former roofs, indicating building collapse. Volunteers marking damage here: 7 of 7.",
+"c": [
+-66.85415,
+10.61831
+]
+},
+"road0": {
+"t": "Road reports, June 29 and August 15",
+"x": "Volunteers marked no road blockage within 1.5 km of this place on either date. That does not prove the roads were open."
+},
+"needs": {
+"t": "Needs in Caraballeda parish, July 1 to 3",
+"x": "3 people interviewed rated the parish extremely severely affected. Priority needs, in order: Search and rescue; Shelter; Family tracing and reunification."
+},
+"health": {
+"t": "Materno de Macuto, supplies",
+"x": "The nearest assessed health centre is Materno de Macuto, 4.1 km away in a straight line. Of 29 medicines and supplies checked, 11 were missing and 18 partly in stock. None were fully in stock."
+},
+"R25": {
+"t": "Wikipedia: La Guaira",
+"x": "In Los Corales, the Coral Park, Vallarta, Coral Mar and Coral Beach buildings were destroyed.",
+"u": "https://en.wikipedia.org/wiki/2026_Venezuela_earthquakes"
+}
+}
+},
+{
+"id": "macuto",
+"lines": [
+{
+"k": "damage",
+"claims": [
+{
+"text": "Volunteers confirmed damage in 11 of the 44 inspected 50‑metre cells in Macuto and El Cojo.",
+"source": "cells",
+"quote": "Volunteers confirmed damage in 11 of them."
+},
+{
+"text": "More than half of buildings in Macuto had a damage probability of at least 75% according to satellite analysis.",
+"source": "R22",
+"quote": "more than half the buildings in Caraballeda, Macuto, Naiguatá, La Guaira and Catia la Mar had a damage probability of at least 75%"
+}
+]
+},
+{
+"k": "access",
+"claims": [
+{
+"text": "Volunteers marked two possible road blockages within 1.5 km, which were unverified.",
+"source": "road0629",
+"quote": "Volunteers marked 2 possible road blockages within 1.5 km, unverified."
+},
+{
+"text": "One blockage near Macuto was a major debris road blockage, and one near el teleferico was a debris road blockage.",
+"source": "road0815",
+"quote": "Volunteers marked 2 possible road blockages within 1.5 km, unverified. One near el teleferico: debris road blockage. One near Macuto: major/debris road blockage."
+}
+]
+},
+{
+"k": "people",
+"claims": [
+{
+"text": "The three top needs in Macuto parish were search and rescue, health care, and food or sanitation and hygiene or safe water.",
+"source": "needs",
+"quote": "Priority needs, in order: Search and rescue; Health care; Food or Sanitation and hygiene or Safe water."
+},
+{
+"text": "The nearest health centre, Materno de Macuto, was 0.4 km away and had 18 partly stocked items, 11 missing, and none fully stocked.",
+"source": "health",
+"quote": "Of 29 medicines and supplies checked, 11 were missing and 18 partly in stock. None were fully in stock."
+}
+]
+}
+],
+"check": [
+[
+-66.88832,
+10.60606
+]
+],
+"docs": {
+"cells": {
+"t": "Damage checks from satellite images, June 29",
+"x": "Macuto and El Cojo: 44 cells about 50 metres wide were checked. Volunteers confirmed damage in 11 of them."
+},
+"road0629": {
+"t": "Road reports, June 29",
+"x": "Volunteers marked 2 possible road blockages within 1.5 km, unverified."
+},
+"road0815": {
+"t": "Road reports, August 15",
+"x": "Volunteers marked 2 possible road blockages within 1.5 km, unverified. One near el teleferico: debris road blockage. One near Macuto: major/debris road blockage."
+},
+"needs": {
+"t": "Needs in Macuto parish, July 1 to 3",
+"x": "3 people interviewed rated the parish very severely affected. Priority needs, in order: Search and rescue; Health care; Food or Sanitation and hygiene or Safe water."
+},
+"health": {
+"t": "Materno de Macuto, supplies",
+"x": "The nearest assessed health centre is Materno de Macuto, 0.4 km away in a straight line. Of 29 medicines and supplies checked, 11 were missing and 18 partly in stock. None were fully in stock."
+},
+"R22": {
+"t": "Wikipedia: La Guaira",
+"x": "According to Sentinel satellite imagery analyzed by NASA, more than half the buildings in Caraballeda, Macuto, Naiguatá, La Guaira and Catia la Mar had a damage probability of at least 75%. That approximated to almost 59,000 buildings damaged according to their analysis. Some of the rubble were also further damaged by fires.",
+"u": "https://en.wikipedia.org/wiki/2026_Venezuela_earthquakes"
+}
+}
+},
+{
+"id": "laguaira",
+"lines": [
+{
+"k": "damage",
+"claims": [
+{
+"text": "In La Guaira old town and port, 9 of 25 cells showed building damage, confirmed by volunteers.",
+"source": "cells",
+"quote": "Volunteers confirmed damage in 9 of them."
+},
+{
+"text": "In one cell, many buildings were missing and replaced by rubble patches, with flattened roofs on remaining structures.",
+"source": "img2",
+"quote": "Many buildings missing, replaced by brownish rubble patches; a few structures remain with flattened roofs;"
+},
+{
+"text": "In another cell, several buildings had missing roofs and rubble patches where structures once stood.",
+"source": "img3",
+"quote": "several other buildings have missing roofs; pale, rough patches resembling rubble are visible where buildings were,"
+}
+]
+},
+{
+"k": "access",
+"claims": [
+{
+"text": "No road blockage was observed within 1.5 km of La Guaira old town and port on June 29 and August 15.",
+"source": "road0",
+"quote": "Volunteers marked no road blockage within 1.5 km of this place on either date."
+},
+{
+"text": "The absence of blockage does not confirm that the roads were open.",
+"source": "road0",
+"quote": "That does not prove the roads were open."
+}
+]
+},
+{
+"k": "people",
+"claims": [
+{
+"text": "The three top needs in La Guaira parish were safe water, food, and health care.",
+"source": "needs",
+"quote": "Priority needs, in order: Safe water; Food; Health care."
+},
+{
+"text": "The nearest assessed health centre was Hospital José María Vargas, located 1.3 km away.",
+"source": "health",
+"quote": "The nearest assessed health centre is Hospital José María Vargas, 1.3 km away in a straight line."
+},
+{
+"text": "Of 29 medicines and supplies checked, 16 were missing and 13 were partly in stock, with none fully stocked.",
+"source": "health",
+"quote": "Of 29 medicines and supplies checked, 16 were missing and 13 partly in stock. None were fully in stock."
+}
+]
+}
+],
+"check": [
+[
+-66.93177,
+10.6011
+]
+],
+"docs": {
+"cells": {
+"t": "Damage checks from satellite images, June 29",
+"x": "La Guaira old town and port: 25 cells about 50 metres wide were checked. Volunteers confirmed damage in 9 of them."
+},
+"img2": {
+"t": "Image note, cell 2",
+"x": "Many buildings missing, replaced by brownish rubble patches; a few structures remain with flattened roofs; overall scene hazy and damaged. Volunteers marking damage here: 3 of 6.",
+"c": [
+-66.93174,
+10.60151
+]
+},
+"img3": {
+"t": "Image note, cell 3",
+"x": "The central gray building appears intact, but several other buildings have missing roofs; pale, rough patches resembling rubble are visible where buildings were, especially at the left and bottom of the hexagon. Volunteers marking damage here: 3 of 6.",
+"c": [
+-66.93251,
+10.60123
+]
+},
+"road0": {
+"t": "Road reports, June 29 and August 15",
+"x": "Volunteers marked no road blockage within 1.5 km of this place on either date. That does not prove the roads were open."
+},
+"needs": {
+"t": "Needs in La Guaira parish, July 1 to 3",
+"x": "4 people interviewed rated the parish moderately affected. Priority needs, in order: Safe water; Food; Health care."
+},
+"health": {
+"t": "Hospital José María Vargas, supplies",
+"x": "The nearest assessed health centre is Hospital José María Vargas, 1.3 km away in a straight line. Of 29 medicines and supplies checked, 16 were missing and 13 partly in stock. None were fully in stock."
+}
+}
+},
+{
+"id": "vargas",
+"lines": [
+{
+"k": "damage",
+"claims": [
+{
+"text": "Volunteers confirmed damage in 27 of 63 cells at Urbanización José María Vargas.",
+"source": "cells",
+"quote": "Volunteers confirmed damage in 27 of them."
+},
+{
+"text": "In one cell, the building with the red sloped roof disappeared, showing bare soil or concrete.",
+"source": "img2",
+"quote": "the building with the red sloped roof is missing, showing bare soil or concrete instead."
+},
+{
+"text": "The José María Vargas Sports Complex housed over 1,700 displaced residents with tents and mattresses.",
+"source": "R70",
+"quote": "In the José María Vargas Sports Complex, more than 1,700 residents brought their tents and mattresses into the game courts."
+}
+]
+},
+{
+"k": "access",
+"claims": [
+{
+"text": "No road blockage was reported within 1.5 km of the place on June 29 and August 15.",
+"source": "road0",
+"quote": "Volunteers marked no road blockage within 1.5 km of this place on either date."
+},
+{
+"text": "The lack of reported blockage does not confirm that the roads were open.",
+"source": "road0",
+"quote": "That does not prove the roads were open."
+}
+]
+},
+{
+"k": "people",
+"claims": [
+{
+"text": "The parish's top needs were safe water, food, and shelter.",
+"source": "needs",
+"quote": "Priority needs, in order: Safe water; Food; Shelter."
+},
+{
+"text": "The nearest health centre was Pariata, 1.6 km away.",
+"source": "health",
+"quote": "The nearest assessed health centre is Pariata, 1.6 km away in a straight line."
+},
+{
+"text": "At Pariata, 15 of 29 medicines were missing and 14 were partly stocked; none were fully stocked.",
+"source": "health",
+"quote": "Of 29 medicines and supplies checked, 15 were missing and 14 partly in stock. None were fully in stock."
+}
+]
+}
+],
+"check": [],
+"docs": {
+"cells": {
+"t": "Damage checks from satellite images, June 29",
+"x": "Urbanización José María Vargas: 63 cells about 50 metres wide were checked. Volunteers confirmed damage in 27 of them."
+},
+"img2": {
+"t": "Image note, cell 2",
+"x": "The same area appears hazy and brownish; some roofs remain visible as grey patches, but the building with the red sloped roof is missing, showing bare soil or concrete instead. No obvious rubble patches are seen. Volunteers marking damage here: 5 of 9.",
+"c": [
+-66.96711,
+10.59995
+]
+},
+"road0": {
+"t": "Road reports, June 29 and August 15",
+"x": "Volunteers marked no road blockage within 1.5 km of this place on either date. That does not prove the roads were open."
+},
+"needs": {
+"t": "Needs in Carlos Soublette parish, July 1 to 3",
+"x": "3 people interviewed rated the parish moderately affected. Priority needs, in order: Safe water; Food; Shelter."
+},
+"health": {
+"t": "Pariata, supplies",
+"x": "The nearest assessed health centre is Pariata, 1.6 km away in a straight line. Of 29 medicines and supplies checked, 15 were missing and 14 partly in stock. None were fully in stock."
+},
+"R70": {
+"t": "Wikipedia: Aftermath",
+"x": "Many displaced residents of La Guaira moved into in schools, sports complexes, stadiums, and other public buildings that became shelters. There, some reported fights and other conflicts among the crowd. In the José María Vargas Sports Complex, more than 1,700 residents brought their tents and mattresses into the game courts.",
+"u": "https://en.wikipedia.org/wiki/2026_Venezuela_earthquakes"
+}
+}
+},
+{
+"id": "playagrande",
+"lines": [
+{
+"k": "damage",
+"claims": [
+{
+"text": "Buildings in Playa Grande were destroyed, leaving rubble and no roofs.",
+"source": "R24",
+"quote": "Images on social media showed dozens of buildings collapsed completely or partially."
+},
+{
+"text": "Volunteers confirmed damage in 17 of 88 checked 50‑metre cells at Playa Grande.",
+"source": "cells",
+"quote": "Volunteers confirmed damage in 17 of them."
+}
+]
+},
+{
+"k": "access",
+"claims": [
+{
+"text": "No road blockage was observed within 1.5 km of Playa Grande on June 29 and August 15.",
+"source": "road0",
+"quote": "Volunteers marked no road blockage within 1.5 km of this place on either date."
+},
+{
+"text": "The absence of observed blockage does not confirm that roads were open.",
+"source": "road0",
+"quote": "That does not prove the roads were open."
+}
+]
+},
+{
+"k": "people",
+"claims": [
+{
+"text": "The three top needs in Urimare parish were food, search and rescue or safe water, and shelter.",
+"source": "needs",
+"quote": "Priority needs, in order: Food; Search and rescue or Safe water; Shelter."
+},
+{
+"text": "The nearest health centre, Hospital Naval, was 2.0 km away and had 17 partly stocked medicines out of 29 checked.",
+"source": "health",
+"quote": "The nearest assessed health centre is Hospital Naval, 2.0 km away in a straight line. Of 29 medicines and supplies checked, 12 were missing and 17 partly in stock."
+}
+]
+}
+],
+"check": [
+[
+-67.01487,
+10.6097
+],
+[
+-67.01448,
+10.60984
+],
+[
+-67.01454,
+10.60902
+],
+[
+-67.01338,
+10.60945
+],
+[
+-67.01256,
+10.61055
+],
+[
+-67.01294,
+10.61041
+],
+[
+-67.01223,
+10.60988
+],
+[
+-67.01259,
+10.61014
+],
+[
+-67.01085,
+10.608
+],
+[
+-67.0149,
+10.60929
+],
+[
+-67.01008,
+10.60829
+]
+],
+"docs": {
+"cells": {
+"t": "Damage checks from satellite images, June 29",
+"x": "Playa Grande: 88 cells about 50 metres wide were checked. Volunteers confirmed damage in 17 of them."
+},
+"road0": {
+"t": "Road reports, June 29 and August 15",
+"x": "Volunteers marked no road blockage within 1.5 km of this place on either date. That does not prove the roads were open."
+},
+"needs": {
+"t": "Needs in Urimare parish, July 1 to 3",
+"x": "3 people interviewed rated the parish extremely severely affected. Priority needs, in order: Food; Search and rescue or Safe water; Shelter."
+},
+"health": {
+"t": "Hospital Naval, supplies",
+"x": "The nearest assessed health centre is Hospital Naval, 2.0 km away in a straight line. Of 29 medicines and supplies checked, 12 were missing and 17 partly in stock. None were fully in stock."
+},
+"R24": {
+"t": "Wikipedia: La Guaira",
+"x": "Images on social media showed dozens of buildings collapsed completely or partially. Those that remained standing sustained collapsed walls and shattered columns. Telecommunication services in the city were disabled. Video from a helicopter also showed many buildings flattened in the Playa Grande, Tanaguarenas and Los Corales neighbourhoods.",
+"u": "https://en.wikipedia.org/wiki/2026_Venezuela_earthquakes"
+}
+}
+},
+{
+"id": "atlantida",
+"lines": [
+{
+"k": "damage",
+"claims": [
+{
+"text": "In La Atlántida, 15 of 132 checked cells showed damage confirmed by volunteers.",
+"source": "cells",
+"quote": "Volunteers confirmed damage in 15 of them."
+},
+{
+"text": "In one cell, most original buildings were gone, leaving only a large intact roof building.",
+"source": "img1",
+"quote": "Most of the original buildings are gone; only a large building on the right side remains with an intact roof."
+},
+{
+"text": "In another cell, the area became a pale speckled rubble field with no visible roofs.",
+"source": "img2",
+"quote": "The cell is now a large pale speckled rubble field with no visible roofs; the previous buildings are gone."
+}
+]
+},
+{
+"k": "access",
+"claims": [
+{
+"text": "Volunteers identified two possible road blockages within 1.5 km, which were unverified.",
+"source": "road0629",
+"quote": "Volunteers marked 2 possible road blockages within 1.5 km, unverified."
+},
+{
+"text": "A minor debris road blockage occurred near las colinas, unverified.",
+"source": "road0815",
+"quote": "One near las colinas: minor debris road blockage."
+}
+]
+},
+{
+"k": "people",
+"claims": [
+{
+"text": "The parish's top three priority needs were Food, Search and rescue or Safe water, and Shelter.",
+"source": "needs",
+"quote": "Priority needs, in order: Food; Search and rescue or Safe water; Shelter."
+},
+{
+"text": "The nearest health centre was Hospital Naval, 0.7 km away in a straight line.",
+"source": "health",
+"quote": "The nearest assessed health centre is Hospital Naval, 0.7 km away in a straight line."
+},
+{
+"text": "None of the 29 medicines and supplies were fully in stock at the health centre.",
+"source": "health",
+"quote": "None were fully in stock."
+}
+]
+}
+],
+"check": [
+[
+-67.02689,
+10.60962
+],
+[
+-67.0279,
+10.60567
+]
+],
+"docs": {
+"cells": {
+"t": "Damage checks from satellite images, June 29",
+"x": "La Atlántida: 132 cells about 50 metres wide were checked. Volunteers confirmed damage in 15 of them."
+},
+"img1": {
+"t": "Image note, cell 1",
+"x": "Most of the original buildings are gone; only a large building on the right side remains with an intact roof. The central and left areas show cleared ground with faint pale patches that may be rubble or bare soil. Volunteers marking damage here: 2 of 5.",
+"c": [
+-67.02689,
+10.60962
+]
+},
+"img2": {
+"t": "Image note, cell 2",
+"x": "The cell is now a large pale speckled rubble field with no visible roofs; the previous buildings are gone. Volunteers marking damage here: 6 of 6.",
+"c": [
+-67.02961,
+10.60822
+]
+},
+"road0629": {
+"t": "Road reports, June 29",
+"x": "Volunteers marked 2 possible road blockages within 1.5 km, unverified."
+},
+"road0815": {
+"t": "Road reports, August 15",
+"x": "Volunteers marked 1 possible road blockage within 1.5 km, unverified. One near las colinas: minor debris road blockage."
+},
+"needs": {
+"t": "Needs in Urimare parish, July 1 to 3",
+"x": "3 people interviewed rated the parish extremely severely affected. Priority needs, in order: Food; Search and rescue or Safe water; Shelter."
+},
+"health": {
+"t": "Hospital Naval, supplies",
+"x": "The nearest assessed health centre is Hospital Naval, 0.7 km away in a straight line. Of 29 medicines and supplies checked, 12 were missing and 17 partly in stock. None were fully in stock."
+}
+}
+}
+]

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Groundtruth Venezuela</title>
-<meta name="claude:search" content="An interactive disaster map of the La Guaira coast after the June 24, 2026 Venezuela earthquakes. Drag a divider between before and after satellite images, step through what was known on each date, and open eight places to see damage checks, road reports, medicine shortages and needs. Full-screen satellite imagery with a deep sea-green panel. Also called a crisis map or common operating picture.">
+<meta name="claude:search" content="An interactive disaster map of the La Guaira coast after the June 24, 2026 Venezuela earthquakes. Drag a divider between before and after satellite images, tilt the coast into 3D with columns that show how strong the damage signal is, step through what was known on each date, and open eight places to read briefs that show the exact words behind each sentence. Full-screen satellite imagery with a deep sea-green panel. Also called a crisis map or common operating picture.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
 <link rel="stylesheet" href="vendor/maplibre-gl.css"><link rel="stylesheet" href="style.css"></head>
@@ -11,6 +11,8 @@
   <div id="before" class="map"></div><div id="after" class="map"></div>
   <div id="split" role="slider" tabindex="0" aria-label="Divider between before and after images" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div>
   <p id="tagB" class="tag">Before</p><p id="tagA" class="tag">After, June 29</p>
+  <div id="cam"><button id="deep" aria-pressed="false">3D</button><button id="left" aria-label="Turn left"><svg viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 0 1 0 10h-4M8 5 4 9l4 4"/></svg></button><button id="right" aria-label="Turn right"><svg viewBox="0 0 24 24"><path d="M20 9H9a5 5 0 0 0 0 10h4M16 5l4 4-4 4"/></svg></button></div>
+  <p id="key" hidden>Taller means a stronger damage signal, not a taller building. <b class="c">Coral</b> was confirmed by volunteers, <b class="s">sand</b> was not.</p>
   <p id="load" role="status">Loading satellite images</p>
   <nav id="time" aria-label="What was known on each date"></nav>
  </section>
@@ -20,9 +22,15 @@
   <section id="detail"></section>
   <section id="places"><h2>Eight places to look at closely</h2><div id="list"></div></section>
   <section id="layers"><h2>Show on the map</h2><div id="toggles"></div></section>
+  <section id="trust"><h2>How far to trust the damage signal</h2>
+   <p>Cohere Embed 5 turned each satellite image into numbers, and a small model learned from the volunteers' checks which ones look damaged. It was scored only on places at least 200 metres from anything it learned from.</p>
+   <p>Share of cells where volunteers confirmed damage:</p><ol id="curve"></ol>
+   <p class="src">Across all 3,443 cells the share is 13%. On 260 clear-cut cells it had not seen, the model agreed with the volunteers 78% of the time. Command A+, looking at the images without any training, agreed 70% of the time. Volunteers worked from images too, so they can also be wrong.</p></section>
   <details><summary>Sources and limits</summary>
    <p>This is a demonstration built from public data on a past event. It is not for use in a live emergency.</p>
    <p>Damage areas were flagged by AI models, then checked by volunteers against satellite images. "Not confirmed" doesn't mean undamaged. Collapsed lower floors often can't be seen from above. Some places were checked in more than one round, so a few areas overlap and are counted twice.</p>
+   <p>The briefs were written by an AI model, Cohere Command A+. Embed 5 and Rerank 5 found the reports for each place. Code checked that every quote and number appears in its source, and a second pass by the model checked that the source supports the sentence. Mistakes can still get through.</p>
+   <p>In 3D, land heights are measured but drawn 1.4 times taller than they are. No building heights are shown.</p>
    <p>Needs come from interviews with two to six informed people in each parish, July 1 to 3. Road reports are crowd-sourced and unverified.</p>
    <ul>
     <li>Satellite images: © Vantor 2026, <a href="https://vantor-opendata.s3.amazonaws.com/events/catalog.json">Open Data Program</a>, CC BY-NC 4.0. Colours adjusted.</li>
@@ -31,6 +39,8 @@
     <li>Health centres: <a href="https://data.humdata.org/dataset/venezuela-earthquake-rapid-assessment-of-health-facilities">Project HOPE</a>, CC BY</li>
     <li>Needs: <a href="https://data.humdata.org/dataset/venezuela-earthquakes-rapid-needs-assessment-rna">REACH Initiative</a>, CC BY. Translated from Spanish.</li>
     <li>Parish boundaries: <a href="https://data.humdata.org/dataset/cod-ab-ven">Common Operational Dataset</a>, CC BY-IGO</li>
+    <li>Reports: <a href="https://en.wikipedia.org/wiki/2026_Venezuela_earthquakes">Wikipedia</a>, CC BY-SA 4.0</li>
+    <li>Land heights: Copernicus DEM GLO-30, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved</li>
     <li>Earthquakes: <a href="https://earthquake.usgs.gov/">U.S. Geological Survey</a></li>
     <li>Place names: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, via OpenFreeMap</li>
    </ul></details>
