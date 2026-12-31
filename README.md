@@ -1,6 +1,6 @@
 # Groundtruth
 
-**A disaster-response map of the La Guaira coast in Venezuela, after the magnitude 7.2 and 7.5 earthquakes of June 24, 2026.** Drag between before and after satellite images, and step through what was known on each date.
+**A 3D globe of recent disasters and wars, with the evidence behind every sentence.** Fly into Venezuela after the June 24, 2026 earthquakes, see what people need in Sudan, Ukraine and Gaza, and follow current alerts from public feeds.
 
 ![Damage signals in 3D along the coast](docs/map-3d.jpg)
 
@@ -12,6 +12,8 @@
 |---|---|
 | 1. Map, timeline and evidence layers | Built |
 | 2. Cited incidents from images and reports, with Cohere Command A+, Embed 5 and Rerank 5 | Built |
+| Globe, three wars and live alerts | Built |
+| More 2026 disasters | In progress |
 | 3. Decision desk: compare responses, approve or reject, keep a log | Not started |
 | 4. Public demo with measured accuracy | Not started |
 
@@ -35,7 +37,13 @@ Every sentence in a brief carries a quote. Code rejects an answer if the quote o
 
 The held-out cells were used twice while choosing between approaches, so the first row may be slightly optimistic. "Not confirmed" doesn't prove there was no damage, and some volunteer checks look wrong.
 
-## What the map shows
+## The globe
+
+- **Wars** are shown only through published displacement, damage and aid needs, by region. Every figure is dated and attributed. There are no troop positions, strike locations or incident points.
+- **Live alerts** come from USGS and GDACS. The page reads USGS directly where its host allows it, and otherwise shows a saved, dated copy. Refresh the copy with `python3 pipeline/live.py`.
+- `site/events/<id>.json` holds each disaster or war, and `site/world.js` draws it.
+
+## What the Venezuela map shows
 
 - 3,667 areas flagged by AI damage models. Volunteers confirmed damage in 535 of them.
 - Possible road blockages marked by volunteers on June 29, July 1 and August 15.
@@ -82,6 +90,12 @@ The Cohere scripts are in `pipeline/cohere` and read `COHERE_API_KEY`. They are 
 | Parish boundaries | [COD-AB Venezuela](https://data.humdata.org/dataset/cod-ab-ven) | CC BY-IGO |
 | Reports | [Wikipedia](https://en.wikipedia.org/wiki/2026_Venezuela_earthquakes) | CC BY-SA 4.0 |
 | Land heights | Copernicus DEM GLO-30, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved | Free use with attribution |
+| Sudan | IOM displacement (CC BY), IPC hunger analysis (CC BY), UNOSAT El Fasher damage (CC BY-SA), OCHA needs (CC BY-IGO) | As listed |
+| Ukraine | World Bank and partners' damage assessment (© World Bank, non-commercial use with attribution), OCHA plan (short quotes), OCHA needs (CC BY) | As listed |
+| Gaza | OCHA reports (short quotes), IPC hunger analysis (CC BY), UNOSAT damage (CC BY-SA) | As listed |
+| Aid funding | [OCHA Financial Tracking Service](https://data.humdata.org/dataset/hdx-hapi-funding) | CC BY |
+| Disaster alerts | [GDACS via HDX](https://data.humdata.org/dataset/gdacs-rss-information) | CC BY |
+| Globe picture | Natural Earth | Public domain |
 | Earthquakes | [USGS](https://earthquake.usgs.gov/) | Public domain |
 | Place names | © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, via OpenFreeMap | ODbL |
 

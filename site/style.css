@@ -95,7 +95,7 @@ mark{background:#ffd1c8;color:inherit}
 .ev:hover b{text-decoration:underline;text-underline-offset:3px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin:20px 0}.facts dd{font-size:28px;line-height:1.1;font-weight:740;color:var(--coral);margin:0;font-variant-numeric:tabular-nums}.facts dt{line-height:1.35}
 .facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px}
-.mk{display:block;padding:0;width:44px;height:44px;position:relative;font-weight:650;white-space:nowrap}
+.mk{display:block;padding:0;width:44px;height:44px;font-weight:650;white-space:nowrap}
 .mk i{position:absolute;left:13px;top:13px;width:18px;height:18px;border-radius:50%;background:var(--k);border:2px solid var(--foam);box-shadow:0 0 0 5px color-mix(in srgb,var(--k) 35%,transparent)}.mk.war i{border-radius:3px}
 .mk span{position:absolute;left:42px;top:10px;font-size:16px;text-shadow:0 0 4px #000,0 0 10px #000,0 1px 2px #000}.mk.l span{left:auto;right:42px}
 .lv{list-style:none;padding:0;margin:0}.lv button{display:grid;grid-template-columns:14px 1fr;gap:0 12px;width:100%;min-height:44px;padding:9px 0;border-top:1px solid var(--line);line-height:1.35}.lv i{width:10px;height:10px;border-radius:50%;background:var(--k);margin-top:6px}.lv small{grid-column:2;font-size:14px;color:var(--mist)}

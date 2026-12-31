@@ -10,7 +10,7 @@ let EV=[],live={items:[],updated:null},cur=null,G,H=null,cut=.5,busy=false,spin=
 
 const style=()=>({version:8,projection:{type:'globe'},sky:{'sky-color':'#061315','horizon-color':'#1d5159','sky-horizon-blend':.6,'atmosphere-blend':['interpolate',['linear'],['zoom'],0,.9,5,.5,8,0]},
  sources:{earth:{type:'image',url:new URL('img/earth.jpg',location.href).href,coordinates:[[-180,85.0511],[180,85.0511],[180,-85.0511],[-180,-85.0511]]},borders:{type:'geojson',data:new URL('data/borders.json',location.href).href}},
- layers:[{id:'bg',type:'background',paint:{'background-color':'#0a2226'}},{id:'earth',type:'raster',source:'earth',paint:{'raster-fade-duration':0}},
+ layers:[{id:'bg',type:'background',paint:{'background-color':'#0a2226'}},{id:'earth',type:'raster',source:'earth',paint:{'raster-fade-duration':0,'raster-opacity':['interpolate',['linear'],['zoom'],7,1,10,.35]}},
  {id:'borders',type:'line',source:'borders',paint:{'line-color':'#eef4ef','line-width':.7,'line-opacity':['interpolate',['linear'],['zoom'],2,.28,6,.4,8,0]}}]});
 const mk=id=>new maplibregl.Map({container:id,style:style(),center:[-40,14],zoom:phone()?1.1:2.35,minZoom:.4,maxZoom:18,maxPitch:70,attributionControl:false});
 const home=()=>({center:[-30,16],zoom:phone()?1.1:2.35,pitch:0,bearing:0});
@@ -26,6 +26,12 @@ bar.onkeydown=e=>{const k={ArrowLeft:-.04,ArrowRight:.04}[e.key];if(k){put(cut+k
 
 const clear=m=>{for(const l of m.getStyle().layers)if(l.id.startsWith('x-'))m.removeLayer(l.id);for(const s of Object.keys(m.getStyle().sources))if(s.startsWith('x-'))m.removeSource(s)};
 const photo=(m,id,url,corners)=>{m.addSource('x-'+id,{type:'image',url:new URL(url,location.href).href,coordinates:corners});m.addLayer({id:'x-'+id,type:'raster',source:'x-'+id,paint:{'raster-fade-duration':0}})};
+// MapLibre can't look up what was clicked on these layers while the map is a globe, so work it out here.
+const inside=(p,g)=>(g.type==='Polygon'?[g.coordinates]:g.coordinates).some(P=>P.reduce((odd,r)=>{for(let i=0,j=r.length-1;i<r.length;j=i++)if(r[i][1]>p[1]!==r[j][1]>p[1]&&p[0]<(r[j][0]-r[i][0])*(p[1]-r[i][1])/(r[j][1]-r[i][1])+r[i][0])odd=!odd;return odd},false));
+function hitArea(q){const c=G.getCenter(),a=G.project(c),b=G.project([c.lng+.1,c.lat]),px=Math.hypot(a.x-b.x,a.y-b.y)/(11132*Math.cos(c.lat*Math.PI/180))*Math.sin(G.getPitch()*Math.PI/180);
+ // A column's side is drawn above its base, so look down the screen for the nearest base tall enough to reach this point.
+ for(let d=Math.ceil(cur.tall*px/4)*4;d>=0;d-=4){const g=G.unproject([q.x,q.y+d]),f=cur.geo.features.find(f=>(+f.properties.value||0)/cur.max*cur.tall*px>=d-2&&inside([g.lng,g.lat],f.geometry));if(f)return f}}
+function hitAlert(q){let best=null,far=14;for(const x of live.items||[]){if(x.type==='Wildfire'&&x.level==='green'&&!fires)continue;const p=G.project(x.c),d=Math.hypot(p.x-q.x,p.y-q.y);if(d<far){const u=G.unproject(p);if(Math.abs(u.lng-x.c[0])<2&&Math.abs(u.lat-x.c[1])<2){far=d;best=x}}}return best}
 const ready=m=>new Promise(r=>m.isStyleLoaded()?r():m.once('load',r));
 const box=g=>{const b=new maplibregl.LngLatBounds(),w=c=>typeof c[0]==='number'?b.extend(c):c.forEach(w);g.features.forEach(f=>w(f.geometry.coordinates));return b};
 
@@ -45,9 +51,9 @@ async function stage(e){for(const m of [G,H])m?.setTerrain(null);
   G.addSource('x-a',{type:'geojson',data:g});G.addLayer({id:'x-col',type:'fill-extrusion',source:'x-a',paint:{'fill-extrusion-color':c,'fill-extrusion-height':['*',tall,t],'fill-extrusion-opacity':.9}});
   G.addLayer({id:'x-line',type:'line',source:'x-a',paint:{'line-color':'#071a1d','line-width':1}});
   $('#wkey').innerHTML=`${esc(e.measure.label)}, ${day(e.measure.date)}. Taller and redder means more.<i></i><span><b>0</b><b>${num(max)}</b></span>`;$('#wkey').hidden=false;
-  e.bounds=b}
+  Object.assign(e,{bounds:b,tall,max})}
  slide()}
-const area=(p,at)=>{pop?.remove();const rows=typeof p.rows==='string'?JSON.parse(p.rows):p.rows||[];pop=new maplibregl.Popup({maxWidth:'270px'}).setLngLat(at).setHTML(`<b>${esc(p.name)}</b>${num(p.value)} ${esc(cur.measure.unit)}${rows.map(r=>`<br>${esc(r[0])}: ${esc(typeof r[1]==='number'?num(r[1]):r[1])}`).join('')}`).addTo(G)};
+const area=(p,at)=>{pop?.remove();const rows=typeof p.rows==='string'?JSON.parse(p.rows):p.rows||[];pop=new maplibregl.Popup({maxWidth:'270px'}).setLngLat(at).setHTML(`<b>${esc(p.name)}</b>${p.value==null?'These sources give no figure here.':rows.length?rows.map(r=>`${esc(r[0])}: <strong>${esc(typeof r[1]==='number'?num(r[1]):r[1])}</strong>`).join('<br>'):`${num(p.value)} ${esc(cur.measure.unit)}`}`).addTo(G)};
 
 function fly(o,quick){spin=false;G.stop();calm||quick?G.jumpTo(o):G.flyTo({duration:3200,...o})}
 function frame(e,quick){
@@ -71,10 +77,10 @@ function list(){
 
 function detail(e){const ids=[...new Set((e.claims||[]).map(c=>c.source))],n=id=>ids.indexOf(id)+1,rows=e.geo?e.geo.features.map(f=>f.properties).filter(p=>+p.value).sort((a,b)=>b.value-a.value):[];
  $('#panel').innerHTML=`<a class="home" href="#world">Back to the globe</a><h3>${esc(e.headline)}</h3><p>${esc(e.summary)}</p>
- ${e.facts?`<dl class="facts">${e.facts.map(f=>`<div><dt>${esc(f.label)}<br><span class="src">${[day(f.date),e.docs?.[f.source]?.t].filter(Boolean).map(x=>x).join(', ')}</span></dt><dd>${esc(f.value)}</dd></div>`).join('')}</dl>`:''}
+ ${e.facts?`<dl class="facts">${e.facts.map(f=>`<div><dt>${esc(f.label)}<br><span class="src">${[day(f.date),esc((e.docs?.[f.source]?.t||'').replace(/ \(our summary.*/,''))].filter(Boolean).join(', ')}</span></dt><dd>${esc(f.value)}</dd></div>`).join('')}</dl>`:''}
  ${e.spots?.length?`<h2>Look closer</h2><div id="spots">${e.spots.map((s,i)=>`<button data-spot="${i}">${esc(s.name)}</button>`).join('')}</div><p id="note" class="src"></p>`:''}
  ${rows.length?`<h2>${esc(e.measure.label)}</h2>${rows.slice(0,10).map(p=>`<button class="war-row" data-area="${esc(p.name)}"><span>${esc(p.name)}</span><i style="--w:${p.value/rows[0].value*100}%"></i><b>${num(p.value)}</b></button>`).join('')}${rows.length>10?`<p class="src">The ten highest of ${rows.length}.</p>`:''}`:''}
- ${e.claims?.length?`<h2>Brief</h2><p class="src">Written by Cohere Command A+ from the sources below. Tap a number to see the exact words behind each sentence.</p><p>${e.claims.map((c,i)=>`${esc(c.text)} <button class="cite" data-claim="${i}" aria-expanded="false" aria-label="Source ${n(c.source)}">${n(c.source)}</button>`).join(' ')}</p><div class="proof" hidden></div>`:''}
+ ${e.claims?.length?`<h2>Brief</h2><p class="src">Written by Cohere Command A+ from the sources below. Tap a number to see the passage behind each sentence.${Object.values(e.docs).some(d=>/our summary of its data/.test(d.t))?' Where the source is a table of figures, the passage is our summary of it.':''}</p><p>${e.claims.map((c,i)=>`${esc(c.text)} <button class="cite" data-claim="${i}" aria-expanded="false" aria-label="Source ${n(c.source)}">${n(c.source)}</button>`).join(' ')}</p><div class="proof" hidden></div>`:''}
  <details><summary>Sources and limits</summary>${(e.limits||[]).map(l=>`<p>${esc(l)}</p>`).join('')}<ul>${(e.sources||[]).map(s=>`<li>${web(s.url)?`<a href="${web(s.url)}">${esc(s.name)}</a>`:esc(s.name)}, ${esc(s.licence)}</li>`).join('')}</ul></details>`}
 function proof(t){const c=cur.claims[+t.dataset.claim],d=cur.docs[c.source],box=$('#panel .proof'),was=t.getAttribute('aria-expanded')==='true';$('#panel').querySelectorAll('.cite').forEach(x=>x.setAttribute('aria-expanded','false'));box.hidden=was;if(was)return;t.setAttribute('aria-expanded','true');
  const q=c.quote.trim(),i=d.x.toLowerCase().indexOf(q.toLowerCase());box.innerHTML=`<b>${web(d.u)?`<a href="${web(d.u)}">${esc(d.t)}</a>`:esc(d.t)}</b>${i<0?esc(d.x):`${esc(d.x.slice(0,i))}<mark>${esc(d.x.slice(i,i+q.length))}</mark>${esc(d.x.slice(i+q.length))}`}`}
@@ -108,9 +114,9 @@ Promise.all([get('events/index.json').then(k=>Promise.all(k.map(i=>get(`events/$
  EV=e.filter(Boolean).sort((a,b)=>b.date>a.date?1:-1);
  G.addSource('live',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
  G.addLayer({id:'live',type:'circle',source:'live',paint:{'circle-radius':['match',['get','l'],'red',9,'orange',7,['interpolate',['linear'],['get','m'],4.5,3,7,9]],'circle-color':['match',['get','l'],'red',css('--coral'),'orange',css('--road'),'green',css('--mist'),'#4f8388'],'circle-opacity':.9,'circle-stroke-width':['match',['get','l'],'red',6,'orange',5,1],'circle-stroke-color':['match',['get','l'],'red',css('--coral'),'orange',css('--road'),css('--foam')],'circle-stroke-opacity':['match',['get','l'],'red',.3,'orange',.3,.55]}});
- G.on('click','live',ev=>{if(!cur)alertPop(live.items.find(x=>x.id===ev.features[0].properties.id))});
- G.on('click','x-col',ev=>area(ev.features[0].properties,ev.lngLat));
- for(const l of ['live','x-col']){G.on('mouseenter',l,()=>G.getCanvas().style.cursor='pointer');G.on('mouseleave',l,()=>G.getCanvas().style.cursor='')}
+ const found=e=>cur?.geo?hitArea(e.point):cur?null:hitAlert(e.point);
+ G.on('click',ev=>{const h=found(ev);if(h)cur?area(h.properties,ev.lngLat):alertPop(h)});
+ G.on('mousemove',ev=>{G.getCanvas().style.cursor=found(ev)?'pointer':''});
  marks=EV.map(e=>{const b=document.createElement('button');b.className=`mk ${e.kind} ${e.side||''}`;b.style.setProperty('--k',`var(${COL[e.kind]})`);b.innerHTML=`<i></i><span>${esc(e.title)}</span>`;b.onclick=()=>location.hash=e.id;const m=new maplibregl.Marker({element:b,opacityWhenCovered:'0'}).setLngLat(e.center);b.setAttribute('aria-label',`${e.title}, ${e.type}`);return m});
  if(EV.some(e=>e.kind==='war'))$('#lead').textContent='Disasters and wars, seen from above, with the evidence behind every sentence.';
  route(true);turn();window.GTLive?.watch(l=>{live=l;paint();if(!cur&&!$('#world').hidden){const y=$('#world aside').scrollTop,a=document.activeElement?.dataset?.live;list();$('#world aside').scrollTop=y;if(a)$(`[data-live="${CSS.escape(a)}"]`)?.focus()}},5);addEventListener('hashchange',()=>route())}).catch(e=>{$('#panel').innerHTML='<p>The globe could not load. Reload the page to try again.</p>';console.error(e)});
