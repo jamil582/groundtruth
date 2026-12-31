@@ -14,6 +14,16 @@ def fetch(i,match):
   r=next(r for r in package(i)['resources'] if match in r['url']);f=f'{RAW}/'+r['url'].split('/')[-1]
   if not os.path.exists(f):open(f,'wb').write(urllib.request.urlopen(r['url'],timeout=120).read())
   return f
+def unosat():  # structures by governorate and damage class; only these totals leave this function, never a location
+  import pyogrio
+  f=fetch('unosat-gaza-strip-comprehensive-damage-assessment-11-october-2025','.zip');g=f'/vsizip/{f}/UNOSAT_GazaStrip_CDA_11October2025.gdb'
+  d=pyogrio.read_dataframe(g,layer='Damage_Sites_GazaStrip_20251011',read_geometry=False,columns=['Main_Damage_Site_Class_14','Governorate'])
+  K={1:'destroyed',2:'severe',3:'moderate',4:'possible',11:'possible'};o={}   # class 6 means no longer counted as damaged
+  for a,k in zip(d.Governorate,d.Main_Damage_Site_Class_14):
+    if k in K:o.setdefault(a,dict.fromkeys(K.values(),0))[K[k]]+=1
+  t={k:sum(v[k] for v in o.values()) for k in K.values()}
+  assert t=={'destroyed':123464,'severe':17116,'moderate':33857,'possible':23836} and {a:sum(v.values()) for a,v in o.items()}=={'Khan Yunis':51885,'Gaza':51530,'North Gaza':41454,'Rafah':35307,'Deir Al-Balah':18097},'does not match the totals UNOSAT published'
+  return o
 rows=lambda f:[r for r in csv.DictReader(open(f,encoding='utf-8-sig')) if not r.get('error')]   # HDX flags duplicate and faulty rows
 def bounds(i,layer,code,keep=lambda p:True,tol=.01):
   z=zipfile.ZipFile(fetch(i,'.geojson.zip'));n=next(n for n in z.namelist() if n.endswith(layer+'.geojson'))
@@ -137,21 +147,24 @@ def gaza():
   names={'PS0255':'North Gaza','PS0260':'Gaza','PS0265':'Deir al Balah','PS0270':'Khan Younis','PS0275':'Rafah'}
   B=bounds('cod-ab-pse','admin2','adm2_srcid',lambda p:p['adm1_srcid']=='PS02',tol=.0004)
   assert set(B)==set(names)==set(food) and sum(f['all'][0] for f in food.values())==nat['all'][0]
-  F=[feature(B[c],names[c],food[c]['3+'][0],[['People projected in crisis-level hunger or worse, Jul to Dec 2026',f"{n(food[c]['3+'][0])} ({round(100*food[c]['3+'][1])}%)"],['Of them, in emergency (Phase 4)',n(food[c]['4'][0])],['People living here, as counted in the analysis',n(food[c]['all'][0])]]) for c in B]
+  U={{'Khan Yunis':'PS0270','Gaza':'PS0260','North Gaza':'PS0255','Rafah':'PS0275','Deir Al-Balah':'PS0265'}[a]:v for a,v in unosat().items()};tot={c:sum(v.values()) for c,v in U.items()};dead={c:v['destroyed'] for c,v in U.items()}
+  F=[feature(B[c],names[c],tot[c],[['Of them, destroyed',f"{n(dead[c])} ({round(100*dead[c]/tot[c])}%)"],['Severely or moderately damaged',n(U[c]['severe']+U[c]['moderate'])],['Possibly damaged',n(U[c]['possible'])],['People projected in crisis-level hunger or worse, Jul to Dec 2026',f"{n(food[c]['3+'][0])} of {n(food[c]['all'][0])} ({round(100*food[c]['3+'][1])}%)"]]) for c in B]
+  order=sorted(tot,key=lambda c:-tot[c])
   write('gaza-areas.json',{'type':'FeatureCollection','features':F})
   m,pct,need,got=money('d5','Aid funding, 2026','FPSE26','Flash Appeal 2026 for the Occupied Palestinian Territory (Gaza and the West Bank)')
   D={'d1':{'t':'OCHA Gaza Strip reported impact snapshot','x':'82% of all structures are destroyed or damaged (source: UNOSAT, as of 16 June 2026). … 76.6% of housing units (371,888 out of 485,361) destroyed or damaged … 1.98 million people (94% of the population) estimated to need shelter and NFI assistance','u':'https://www.ochaopt.org/sites/default/files/Gaza_Reported_Impact_Snapshot_2_December_2026.pdf','date':'December 2, 2026'},
    'd2':{'t':'OCHA humanitarian situation report','x':'Since the ceasefire took effect on 10 October 2025 … Nearly 1.4 million people, representing 65 per cent of Gaza’s population, continue to live in tents … Emergency assistance has reached about 10,800 of 45,400 flood-affected households','u':'https://www.ochaopt.org/content/humanitarian-situation-report-17-december-2026','date':'December 17, 2026'},
    'd3':{'t':'Food insecurity projection (IPC), Gaza Strip','x':f"Projection for July to December 2026: of {n(nat['all'][0])} people, {n(nat['3+'][0])} ({round(100*nat['3+'][1])} per cent) were expected to face crisis-level hunger or worse (Phase 3 or above), including {n(nat['4'][0])} in emergency (Phase 4).",'u':SRC['ipc']['url'],'date':'July to December 2026','made':True},
    'd4':{'t':'UNOSAT damage assessment, Gaza Strip','x':'Among the damaged structures, UNOSAT identified 123,464 destroyed structures, 17,116 severely damaged structures, 33,857 moderately damaged structures, and 23,836 possibly damaged structures for a total of 198,273 affected structures. … This is a preliminary analysis and has not yet been validated in the field.','u':HDX+'unosat-gaza-strip-comprehensive-damage-assessment-11-october-2025','date':'October 11, 2025'},
-   'd5':m}
+   'd5':m,
+   'd6':{'t':'UNOSAT damage assessment by governorate, Gaza Strip','x':'Damaged or destroyed structures by governorate, from satellite images of October 11, 2025: '+'; '.join(f"{names[c]}, {n(tot[c])}, of which {n(dead[c])} destroyed" for c in order)+'. The totals include possible damage. This is a preliminary analysis that was not checked on the ground.','u':HDX+'unosat-gaza-strip-comprehensive-damage-assessment-11-october-2025','date':'October 11, 2025','made':True}}
   return {'id':'gaza','kind':'war','type':'War','title':'War in Gaza','place':'Gaza Strip','date':'2023-10-07','center':[34.39,31.41],'zoom':10.3,
-   'headline':'Two in three people in Gaza were projected to face crisis-level hunger',
+   'headline':'Four in five structures in Gaza are damaged or destroyed',
    'summary':'The war began on October 7, 2023, and a ceasefire took effect on October 10, 2025. In December 2026, nearly 1.4 million people were still living in tents or makeshift shelters, according to OCHA.',
    'facts':[{'label':'Structures damaged or destroyed','value':'82%','date':'June 16, 2026','source':'d1'},{'label':'Living in tents or makeshift shelters','value':'Nearly 1.4 million','date':'December 17, 2026','source':'d2'},{'label':'Projected in crisis-level hunger or worse','value':'1.4 million','date':'July to December 2026','source':'d3'},{'label':'Aid appeal funded','value':f'{pct}%','date':'December 30, 2026','source':'d5'}],
-   'docs':D,'areas':'events/gaza-areas.json','measure':{'label':'People projected in crisis-level hunger or worse, by governorate','unit':'people','date':'July to December 2026','source':'d3'},
+   'docs':D,'areas':'events/gaza-areas.json','measure':{'label':'Structures damaged or destroyed, by governorate','unit':'structures','date':'October 11, 2025','source':'d6'},
    'sources':[{'name':'OCHA occupied Palestinian territory (quoted)','url':'https://www.ochaopt.org/','licence':'© United Nations, short quotes with attribution'},{'name':'UNOSAT, Gaza Strip damage assessment','url':D['d4']['u'],'licence':'CC BY-SA'},SRC['ipc'],SRC['fts'],cod('cod-ab-pse','Palestinian Ministry of Planning and OCHA')],
-   'limits':['The columns show people facing hunger, not damage. Damage figures here are for the whole Gaza Strip.','The hunger figures are a projection made in July 2026, not a count.','Damage is judged from satellite images and was not checked on the ground. Housing figures are as of October 2025.','Governorate populations change as people move. Rafah was counted at only 11,320 people.','The aid appeal covers the West Bank as well as Gaza.','Deaths are not shown. OCHA takes its casualty numbers from the Ministry of Health in Gaza and the Israeli authorities.']}
+   'limits':['The columns count structures, so built-up governorates can rank higher. They use October 2025 images, the newest open data by governorate found. The 82% figure is newer and covers the whole Gaza Strip.','The column totals include 23,836 structures that were only possibly damaged.','The hunger figures are a projection made in July 2026, not a count.','Damage is judged from satellite images and was not checked on the ground.','Governorate populations change as people move. Rafah was counted at only 11,320 people.','The aid appeal covers the West Bank as well as Gaza.','Deaths are not shown. OCHA takes its casualty numbers from the Ministry of Health in Gaza and the Israeli authorities.']}
 if __name__=='__main__':
   for f in(sudan,ukraine,gaza):
     e=f()

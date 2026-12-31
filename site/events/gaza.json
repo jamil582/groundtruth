@@ -10,7 +10,7 @@
   31.41
  ],
  "zoom": 10.3,
- "headline": "Two in three people in Gaza were projected to face crisis-level hunger",
+ "headline": "Four in five structures in Gaza are damaged or destroyed",
  "summary": "The war began on October 7, 2023, and a ceasefire took effect on October 10, 2025. In December 2026, nearly 1.4 million people were still living in tents or makeshift shelters, according to OCHA.",
  "facts": [
   {
@@ -68,14 +68,20 @@
    "x": "Flash Appeal 2026 for the Occupied Palestinian Territory (Gaza and the West Bank): US$4,064,305,808 required and US$1,611,692,324 received, 40 per cent, as reported to the Financial Tracking Service by December 30, 2026.",
    "u": "https://data.humdata.org/dataset/hdx-hapi-funding",
    "date": "December 30, 2026"
+  },
+  "d6": {
+   "t": "UNOSAT damage assessment by governorate, Gaza Strip (our summary of its data)",
+   "x": "Damaged or destroyed structures by governorate, from satellite images of October 11, 2025: Khan Younis, 51,885, of which 33,132 destroyed; Gaza, 51,530, of which 26,379 destroyed; North Gaza, 41,454, of which 29,651 destroyed; Rafah, 35,307, of which 29,009 destroyed; Deir al Balah, 18,097, of which 5,293 destroyed. The totals include possible damage. This is a preliminary analysis that was not checked on the ground.",
+   "u": "https://data.humdata.org/dataset/unosat-gaza-strip-comprehensive-damage-assessment-11-october-2025",
+   "date": "October 11, 2025"
   }
  },
  "areas": "events/gaza-areas.json",
  "measure": {
-  "label": "People projected in crisis-level hunger or worse, by governorate",
-  "unit": "people",
-  "date": "July to December 2026",
-  "source": "d3"
+  "label": "Structures damaged or destroyed, by governorate",
+  "unit": "structures",
+  "date": "October 11, 2025",
+  "source": "d6"
  },
  "sources": [
   {
@@ -105,9 +111,10 @@
   }
  ],
  "limits": [
-  "The columns show people facing hunger, not damage. Damage figures here are for the whole Gaza Strip.",
+  "The columns count structures, so built-up governorates can rank higher. They use October 2025 images, the newest open data by governorate found. The 82% figure is newer and covers the whole Gaza Strip.",
+  "The column totals include 23,836 structures that were only possibly damaged.",
   "The hunger figures are a projection made in July 2026, not a count.",
-  "Damage is judged from satellite images and was not checked on the ground. Housing figures are as of October 2025.",
+  "Damage is judged from satellite images and was not checked on the ground.",
   "Governorate populations change as people move. Rafah was counted at only 11,320 people.",
   "The aid appeal covers the West Bank as well as Gaza.",
   "Deaths are not shown. OCHA takes its casualty numbers from the Ministry of Health in Gaza and the Israeli authorities."
@@ -124,17 +131,22 @@
    "quote": "82% of all structures are destroyed or damaged (source: UNOSAT, as of 16 June 2026)."
   },
   {
+   "text": "UNOSAT reported that Khan Younis had the most damaged or destroyed structures, with 33,132 destroyed, based on a preliminary analysis as of October 11, 2025.",
+   "source": "d6",
+   "quote": "Damaged or destroyed structures by governorate, from satellite images of October 11, 2025: Khan Younis, 51,885, of which 33,132 destroyed; Gaza, 51,530, of which 26,379 destroyed; North Gaza, 41,454, of which 29,651 destroyed; Rafah, 35,307, of which 29,009 destroyed; Deir al Balah, 18,097, of which 5,293 destroyed."
+  },
+  {
    "text": "OCHA’s December 2, 2026 snapshot reports an estimated 1.98 million people, or 94% of the population, need shelter assistance as of that date.",
    "source": "d1",
    "quote": "1.98 million people (94% of the population) estimated to need shelter and NFI assistance"
   },
   {
-   "text": "According to the IPC hunger analysis for July to December 2026, about 1.4 million people were projected to face crisis-level hunger or worse.",
+   "text": "The IPC hunger analysis projected that about 1.4 million people in the Gaza Strip would face crisis-level hunger or worse from July to December 2026.",
    "source": "d3",
    "quote": "Projection for July to December 2026: of 2,118,215 people, 1,412,421 (67 per cent) were expected to face crisis-level hunger or worse (Phase 3 or above), including 211,821 in emergency (Phase 4)."
   },
   {
-   "text": "According to the UN's Financial Tracking Service, 40% of the US$4.1 billion appeal for Gaza and the West Bank was funded by December 30, 2026.",
+   "text": "The UN’s Financial Tracking Service reports US$1.6 billion of the US$4.1 billion appeal for Gaza and the West Bank has been funded as of December 30, 2026.",
    "source": "d5",
    "quote": "Flash Appeal 2026 for the Occupied Palestinian Territory (Gaza and the West Bank): US$4,064,305,808 required and US$1,611,692,324 received, 40 per cent, as reported to the Financial Tracking Service by December 30, 2026."
   }
