@@ -1,0 +1,213 @@
+{
+ "id": "bordeaux",
+ "kind": "disaster",
+ "center": [
+  -1.08175,
+  44.868
+ ],
+ "type": "Wildfire",
+ "title": "France",
+ "place": "Le Porge, near Bordeaux",
+ "date": "2026-07-22",
+ "zoom": 12.9,
+ "headline": "Fire burned the forest on every side of Le Porge",
+ "summary": "The Saumos fire started on July 22 and burned 42,000 hectares west of Bordeaux. The village of Le Porge was left as a green island, with burned houses at its edges.",
+ "facts": [
+  {
+   "label": "Hectares burned",
+   "value": "42,000",
+   "date": "2026-09-28",
+   "source": "d1"
+  },
+  {
+   "label": "People told to leave, more than",
+   "value": "220,000",
+   "date": "2026-09-28",
+   "source": "d1"
+  },
+  {
+   "label": "Homes destroyed",
+   "value": "240",
+   "date": "2026-09-28",
+   "source": "d1"
+  },
+  {
+   "label": "Buildings an AI model flagged as damaged",
+   "value": "446",
+   "date": "2026-08-01",
+   "source": "d2"
+  }
+ ],
+ "docs": {
+  "d1": {
+   "t": "Feux de Forêt",
+   "x": "42,000 hectares burnt in Gironde – a fire of exceptional magnitude. … It began in the town of Saumos, north-west of Bordeaux and near the Arcachon Bay … more than 220,000 people were evacuated as a precautionary measure across 24 municipalities … Their efforts brought the fire under control by the end of July. … The damage to property is also significant, with 240 homes destroyed.",
+   "u": "https://feuxdeforet.fr/en/alerte-info/gironde-l-incendie-geant-de-saumos-officiellement-eteint-apres-42-000-hectares-parcourus-28-09-2026-7258/",
+   "date": "2026-09-28"
+  },
+  "d2": {
+   "t": "Counted from Microsoft AI for Good Lab data",
+   "x": "In the Saumos fire building file, an AI model flagged 446 of 24,987 buildings as damaged. 367 of the flagged buildings are inside the area shown here. People have not checked these flags.",
+   "u": "https://data.humdata.org/dataset/france-wildfires-2026-bordeaux",
+   "date": "2026-08-01"
+  }
+ },
+ "sources": [
+  {
+   "name": "Satellite images, © Vantor 2026, Vantor Open Data",
+   "url": "https://vantor-opendata.s3.amazonaws.com/events/catalog.json",
+   "licence": "CC BY-NC 4.0"
+  },
+  {
+   "name": "Building damage, Saumos fire, Microsoft AI for Good Lab",
+   "url": "https://data.humdata.org/dataset/france-wildfires-2026-bordeaux",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Feux de Forêt report",
+   "url": "https://feuxdeforet.fr/en/alerte-info/gironde-l-incendie-geant-de-saumos-officiellement-eteint-apres-42-000-hectares-parcourus-28-09-2026-7258/",
+   "licence": "short quotes only"
+  }
+ ],
+ "limits": [
+  "The earlier picture is from March, when many trees had no leaves. Some of the colour change is the season.",
+  "The 446 flagged buildings include sheds and barns, so the number is not comparable with the 240 homes.",
+  "The after picture was taken while the fire area was still being watched, ten days after the fire began."
+ ],
+ "images": {
+  "pre": "img/events/bordeaux-pre.jpg",
+  "post": "img/events/bordeaux-post.jpg",
+  "corners": [
+   [
+    -1.1185,
+    44.898
+   ],
+   [
+    -1.045,
+    44.898
+   ],
+   [
+    -1.045,
+    44.838
+   ],
+   [
+    -1.1185,
+    44.838
+   ]
+  ],
+  "preDate": "2026-03-04",
+  "postDate": "2026-08-01",
+  "credit": "© Vantor 2026, CC BY-NC 4.0"
+ },
+ "spots": [
+  {
+   "name": "Houses at the forest edge",
+   "c": [
+    -1.1025,
+    44.8575
+   ],
+   "zoom": 17.0,
+   "note": "Several houses are down to bare walls. The brown trees behind them are scorched pines.",
+   "pre": "img/events/bordeaux-west-pre.jpg",
+   "post": "img/events/bordeaux-west-post.jpg",
+   "corners": [
+    [
+     -1.1055,
+     44.859095
+    ],
+    [
+     -1.0995,
+     44.859095
+    ],
+    [
+     -1.0995,
+     44.855905
+    ],
+    [
+     -1.1055,
+     44.855905
+    ]
+   ]
+  },
+  {
+   "name": "Fields north of Le Porge",
+   "c": [
+    -1.0875,
+    44.8875
+   ],
+   "zoom": 17.0,
+   "note": "The fire crossed the field and burned one group of houses, while those on either side still have their roofs.",
+   "pre": "img/events/bordeaux-north-pre.jpg",
+   "post": "img/events/bordeaux-north-post.jpg",
+   "corners": [
+    [
+     -1.0905,
+     44.889094
+    ],
+    [
+     -1.0845,
+     44.889094
+    ],
+    [
+     -1.0845,
+     44.885906
+    ],
+    [
+     -1.0905,
+     44.885906
+    ]
+   ]
+  },
+  {
+   "name": "The road south-west",
+   "c": [
+    -1.108,
+    44.85
+   ],
+   "zoom": 17.0,
+   "note": "Roofless houses stand next to intact ones along the same road.",
+   "pre": "img/events/bordeaux-road-pre.jpg",
+   "post": "img/events/bordeaux-road-post.jpg",
+   "corners": [
+    [
+     -1.111,
+     44.851595
+    ],
+    [
+     -1.105,
+     44.851595
+    ],
+    [
+     -1.105,
+     44.848405
+    ],
+    [
+     -1.111,
+     44.848405
+    ]
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "text": "The fire began in the town of Saumos, north-west of Bordeaux and near the Arcachon Bay.",
+   "source": "d1",
+   "quote": "It began in the town of Saumos, north-west of Bordeaux and near the Arcachon Bay"
+  },
+  {
+   "text": "More than 220,000 people were evacuated as a precautionary measure across 24 municipalities.",
+   "source": "d1",
+   "quote": "more than 220,000 people were evacuated as a precautionary measure across 24 municipalities"
+  },
+  {
+   "text": "The fire destroyed 240 homes.",
+   "source": "d1",
+   "quote": "240 homes destroyed"
+  },
+  {
+   "text": "The AI model flagged 446 of 24,987 buildings as damaged in the Saumos fire building file.",
+   "source": "d2",
+   "quote": "In the Saumos fire building file, an AI model flagged 446 of 24,987 buildings as damaged"
+  }
+ ]
+}
