@@ -1,0 +1,237 @@
+{
+ "id": "spokane",
+ "kind": "disaster",
+ "center": [
+  -117.5015,
+  47.7125
+ ],
+ "type": "Wildfire",
+ "title": "United States",
+ "place": "Spokane, Washington",
+ "date": "2026-08-01",
+ "zoom": 12.9,
+ "headline": "Fire crossed the river and burned whole streets of north-west Spokane",
+ "summary": "Three wildfires started around Spokane on August 1. One of them, the Old Trails Fire, ran through pine woods into the north-west of the city. The dark area on the map is burned ground.",
+ "facts": [
+  {
+   "label": "Homes destroyed by the three fires",
+   "value": "833",
+   "date": "2026-08-21",
+   "source": "d1"
+  },
+  {
+   "label": "People evacuated",
+   "value": "65,000",
+   "date": "2026-08-03",
+   "source": "d2"
+  },
+  {
+   "label": "Damage, an early estimate, more than",
+   "value": "$1 billion",
+   "date": "2026-08-21",
+   "source": "d1"
+  },
+  {
+   "label": "Buildings marked as damaged in images",
+   "value": "624",
+   "date": "2026-08-05",
+   "source": "d4"
+  }
+ ],
+ "docs": {
+  "d1": {
+   "t": "The Spokesman-Review",
+   "x": "The Old Trails, Autumn Lane and Fairview fires of Aug. 1 destroyed 833 homes. … caused more than $1 billion in damage and will rank as the most expensive wildfire in Washington history.",
+   "u": "https://www.spokesman.com/stories/2026/aug/21/spokane-fire-damages-will-exceed-1-billion/",
+   "date": "2026-08-21"
+  },
+  "d2": {
+   "t": "Wikipedia, Spokane area fires",
+   "x": "65,000 people had been evacuated from Spokane and environs",
+   "u": "https://en.wikipedia.org/wiki/Spokane_area_fires",
+   "date": "2026-08-03"
+  },
+  "d3": {
+   "t": "Everett Post",
+   "x": "The current assessment for the Old Trails Fire shows 577 destroyed structures and 26 structures with major damage.",
+   "u": "https://www.everettpost.com/state-news/spokane-wildfire-recovery-moves-towards-demolition-rebuilding/",
+   "date": "2026-09-16"
+  },
+  "d4": {
+   "t": "Microsoft AI for Good Lab",
+   "x": "Geopackage of impacted buildings. 16,171 buildings total with 624 damaged and 49 unknown",
+   "u": "https://data.humdata.org/dataset/2026-usa-washington-state-spokane-fires",
+   "date": "2026-08-05"
+  }
+ },
+ "sources": [
+  {
+   "name": "Satellite images, © Vantor 2026, Vantor Open Data",
+   "url": "https://vantor-opendata.s3.amazonaws.com/events/catalog.json",
+   "licence": "CC BY-NC 4.0"
+  },
+  {
+   "name": "Building damage, Spokane fires, Microsoft AI for Good Lab",
+   "url": "https://data.humdata.org/dataset/2026-usa-washington-state-spokane-fires",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "Spokane area fires, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Spokane_area_fires",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "name": "The Spokesman-Review report",
+   "url": "https://www.spokesman.com/stories/2026/aug/21/spokane-fire-damages-will-exceed-1-billion/",
+   "licence": "short quotes only"
+  },
+  {
+   "name": "Everett Post report",
+   "url": "https://www.everettpost.com/state-news/spokane-wildfire-recovery-moves-towards-demolition-rebuilding/",
+   "licence": "short quotes only"
+  }
+ ],
+ "limits": [
+  "The pictures show the area burned by the Old Trails Fire, not the other two fires. The 833 homes are for all three.",
+  "The earlier picture has thin cloud over parts of the area.",
+  "The county assessor called the $1 billion figure a guess made before full records were in.",
+  "The 624 damaged buildings come from an analysis of satellite images. The data page does not say how they were checked.",
+  "The red lines at the edge of the burned ground are probably fire retardant dropped from aircraft. That is our reading of the picture, not a reported fact."
+ ],
+ "images": {
+  "pre": "img/events/spokane-pre.jpg",
+  "post": "img/events/spokane-post.jpg",
+  "corners": [
+   [
+    -117.548,
+    47.739
+   ],
+   [
+    -117.455,
+    47.739
+   ],
+   [
+    -117.455,
+    47.686
+   ],
+   [
+    -117.548,
+    47.686
+   ]
+  ],
+  "preDate": "2026-06-23",
+  "postDate": "2026-08-05",
+  "credit": "© Vantor 2026, CC BY-NC 4.0"
+ },
+ "spots": [
+  {
+   "name": "Streets by the highway",
+   "c": [
+    -117.4935,
+    47.7225
+   ],
+   "zoom": 17.3,
+   "note": "Almost every house in this view burned down to its foundations. The analysis marked 84 buildings here as damaged.",
+   "pre": "img/events/spokane-north-pre.jpg",
+   "post": "img/events/spokane-north-post.jpg",
+   "corners": [
+    [
+     -117.496,
+     47.723761
+    ],
+    [
+     -117.491,
+     47.723761
+    ],
+    [
+     -117.491,
+     47.721239
+    ],
+    [
+     -117.496,
+     47.721239
+    ]
+   ]
+  },
+  {
+   "name": "A street against the pines",
+   "c": [
+    -117.4935,
+    47.7165
+   ],
+   "zoom": 17.3,
+   "note": "Both sides of the street burned, and the ground under the pines is charred. The analysis marked 39 buildings here as damaged.",
+   "pre": "img/events/spokane-pines-pre.jpg",
+   "post": "img/events/spokane-pines-post.jpg",
+   "corners": [
+    [
+     -117.496,
+     47.717761
+    ],
+    [
+     -117.491,
+     47.717761
+    ],
+    [
+     -117.491,
+     47.715239
+    ],
+    [
+     -117.496,
+     47.715239
+    ]
+   ]
+  },
+  {
+   "name": "Streets further east",
+   "c": [
+    -117.4785,
+    47.7225
+   ],
+   "zoom": 17.3,
+   "note": "Most houses along the woods are gone, while a few further south still have their roofs. The analysis marked 50 buildings here as damaged.",
+   "pre": "img/events/spokane-east-pre.jpg",
+   "post": "img/events/spokane-east-post.jpg",
+   "corners": [
+    [
+     -117.481,
+     47.723761
+    ],
+    [
+     -117.476,
+     47.723761
+    ],
+    [
+     -117.476,
+     47.721239
+    ],
+    [
+     -117.481,
+     47.721239
+    ]
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "text": "The Old Trails, Autumn Lane and Fairview fires destroyed 833 homes.",
+   "source": "d1",
+   "quote": "destroyed 833 homes"
+  },
+  {
+   "text": "By August 3, 65,000 people had been evacuated from Spokane and environs.",
+   "source": "d2",
+   "quote": "65,000 people had been evacuated from Spokane and environs"
+  },
+  {
+   "text": "An analysis of 16,171 buildings marked 624 as damaged and 49 as unknown.",
+   "source": "d4",
+   "quote": "16,171 buildings total with 624 damaged and 49 unknown"
+  },
+  {
+   "text": "As of September 16, the assessment for the Old Trails Fire showed 577 destroyed structures and 26 with major damage.",
+   "source": "d3",
+   "quote": "The current assessment for the Old Trails Fire shows 577 destroyed structures and 26 structures with major damage"
+  }
+ ]
+}

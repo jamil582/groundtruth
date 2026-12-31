@@ -1,0 +1,245 @@
+{
+ "id": "madagascar",
+ "kind": "disaster",
+ "center": [
+  49.38875,
+  -18.155
+ ],
+ "type": "Cyclone",
+ "title": "Madagascar",
+ "place": "Toamasina",
+ "date": "2026-02-10",
+ "zoom": 13,
+ "headline": "Cyclone Gezani stripped the trees and roofs of Toamasina",
+ "summary": "Cyclone Gezani hit Madagascar's main port on February 10 with gusts of up to 250 km an hour. In early January the city was green. Five days after the storm its trees were bare and roofs were torn across the city.",
+ "facts": [
+  {
+   "label": "People killed, at least",
+   "value": "59",
+   "date": "2026-02-16",
+   "source": "d1"
+  },
+  {
+   "label": "Houses destroyed",
+   "value": "17,980",
+   "date": "2026-02-12",
+   "source": "d2"
+  },
+  {
+   "label": "People affected, more than",
+   "value": "270,000",
+   "date": "2026-02-17",
+   "source": "d3"
+  },
+  {
+   "label": "People displaced, over",
+   "value": "16,000",
+   "date": "2026-02-17",
+   "source": "d3"
+  }
+ ],
+ "docs": {
+  "d1": {
+   "t": "Wikipedia, 2026 in Madagascar",
+   "x": "Cyclone Gezani makes landfall over Toamasina, leaving at least 59 people dead and 15 missing, and destroying 75% of the city.",
+   "u": "https://en.wikipedia.org/wiki/2026_in_Madagascar",
+   "date": "2026-02-16"
+  },
+  "d2": {
+   "t": "Associated Press",
+   "x": "17,980 houses were destroyed and more than 37,000 others were damaged … President Michael Randrianirina said 75% of the city was damaged or destroyed. … Almost every building sustained major damage by having their roofs or other parts of the structures ripped off.",
+   "u": "https://www.wsls.com/news/world/2026/02/12/cyclone-gezani-leaves-36-dead-and-thousands-of-homes-destroyed-in-madagascar/",
+   "date": "2026-02-12"
+  },
+  "d3": {
+   "t": "UNICEF",
+   "x": "Tropical Cyclone Gezani made landfall in the district of Toamasina II on the afternoon of 10 February 2026 … Gezani has affected more than 270,000 people and displaced over 16,000 … At least 6,000 children have been displaced and nearly 29,000 are unable to attend school",
+   "u": "https://www.unicef.org/press-releases/successive-cyclones-put-children-risk-madagascar",
+   "date": "2026-02-17"
+  },
+  "d4": {
+   "t": "UN Geneva, World Food Programme briefing",
+   "x": "wind gusts of up to 250 kilometres per hour. … According to the authorities 80 per cent of the city has suffered damage … it is 'running on roughly five per cent electricity at the moment.' … There's no water and one of WFP's warehouses and our office was also completely destroyed during the cyclone",
+   "u": "https://www.unognewsroom.org/story/en/2997/madagascar-cyclone-gezani-wfp",
+   "date": "2026-02-13"
+  }
+ },
+ "sources": [
+  {
+   "name": "Satellite images, © Vantor 2026, Vantor Open Data",
+   "url": "https://vantor-opendata.s3.amazonaws.com/events/catalog.json",
+   "licence": "CC BY-NC 4.0"
+  },
+  {
+   "name": "2026 in Madagascar, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2026_in_Madagascar",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "name": "Associated Press report",
+   "url": "https://www.wsls.com/news/world/2026/02/12/cyclone-gezani-leaves-36-dead-and-thousands-of-homes-destroyed-in-madagascar/",
+   "licence": "short quotes only"
+  },
+  {
+   "name": "UNICEF press release",
+   "url": "https://www.unicef.org/press-releases/successive-cyclones-put-children-risk-madagascar",
+   "licence": "short quotes only"
+  },
+  {
+   "name": "UN Geneva news",
+   "url": "https://www.unognewsroom.org/story/en/2997/madagascar-cyclone-gezani-wfp",
+   "licence": "short quotes only"
+  }
+ ],
+ "limits": [
+  "No open building-by-building damage data was found for this storm, so the close-up notes describe what can be seen, not a count.",
+  "The figures date from the first week after the storm. The share of the city damaged is given as 75% or 80% in different reports.",
+  "The after picture was taken with a lower sun, which makes shadows longer."
+ ],
+ "images": {
+  "pre": "img/events/madagascar-pre.jpg",
+  "post": "img/events/madagascar-post.jpg",
+  "corners": [
+   [
+    49.365,
+    -18.132
+   ],
+   [
+    49.4125,
+    -18.132
+   ],
+   [
+    49.4125,
+    -18.178
+   ],
+   [
+    49.365,
+    -18.178
+   ]
+  ],
+  "preDate": "2026-01-04",
+  "postDate": "2026-02-15",
+  "credit": "© Vantor 2026, CC BY-NC 4.0"
+ },
+ "spots": [
+  {
+   "name": "Homes along the canal",
+   "c": [
+    49.395,
+    -18.165
+   ],
+   "zoom": 17.3,
+   "note": "Trees along the canal are stripped bare, and roofs are missing or broken on both banks.",
+   "pre": "img/events/madagascar-canal-pre.jpg",
+   "post": "img/events/madagascar-canal-post.jpg",
+   "corners": [
+    [
+     49.3925,
+     -18.163218
+    ],
+    [
+     49.3975,
+     -18.163218
+    ],
+    [
+     49.3975,
+     -18.166782
+    ],
+    [
+     49.3925,
+     -18.166782
+    ]
+   ]
+  },
+  {
+   "name": "Western neighbourhoods",
+   "c": [
+    49.38,
+    -18.16
+   ],
+   "zoom": 17.3,
+   "note": "The tree cover is gone, water stands in the gardens, and debris lies between the houses.",
+   "pre": "img/events/madagascar-inland-pre.jpg",
+   "post": "img/events/madagascar-inland-post.jpg",
+   "corners": [
+    [
+     49.3775,
+     -18.158218
+    ],
+    [
+     49.3825,
+     -18.158218
+    ],
+    [
+     49.3825,
+     -18.161782
+    ],
+    [
+     49.3775,
+     -18.161782
+    ]
+   ]
+  },
+  {
+   "name": "Around the stadium",
+   "c": [
+    49.385,
+    -18.145
+   ],
+   "zoom": 17.3,
+   "note": "Large roofs are torn, and the trees between the houses have lost their leaves.",
+   "pre": "img/events/madagascar-stadium-pre.jpg",
+   "post": "img/events/madagascar-stadium-post.jpg",
+   "corners": [
+    [
+     49.3825,
+     -18.143218
+    ],
+    [
+     49.3875,
+     -18.143218
+    ],
+    [
+     49.3875,
+     -18.146782
+    ],
+    [
+     49.3825,
+     -18.146782
+    ]
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "text": "The cyclone left at least 59 people dead and 15 missing.",
+   "source": "d1",
+   "quote": "leaving at least 59 people dead and 15 missing"
+  },
+  {
+   "text": "The cyclone destroyed 17,980 houses and damaged more than 37,000 others.",
+   "source": "d2",
+   "quote": "17,980 houses were destroyed and more than 37,000 others were damaged"
+  },
+  {
+   "text": "Authorities reported that 80 per cent of the city was damaged.",
+   "source": "d4",
+   "quote": "According to the authorities 80 per cent of the city has suffered damage"
+  },
+  {
+   "text": "Gezani affected more than 270,000 people and displaced over 16,000.",
+   "source": "d3",
+   "quote": "Gezani has affected more than 270,000 people and displaced over 16,000"
+  },
+  {
+   "text": "The storm completely destroyed one of the World Food Programme's warehouses and its office.",
+   "source": "d4",
+   "quote": "one of WFP's warehouses and our office was also completely destroyed during the cyclone"
+  },
+  {
+   "text": "At least 6,000 children were displaced and nearly 29,000 were unable to attend school.",
+   "source": "d3",
+   "quote": "At least 6,000 children have been displaced and nearly 29,000 are unable to attend school"
+  }
+ ]
+}

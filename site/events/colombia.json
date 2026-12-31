@@ -1,0 +1,231 @@
+{
+ "id": "colombia",
+ "kind": "disaster",
+ "center": [
+  -75.692,
+  4.8105
+ ],
+ "type": "Earthquake",
+ "title": "Colombia",
+ "place": "Pereira",
+ "date": "2026-08-10",
+ "zoom": 13.2,
+ "headline": "At least 65 buildings collapsed in Pereira, scattered through a city that still stands",
+ "summary": "A magnitude 7.4 earthquake struck western Colombia on August 10. Pereira lost more than 100 people. From above most of the city looks unchanged, so the damage only shows up close.",
+ "facts": [
+  {
+   "label": "People killed in Colombia, at least",
+   "value": "335",
+   "date": "2026-12-21",
+   "source": "d1"
+  },
+  {
+   "label": "People killed in Pereira, at least",
+   "value": "107",
+   "date": "2026-12-21",
+   "source": "d2"
+  },
+  {
+   "label": "Homes destroyed in Colombia, at least",
+   "value": "36,478",
+   "date": "2026-12-21",
+   "source": "d1"
+  },
+  {
+   "label": "Damaged buildings confirmed from images",
+   "value": "292",
+   "date": "2026-08-13",
+   "source": "d4"
+  }
+ ],
+ "docs": {
+  "d1": {
+   "t": "Wikipedia, 2026 Colombia earthquake",
+   "x": "On 10 August 2026, a Mw 7.4–7.5 earthquake struck the department of Chocó in Colombia, killing at least 335 people, injuring more than 4,600 others, leaving 111 confirmed missing and causing extensive damage across the country. … Across the country, at least 206,931 homes were damaged, 36,478 others were destroyed, and 743 buildings collapsed",
+   "u": "https://en.wikipedia.org/wiki/2026_Colombia_earthquake",
+   "date": "2026-12-21"
+  },
+  "d2": {
+   "t": "Wikipedia, 2026 Colombia earthquake, Pereira",
+   "x": "At least 107 people were killed in Pereira … In the city, at least 65 buildings collapsed, including 15 in which people were trapped in the immediate aftermath.",
+   "u": "https://en.wikipedia.org/wiki/2026_Colombia_earthquake",
+   "date": "2026-12-21"
+  },
+  "d3": {
+   "t": "Microsoft AI for Good Lab, Pereira extended",
+   "x": "Out of a total of 77,589 building footprints with predictions in the study area, 6,582 were fully obscured by clouds. Of the remaining 71,007 non-cloudy footprints, the model predicted that 441 (0.6%) were damaged to some extent.",
+   "u": "https://data.humdata.org/dataset/colombia-2026-earthquake-pereira-extended",
+   "date": "2026-08-13"
+  },
+  "d4": {
+   "t": "Counted from Microsoft AI for Good Lab data",
+   "x": "In the Pereira building file, reviewers who inspected the images marked 292 buildings as damaged. 212 of them are inside the area shown here.",
+   "u": "https://data.humdata.org/dataset/colombia-2026-earthquake-pereira-extended",
+   "date": "2026-08-13"
+  }
+ },
+ "sources": [
+  {
+   "name": "Satellite images, © Vantor 2026, Vantor Open Data",
+   "url": "https://vantor-opendata.s3.amazonaws.com/events/catalog.json",
+   "licence": "CC BY-NC 4.0"
+  },
+  {
+   "name": "Building damage in Pereira, Microsoft AI for Good Lab",
+   "url": "https://data.humdata.org/dataset/colombia-2026-earthquake-pereira-extended",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "name": "2026 Colombia earthquake, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2026_Colombia_earthquake",
+   "licence": "CC BY-SA 4.0"
+  }
+ ],
+ "limits": [
+  "The earlier picture has thin cloud over the south of the city, and its close-ups were given extra contrast.",
+  "The two pictures were taken from different angles, so tall buildings lean differently.",
+  "Buildings that lost only their lower floors can look whole from above. In the damage file, \"confirmed\" can also mean that the ground next to a building was damaged.",
+  "Casualty figures come from Wikipedia as read on December 21, not directly from the authorities."
+ ],
+ "images": {
+  "pre": "img/events/colombia-pre.jpg",
+  "post": "img/events/colombia-post.jpg",
+  "corners": [
+   [
+    -75.712,
+    4.826
+   ],
+   [
+    -75.672,
+    4.826
+   ],
+   [
+    -75.672,
+    4.795
+   ],
+   [
+    -75.712,
+    4.795
+   ]
+  ],
+  "preDate": "2026-07-31",
+  "postDate": "2026-08-13",
+  "credit": "© Vantor 2026, CC BY-NC 4.0"
+ },
+ "spots": [
+  {
+   "name": "Streets beside a city park",
+   "c": [
+    -75.6888,
+    4.8138
+   ],
+   "zoom": 18.2,
+   "note": "Pale rubble fills the street south of the park. Reviewers confirmed damage at 18 buildings in this close-up.",
+   "pre": "img/events/colombia-park-pre.jpg",
+   "post": "img/events/colombia-park-post.jpg",
+   "corners": [
+    [
+     -75.6901,
+     4.814772
+    ],
+    [
+     -75.6875,
+     4.814772
+    ],
+    [
+     -75.6875,
+     4.812828
+    ],
+    [
+     -75.6901,
+     4.812828
+    ]
+   ]
+  },
+  {
+   "name": "Blocks under the viaduct",
+   "c": [
+    -75.6888,
+    4.8112
+   ],
+   "zoom": 18.2,
+   "note": "Rubble and heavy machines line the streets on both sides of the road. Reviewers confirmed damage at 13 buildings in this close-up.",
+   "pre": "img/events/colombia-viaduct-pre.jpg",
+   "post": "img/events/colombia-viaduct-post.jpg",
+   "corners": [
+    [
+     -75.6901,
+     4.812172
+    ],
+    [
+     -75.6875,
+     4.812172
+    ],
+    [
+     -75.6875,
+     4.810228
+    ],
+    [
+     -75.6901,
+     4.810228
+    ]
+   ]
+  },
+  {
+   "name": "South-east of the centre",
+   "c": [
+    -75.6862,
+    4.8088
+   ],
+   "zoom": 18.2,
+   "note": "Collapsed roofs show along the street at the top. Reviewers confirmed damage at 27 buildings in this close-up.",
+   "pre": "img/events/colombia-south-pre.jpg",
+   "post": "img/events/colombia-south-post.jpg",
+   "corners": [
+    [
+     -75.6875,
+     4.809772
+    ],
+    [
+     -75.6849,
+     4.809772
+    ],
+    [
+     -75.6849,
+     4.807828
+    ],
+    [
+     -75.6875,
+     4.807828
+    ]
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "text": "The earthquake in Colombia killed at least 335 people and injured more than 4,600 others.",
+   "source": "d1",
+   "quote": "killing at least 335 people, injuring more than 4,600 others"
+  },
+  {
+   "text": "At least 107 people were killed in Pereira.",
+   "source": "d2",
+   "quote": "At least 107 people were killed in Pereira"
+  },
+  {
+   "text": "At least 65 buildings collapsed, including 15 in which people were trapped.",
+   "source": "d2",
+   "quote": "at least 65 buildings collapsed, including 15 in which people were trapped in the immediate aftermath"
+  },
+  {
+   "text": "Across the country, at least 206,931 homes were damaged and 36,478 were destroyed.",
+   "source": "d1",
+   "quote": "Across the country, at least 206,931 homes were damaged, 36,478 others were destroyed, and 743 buildings collapsed"
+  },
+  {
+   "text": "Reviewers who inspected the satellite images marked 292 buildings in Pereira as damaged.",
+   "source": "d4",
+   "quote": "reviewers who inspected the images marked 292 buildings as damaged"
+  }
+ ]
+}
