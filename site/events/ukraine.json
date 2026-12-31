@@ -40,11 +40,10 @@
  ],
  "docs": {
   "d1": {
-   "t": "Fifth Rapid Damage and Needs Assessment, by the World Bank, the Government of Ukraine, the European Union and the United Nations",
+   "t": "World Bank, Ukraine, EU and UN damage assessment (our summary of its data)",
    "x": "Total damage to December 31, 2025: US$195.1 billion. The largest totals by region are Donetsk, US$53.0 billion; Kharkiv, US$32.3 billion; Zaporizhzhia, US$19.3 billion; Luhansk, US$15.5 billion; and Kherson, US$14.1 billion. Recovery needs total US$587.7 billion.",
    "u": "https://documents1.worldbank.org/curated/en/099022026094036395/pdf/P514499-22f93f3a-4278-42bc-b907-db9553d12069.pdf",
-   "date": "December 31, 2025",
-   "made": true
+   "date": "December 31, 2025"
   },
   "d2": {
    "t": "World Bank on the same assessment",
@@ -59,16 +58,15 @@
    "date": "January 2026"
   },
   "d4": {
-   "t": "UN Financial Tracking Service: aid funding, 2026",
+   "t": "UN Financial Tracking Service: aid funding, 2026 (our summary of its data)",
    "x": "Ukraine Humanitarian Needs and Response Plan 2026: US$2,303,961,975 required and US$1,825,176,805 received, 79 per cent, as reported to the Financial Tracking Service by December 30, 2026.",
    "u": "https://data.humdata.org/dataset/hdx-hapi-funding",
-   "date": "December 30, 2026",
-   "made": true
+   "date": "December 30, 2026"
   }
  },
  "areas": "events/ukraine-areas.json",
  "measure": {
-  "label": "Damage in each region",
+  "label": "Damage in each region, in billions of US dollars",
   "unit": "billion US$",
   "date": "December 31, 2025",
   "source": "d1"

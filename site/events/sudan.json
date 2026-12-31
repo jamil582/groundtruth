@@ -46,25 +46,22 @@
    "date": "October 27, 2026"
   },
   "d2": {
-   "t": "Food insecurity analysis (IPC), Sudan",
+   "t": "Food insecurity analysis (IPC), Sudan (our summary of its data)",
    "x": "February to May 2026: of 47,535,794 people analysed, 19,466,533 (41 per cent) faced crisis-level hunger or worse (Phase 3 or above). 134,808 of them were in catastrophe (Phase 5).",
    "u": "https://data.humdata.org/dataset/hdx-hapi-food-security",
-   "date": "February to May 2026",
-   "made": true
+   "date": "February to May 2026"
   },
   "d3": {
-   "t": "Humanitarian needs, Sudan 2026",
+   "t": "Humanitarian needs, Sudan 2026 (our summary of its data)",
    "x": "2026 plan: 33,699,770 people in need of aid in Sudan, of whom 20,419,163 were targeted for help.",
    "u": "https://data.humdata.org/dataset/global-hpc-hno",
-   "date": "2026 plan",
-   "made": true
+   "date": "2026 plan"
   },
   "d4": {
-   "t": "UN Financial Tracking Service: aid funding, 2026",
+   "t": "UN Financial Tracking Service: aid funding, 2026 (our summary of its data)",
    "x": "Sudan Humanitarian Needs and Response Plan 2026: US$2,866,228,593 required and US$1,591,208,086 received, 56 per cent, as reported to the Financial Tracking Service by December 30, 2026.",
    "u": "https://data.humdata.org/dataset/hdx-hapi-funding",
-   "date": "December 30, 2026",
-   "made": true
+   "date": "December 30, 2026"
   },
   "d5": {
    "t": "UNOSAT damage assessment, El Fasher",

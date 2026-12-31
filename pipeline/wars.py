@@ -120,7 +120,7 @@ def ukraine():
   m,pct,need,got=money('d4','Aid funding, 2026','HUKR26','Ukraine Humanitarian Needs and Response Plan 2026')
   R='https://documents1.worldbank.org/curated/en/099022026094036395/pdf/P514499-22f93f3a-4278-42bc-b907-db9553d12069.pdf'
   H='https://www.unhcr.org/ua/sites/ua/files/2026-01/Ukraine%20HNRP%202026%20Humanitarian%20Needs%20and%20Response%20Plan%20EN.pdf'
-  D={'d1':{'t':'Fifth Rapid Damage and Needs Assessment, by the World Bank, the Government of Ukraine, the European Union and the United Nations','x':'Total damage to December 31, 2025: US$195.1 billion. The largest totals by region are Donetsk, US$53.0 billion; Kharkiv, US$32.3 billion; Zaporizhzhia, US$19.3 billion; Luhansk, US$15.5 billion; and Kherson, US$14.1 billion. Recovery needs total US$587.7 billion.','u':R,'date':'December 31, 2025','made':True},
+  D={'d1':{'t':'World Bank, Ukraine, EU and UN damage assessment','x':'Total damage to December 31, 2025: US$195.1 billion. The largest totals by region are Donetsk, US$53.0 billion; Kharkiv, US$32.3 billion; Zaporizhzhia, US$19.3 billion; Luhansk, US$15.5 billion; and Kherson, US$14.1 billion. Recovery needs total US$587.7 billion.','u':R,'date':'December 31, 2025','made':True},
    'd2':{'t':'World Bank on the same assessment','x':'As of December 31, 2025, 14 percent of housing has been damaged or destroyed, impacting over three million households.','u':'https://www.worldbank.org/en/news/press-release/2026/02/23/updated-ukraine-recovery-and-reconstruction-needs-assessment-released','date':'February 23, 2026'},
    'd3':{'t':'Humanitarian Needs and Response Plan 2026, Ukraine','x':'In 2026, 10.8 million people will be in need of humanitarian assistance, compared to 12.7 million in 2025. This reduction does not signal an improvement in conditions. … Of nearly 3.7 million people internally displaced, 73 per cent have been displaced for more than two years','u':H,'date':'January 2026'},
    'd4':m}
@@ -128,7 +128,7 @@ def ukraine():
    'headline':'Three regions hold more than half of the damage in Ukraine',
    'summary':f'By December 31, 2025, the war had caused an estimated US$195.1 billion in direct damage. Donetsk, Kharkiv and Zaporizhzhia account for {round(100*top/195.1)}% of it.',
    'facts':[{'label':'Direct damage','value':'US$195.1 billion','date':'December 31, 2025','source':'d1'},{'label':'Homes damaged or destroyed','value':'14%','date':'December 31, 2025','source':'d2'},{'label':'People displaced inside Ukraine','value':'Nearly 3.7 million','date':'January 2026','source':'d3'},{'label':'People in need of aid','value':'10.8 million','date':'2026 plan','source':'d3'}],
-   'docs':D,'areas':'events/ukraine-areas.json','measure':{'label':'Damage in each region','unit':'billion US$','date':'December 31, 2025','source':'d1'},
+   'docs':D,'areas':'events/ukraine-areas.json','measure':{'label':'Damage in each region, in billions of US dollars','unit':'billion US$','date':'December 31, 2025','source':'d1'},
    'sources':[{'name':'World Bank, Government of Ukraine, European Union and United Nations, Fifth Rapid Damage and Needs Assessment','url':R,'licence':'© World Bank, non-commercial use with attribution'},{'name':'OCHA, Ukraine Humanitarian Needs and Response Plan 2026 (quoted)','url':H,'licence':'© United Nations, short quotes with attribution'},{'name':'OCHA needs by region, 2025, via HDX','url':HDX+'ukraine-humanitarian-needs','licence':'CC BY'},SRC['fts'],cod('cod-ab-ukr','Kartographia and OCHA')],
    'limits':['Damage is measured in money, so regions with costly industry and housing rank higher. It does not count people.','US$6.8 billion of damage is not assigned to a region. Regional figures are rounded and may not add up exactly.','People in need by region are from the 2025 plan. No open regional figures for 2026 were found.','There are no figures for Crimea and Sevastopol in these sources.','Regional displacement estimates by IOM exist, but their licence does not allow reuse here.']}
 
@@ -154,8 +154,11 @@ def gaza():
    'limits':['The columns show people facing hunger, not damage. Damage figures here are for the whole Gaza Strip.','The hunger figures are a projection made in July 2026, not a count.','Damage is judged from satellite images and was not checked on the ground. Housing figures are as of October 2025.','Governorate populations change as people move. Rafah was counted at only 11,320 people.','The aid appeal covers the West Bank as well as Gaza.','Deaths are not shown. OCHA takes its casualty numbers from the Ministry of Health in Gaza and the Israeli authorities.']}
 if __name__=='__main__':
   for f in(sudan,ukraine,gaza):
-    e=f();p=f"{OUT}/{e['id']}.json"
+    e=f()
+    for d in e['docs'].values():  # our wording of a data table, not a quotation, so say so to the reader
+      if d.pop('made',0):d['t']+=' (our summary of its data)'
+    p=f"{OUT}/{e['id']}.json"
     if os.path.exists(p):  # keep the reviewed brief
       o=json.load(open(p))
-      if o.get('claims') and o['docs']==e['docs']:e['claims']=o['claims']
+      if o.get('claims') and {k:d['x'] for k,d in o['docs'].items()}=={k:d['x'] for k,d in e['docs'].items()}:e['claims']=o['claims']
     write(e['id']+'.json',e)
