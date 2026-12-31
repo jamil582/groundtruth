@@ -70,7 +70,7 @@ function list(){
  <p class="src" style="margin-top:28px">A demonstration built from public data. It is not for use in a live emergency. Alerts: <a href="https://earthquake.usgs.gov/earthquakes/feed/">USGS</a> and <a href="https://data.humdata.org/dataset/gdacs-rss-information">GDACS</a>, CC BY. Globe: Natural Earth.</p>`}
 
 function detail(e){const ids=[...new Set((e.claims||[]).map(c=>c.source))],n=id=>ids.indexOf(id)+1,rows=e.geo?e.geo.features.map(f=>f.properties).filter(p=>+p.value).sort((a,b)=>b.value-a.value):[];
- $('#panel').innerHTML=`<a class="home" href="#world">All disasters and wars</a><h3>${esc(e.headline)}</h3><p>${esc(e.summary)}</p>
+ $('#panel').innerHTML=`<a class="home" href="#world">Back to the globe</a><h3>${esc(e.headline)}</h3><p>${esc(e.summary)}</p>
  ${e.facts?`<dl class="facts">${e.facts.map(f=>`<div><dt>${esc(f.label)}<br><span class="src">${[day(f.date),e.docs?.[f.source]?.t].filter(Boolean).map(x=>x).join(', ')}</span></dt><dd>${esc(f.value)}</dd></div>`).join('')}</dl>`:''}
  ${e.spots?.length?`<h2>Look closer</h2><div id="spots">${e.spots.map((s,i)=>`<button data-spot="${i}">${esc(s.name)}</button>`).join('')}</div><p id="note" class="src"></p>`:''}
  ${rows.length?`<h2>${esc(e.measure.label)}</h2>${rows.slice(0,10).map(p=>`<button class="war-row" data-area="${esc(p.name)}"><span>${esc(p.name)}</span><i style="--w:${p.value/rows[0].value*100}%"></i><b>${num(p.value)}</b></button>`).join('')}${rows.length>10?`<p class="src">The ten highest of ${rows.length}.</p>`:''}`:''}
@@ -94,7 +94,7 @@ function show(){marks.forEach(m=>cur?m.remove():m.addTo(G));G.setLayoutProperty(
 async function route(first){const h=location.hash.slice(1),ven=VEN.includes(h);if(!first&&$('#ven').hidden===ven)scrollTo(0,0);
  if(!first&&!ven){scrollTo(0,0);$('#world aside').scrollTop=0}
  $('#world').hidden=ven;$('#ven').hidden=!ven;
- if(ven){document.title='Groundtruth Venezuela';if(!started){started=true;startVenezuela()}else window.showVenezuela?.(h==='venezuela'||h==='coast'?null:h);return}
+ if(ven){document.title='Groundtruth, Venezuela';if(!started){started=true;startVenezuela()}else window.showVenezuela?.(h==='venezuela'||h==='coast'?null:h);return}
  document.title='Groundtruth';G.resize();const e=EV.find(x=>x.id===h&&!x.full)||null,was=cur;cur=e;$('#lead').hidden=!!e;show();
  if(!e){list();await stage({});if(was||!first)fly(home());spin=!calm;return}
  detail(e);await stage(e);if(cur!==e)return;if(e.areas)detail(e);frame(e,first)}
@@ -111,6 +111,7 @@ Promise.all([get('events/index.json').then(k=>Promise.all(k.map(i=>get(`events/$
  G.on('click','x-col',ev=>area(ev.features[0].properties,ev.lngLat));
  for(const l of ['live','x-col']){G.on('mouseenter',l,()=>G.getCanvas().style.cursor='pointer');G.on('mouseleave',l,()=>G.getCanvas().style.cursor='')}
  marks=EV.map(e=>{const b=document.createElement('button');b.className=`mk ${e.kind} ${e.side||''}`;b.style.setProperty('--k',`var(${COL[e.kind]})`);b.innerHTML=`<i></i><span>${esc(e.title)}</span>`;b.onclick=()=>location.hash=e.id;const m=new maplibregl.Marker({element:b,opacityWhenCovered:'0'}).setLngLat(e.center);b.setAttribute('aria-label',`${e.title}, ${e.type}`);return m});
+ if(EV.some(e=>e.kind==='war'))$('#lead').textContent='Disasters and wars, seen from above, with the evidence behind every sentence.';
  route(true);turn();window.GTLive?.watch(l=>{live=l;paint();if(!cur&&!$('#world').hidden){const y=$('#world aside').scrollTop,a=document.activeElement?.dataset?.live;list();$('#world aside').scrollTop=y;if(a)$(`[data-live="${CSS.escape(a)}"]`)?.focus()}},5);addEventListener('hashchange',()=>route())}).catch(e=>{$('#panel').innerHTML='<p>The globe could not load. Reload the page to try again.</p>';console.error(e)});
 new ResizeObserver(()=>slide()).observe($('#globe'));
 }
