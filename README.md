@@ -13,7 +13,7 @@
 | 1. Map, timeline and evidence layers | Built |
 | 2. Cited incidents from images and reports, with Cohere Command A+, Embed 5 and Rerank 5 | Built |
 | Globe, three wars and live alerts | Built |
-| Four more 2026 disasters: Nepal, Colombia, France, Madagascar | Built |
+| Five more 2026 disasters: Nepal, Colombia, France, Madagascar, United States | Built |
 | 3. Decision desk: compare responses, approve or reject, keep a log | Built |
 | 4. Public demo and walkthrough video | Not started |
 
@@ -110,9 +110,9 @@ The Cohere scripts are in `pipeline/cohere` and read `COHERE_API_KEY`. They are 
 | Parish boundaries | [COD-AB Venezuela](https://data.humdata.org/dataset/cod-ab-ven) | CC BY-IGO |
 | Reports | [Wikipedia](https://en.wikipedia.org/wiki/2026_Venezuela_earthquakes) | CC BY-SA 4.0 |
 | Land heights | Copernicus DEM GLO-30, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved | Free use with attribution |
-| Nepal, Colombia, France and Madagascar images, © Vantor 2026 | [Vantor Open Data](https://vantor-opendata.s3.amazonaws.com/events/catalog.json) | CC BY-NC 4.0 |
-| Building data for Nepal, Pereira and Bordeaux | Microsoft AI for Good Lab, via HDX | CC BY 4.0 |
-| Figures for those four events | Wikipedia (CC BY-SA 4.0); short quotes from ADRC, World Bank, AP, UNICEF, UN Geneva and Feux de Forêt, read through a web fetch tool | As listed |
+| Nepal, Colombia, France, Madagascar and Spokane images, © Vantor 2026 | [Vantor Open Data](https://vantor-opendata.s3.amazonaws.com/events/catalog.json) | CC BY-NC 4.0 |
+| Building data for Nepal, Pereira, Bordeaux and Spokane | Microsoft AI for Good Lab, via HDX | CC BY 4.0 |
+| Figures for those five events | Wikipedia (CC BY-SA 4.0); short quotes from ADRC, World Bank, AP, UNICEF, UN Geneva, Feux de Forêt, The Spokesman-Review and Everett Post, read through a web fetch tool | As listed |
 | Sudan | IOM displacement (CC BY), IPC hunger analysis (CC BY), UNOSAT El Fasher damage (CC BY-SA), OCHA needs (CC BY-IGO) | As listed |
 | Ukraine | World Bank and partners' damage assessment (© World Bank, non-commercial use with attribution), OCHA plan (short quotes), OCHA needs (CC BY) | As listed |
 | Gaza | OCHA reports (short quotes), IPC hunger analysis (CC BY), UNOSAT damage (CC BY-SA) | As listed |

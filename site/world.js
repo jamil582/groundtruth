@@ -42,10 +42,11 @@ maplibregl.addProtocol('relief',async q=>{const [,id,k]=q.url.match(/^relief:\/\
 const relief=(m,e)=>{const d=e.dem;lands[e.id]??=Promise.all([fetch(d.list).then(r=>r.json()),fetch(d.image).then(r=>r.blob()).then(b=>createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'}))]);
  m.addSource('x-dem',{type:'raster-dem',encoding:'terrarium',tileSize:256,minzoom:d.minzoom,maxzoom:d.maxzoom,bounds:d.bounds,tiles:[`relief://${e.id}/{z}/{x}/{y}`]});m.setTerrain({source:'x-dem',exaggeration:1.3})};
 async function stage(e){for(const m of [G,H])m?.setTerrain(null);
- clear(G);if(H)clear(H);$('#wkey').hidden=true;pop?.remove();
- if(e.images){under();await ready(H);if(cur!==e)return;const im=e.images;photo(H,'main',im.pre,im.corners);photo(G,'main',im.post,im.corners);
+ clear(G);if(H)clear(H);$('#wkey').hidden=$('#wload').hidden=true;pop?.remove();
+ if(e.images){$('#wload').hidden=false;under();await ready(H);if(cur!==e)return;const im=e.images;photo(H,'main',im.pre,im.corners);photo(G,'main',im.post,im.corners);
   (e.spots||[]).forEach((s,i)=>{if(s.pre&&s.post&&s.corners){photo(H,'s'+i,s.pre,s.corners,(s.zoom||15)-1.5);photo(G,'s'+i,s.post,s.corners,(s.zoom||15)-1.5)}});
-  $('#wB').textContent='Before, '+day(im.preDate).replace(/, 2026$/,'');$('#wA').textContent='After, '+day(im.postDate).replace(/, 2026$/,'');if(e.dem)for(const m of [G,H])relief(m,e);cut=.5}
+  $('#wB').textContent='Before, '+day(im.preDate).replace(/, 2026$/,'');$('#wA').textContent='After, '+day(im.postDate).replace(/, 2026$/,'');if(e.dem)for(const m of [G,H])relief(m,e);cut=.5;
+  Promise.all([G,H].map(m=>new Promise(r=>m.once('idle',r)))).then(()=>{if(cur===e)$('#wload').hidden=true})}
  if(e.areas){const g=e.geo??=await fetch(e.areas).then(r=>r.json());if(cur!==e)return;const v=g.features.map(f=>+f.properties.value||0),max=Math.max(...v),b=box(g),tall=(b.getNorth()-b.getSouth())*111000*.32;
   const t=['/',['to-number',['get','value'],0],max],c=['interpolate',['linear'],t,0,'#6d6a55',.25,css('--sand'),1,css('--coral')];
   G.addSource('x-a',{type:'geojson',data:g});G.addLayer({id:'x-col',type:'fill-extrusion',source:'x-a',paint:{'fill-extrusion-color':c,'fill-extrusion-height':['*',tall,t],'fill-extrusion-opacity':.9}});

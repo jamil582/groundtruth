@@ -23,7 +23,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-a
 .split i::before{left:6px;border-right-color:var(--sea)}.split i::after{right:6px;border-left-color:var(--sea)}
 .tag{position:absolute;top:18px;z-index:2;margin:0;padding:5px 12px;border-radius:99px;background:var(--sea);font-size:15px;font-weight:600;pointer-events:none;white-space:nowrap}
 #tagB{left:18px}#tagA{right:18px}
-#load{position:absolute;left:50%;top:64px;transform:translateX(-50%);z-index:4;margin:0;padding:6px 14px;border-radius:99px;background:var(--foam);color:var(--sea);font-size:14px}
+#load,#wload{position:absolute;left:50%;top:64px;transform:translateX(-50%);z-index:4;margin:0;padding:6px 14px;border-radius:99px;background:var(--foam);color:var(--sea);font-size:14px}
 #load[hidden]{display:none}
 #time{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;overflow-x:auto;padding:0 10px;background:linear-gradient(#071a1d00,#071a1de8 38%);padding-top:44px;scrollbar-width:none}
 #time button{flex:1 0 96px;padding:16px 8px 14px;position:relative;font-size:15px;font-weight:600;color:var(--mist);border-top:2px solid var(--mist)}
