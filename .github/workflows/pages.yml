@@ -1,0 +1,42 @@
+name: Publish the site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "20 7 * * *"   # once a day, to refresh the alerts
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      # If the feeds can't be read, the site goes out with the saved copy, which the page shows with its date.
+      # The AI picks need a repository secret named COHERE_API_KEY. Without it, the page leaves that list out.
+      - name: Refresh the alerts
+        env:
+          COHERE_API_KEY: ${{ secrets.COHERE_API_KEY }}
+        run: |
+          if [ -n "$COHERE_API_KEY" ] && timeout 600 python pipeline/live.py; then exit 0; fi
+          python pipeline/live.py --no-cohere || echo "::warning::The alert feeds could not be read, so the saved copy was used."
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
