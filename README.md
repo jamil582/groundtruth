@@ -1,10 +1,10 @@
 # Groundtruth
 
-**A 3D globe of recent disasters and wars, with the evidence behind every sentence.** Fly into Venezuela after the June 24, 2026 earthquakes, see what people need in Sudan, Ukraine and Gaza, and follow current alerts from public feeds.
+**A 3D globe of disasters and wars from 2021 to today, with the evidence behind every sentence.** Fly into Venezuela after the June 24, 2026 earthquakes, see what people need in Sudan, Ukraine and Gaza, and follow current alerts from public feeds.
 
 ![Damage signals in 3D along the coast](docs/map-3d.jpg)
 
-> This is a demonstration built from public data on a past event. It is not for use in a live emergency.
+> This is a demonstration built from public data on past events. It is not for use in a live emergency.
 
 ## Status
 
@@ -13,7 +13,9 @@
 | 1. Map, timeline and evidence layers | Built |
 | 2. Cited incidents from images and reports, with Cohere Command A+, Embed 5 and Rerank 5 | Built |
 | Globe, three wars and live alerts | Built |
-| Four more 2026 disasters: Nepal, Colombia, France, Madagascar | Built |
+| Five more 2026 disasters: Nepal, Colombia, France, Madagascar, United States | Built |
+| Nine disasters from 2021 to 2025: La Palma, Pakistan, Tonga, Turkey, Libya, Brazil, Spain, Los Angeles, Jamaica | Built |
+| Timeline from 2021 to today, with 789 past events and earlier figures for each war | Built |
 | 3. Decision desk: compare responses, approve or reject, keep a log | Built |
 | 4. Public demo and walkthrough video | Not started |
 
@@ -23,7 +25,7 @@
 |---|---|
 | Embed 5 Pro | Turns each satellite image cell into a vector. A logistic regression trained on volunteers' checks scores 3,443 cells for damage. Also finds candidate reports for each place. |
 | Rerank 5 Pro | Orders those reports by how much they are about the place. |
-| Command A+ | Describes before and after images, and writes a short brief for each of eight places. Runs the decision desk's agent, with tools. |
+| Command A+ | Reads death tolls for past events from the source text, with a quote and date. Describes before and after images, and writes a short brief for each of eight places. Runs the decision desk's agent, with tools. |
 
 Every sentence in a brief carries a quote. Code rejects an answer if the quote or any number is not in its source, and a second Command A+ pass checks that the source supports the sentence. Mistakes can still get through. One claim was removed on review.
 
@@ -58,7 +60,8 @@ Rebuild it with `pipeline/desk.py`, then `pipeline/cohere/decide.py`. The log is
 
 ## The globe
 
-- **Wars** are shown only through published displacement, damage and aid needs, by region. Every figure is dated and attributed. There are no troop positions, strike locations or incident points.
+- **The timeline** moves the globe through each month since January 2021. Past events come from ReliefWeb, GLIDE and USGS. Death tolls carry the date of their source, and counts from the first week are marked as early because they are often far too low. Ten tolls were corrected on review, listed in `pipeline/past.py`. Rebuild with that script.
+- **Wars** are shown only through published displacement, damage and aid needs, by region. Each can step back through earlier dated figures. Every figure is dated and attributed. There are no troop positions, strike locations or incident points.
 - **Disasters** open on before and after satellite images, with close-ups and a cited brief. Rebuild them with `pipeline/events.py`, `pipeline/events_dem.py` and `pipeline/cohere/event_briefs.py`.
 - **Live alerts** come from USGS and GDACS. The page reads USGS directly where its host allows it, and otherwise shows a saved, dated copy. Refresh the copy with `python3 pipeline/live.py`.
 - `site/events/<id>.json` holds each disaster or war, and `site/world.js` draws it.
@@ -97,6 +100,8 @@ The Cohere scripts are in `pipeline/cohere` and read `COHERE_API_KEY`. They are 
 - Some places were checked in more than one round, so a few areas overlap and are counted twice.
 - There is no open "before" image of Macuto or Los Corales.
 - Needs come from two to six people per parish. Road reports are unverified.
+- Past events cover wealthier countries less completely. Past GDACS alert levels were not available, so only earthquakes have a level. About half of the dots mark the middle of a country, not the place hit.
+- Sudan has no open count by state for 2023.
 
 ## Data and licences
 
@@ -110,9 +115,14 @@ The Cohere scripts are in `pipeline/cohere` and read `COHERE_API_KEY`. They are 
 | Parish boundaries | [COD-AB Venezuela](https://data.humdata.org/dataset/cod-ab-ven) | CC BY-IGO |
 | Reports | [Wikipedia](https://en.wikipedia.org/wiki/2026_Venezuela_earthquakes) | CC BY-SA 4.0 |
 | Land heights | Copernicus DEM GLO-30, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved | Free use with attribution |
-| Nepal, Colombia, France and Madagascar images, © Vantor 2026 | [Vantor Open Data](https://vantor-opendata.s3.amazonaws.com/events/catalog.json) | CC BY-NC 4.0 |
-| Building data for Nepal, Pereira and Bordeaux | Microsoft AI for Good Lab, via HDX | CC BY 4.0 |
-| Figures for those four events | Wikipedia (CC BY-SA 4.0); short quotes from ADRC, World Bank, AP, UNICEF, UN Geneva and Feux de Forêt, read through a web fetch tool | As listed |
+| Nepal, Colombia, France, Madagascar and Spokane images, © Vantor 2026 | [Vantor Open Data](https://vantor-opendata.s3.amazonaws.com/events/catalog.json) | CC BY-NC 4.0 |
+| Building data for Nepal, Pereira, Bordeaux and Spokane | Microsoft AI for Good Lab, via HDX | CC BY 4.0 |
+| Figures for those five events | Wikipedia (CC BY-SA 4.0); short quotes from ADRC, World Bank, AP, UNICEF, UN Geneva, Feux de Forêt, The Spokesman-Review and Everett Post, read through a web fetch tool | As listed |
+| Images of Tonga, Antakya, Derna, Valencia, Los Angeles and Jamaica, © Maxar | [Maxar Open Data](https://maxar-opendata.s3.amazonaws.com/events/catalog.json) | CC BY-NC 4.0 |
+| Images of La Palma (2021, 2022), Pakistan (2021, 2022) and Porto Alegre (2024) | Contains modified Copernicus Sentinel data | Free use with attribution |
+| Figures for those nine events | Listed in each event's file, including UNOSAT (CC BY-SA) for Derna and Jamaica | As listed |
+| Past events | [ReliefWeb](https://data.humdata.org/dataset/reliefweb-disasters-list) (CC BY), [GLIDE](https://data.humdata.org/dataset/global-glide-events) (CC BY-IGO), USGS (public domain) | As listed |
+| Displacement by year in the three wars | Internal Displacement Monitoring Centre, via HDX | CC BY-IGO |
 | Sudan | IOM displacement (CC BY), IPC hunger analysis (CC BY), UNOSAT El Fasher damage (CC BY-SA), OCHA needs (CC BY-IGO) | As listed |
 | Ukraine | World Bank and partners' damage assessment (© World Bank, non-commercial use with attribution), OCHA plan (short quotes), OCHA needs (CC BY) | As listed |
 | Gaza | OCHA reports (short quotes), IPC hunger analysis (CC BY), UNOSAT damage (CC BY-SA) | As listed |

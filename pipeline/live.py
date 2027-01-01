@@ -92,21 +92,30 @@ def picks(L,n=5):
   D={x['id']:describe(x) for x in L};ids=list(D)
   r=call('/v2/rerank',{'model':'rerank-v5.0-pro','query':'Disasters doing the most harm to people now: many deaths, many people displaced, or an orange or red alert near many people','documents':[D[i] for i in ids],'top_n':16})
   short=[ids[x['index']] for x in r['results']]
+  # Left alone, the model can fill the list with droughts and skip the deadliest event, so three rules are checked in code.
+  I={x['id']:x for x in L};must=set()
+  for score in(lambda x:x.get('deaths') or 0,lambda x:(x.get('people') or 0) if x.get('peopleIs')=='displaced' else 0):
+    b=max(L,key=score)
+    if score(b):must.add(b['id'])
+  short+=[i for i in must if i not in short]
   src='\n'.join(f'[{i}] {D[i]}' for i in short);why=''
   for t in(0,.2,.4,.6,.8):
     a=ask(f"""These are current disaster records from public feeds.
 
 {src}
 
-Pick the {n} that matter most for people. Weigh deaths, people displaced, alert level and people living nearby. Prefer different places and kinds of disaster when the harm is similar.
+Pick the {n} that matter most for people. Weigh deaths, people displaced, alert level and people living nearby. Include the record with the most deaths and the one with the most people displaced. Pick at most two droughts.
 For each give its id, one plain sentence of at most 24 words, and a quote copied exactly from its record that supports the sentence.
 The sentence names the place and states the one or two figures that made you pick it, such as "Floods in Chad have killed 12 people and displaced 4,310." or "10,500 people live within 100 km of the earthquake at Tonopah, Nevada." Add no judgement, comparison or adjective such as severe, major, highest or significant.
 Use only the record. Copy numbers exactly, as digits, never rounded or in words. Do not guess causes, damage, trends or what happens next. People living near an earthquake are not all affected by it, so never say they were. An alert level is a rating, not a measured effect. Do not mention ids or records in the sentence.{why}""",ob({'picks':arr(ob({'id':S,'text':S,'quote':S}))}),t)
     if not a:continue
     P=a['picks'];e=[]
     if len(P)!=n or len({p['id'] for p in P})!=n:e.append(f'give {n} different ids')
+    got={p['id'].strip('[] ') for p in P}
+    if must-got:e.append('missing the most deaths or most displaced: '+', '.join(must-got))
+    if sum(I[i]['type']=='Drought' for i in got if i in I)>2:e.append('more than two droughts')
     for p in P:
-      p['id']=p['id'].strip('[] ');d=D.get(p['id']) if p['id'] in short else None
+      p['id']=p['id'].strip('[] ');p['quote']=re.sub(r'^\[\w+\] ?','',p['quote']);d=D.get(p['id']) if p['id'] in short else None
       if not d:e.append('unknown id '+p['id']);continue
       if nm(p['quote']) not in nm(d) or len(p['quote'])<8:e.append('not an exact quote: '+p['quote'][:80])
       if nums(p['text'])-nums(d):e.append('number not in record: '+p['text'])

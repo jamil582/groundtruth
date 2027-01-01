@@ -1,0 +1,223 @@
+{
+ "id": "valencia",
+ "kind": "disaster",
+ "center": [
+  -0.4175,
+  39.425
+ ],
+ "type": "Flood",
+ "title": "Spain",
+ "place": "Paiporta, Valencia",
+ "date": "2024-10-29",
+ "zoom": 13,
+ "headline": "A dry ravine became a torrent through the towns south of Valencia",
+ "summary": "On October 29, 2024 nearly 500 millimetres of rain fell on Chiva, in the hills inland from Valencia. The water came down the Poyo ravine through Paiporta and its neighbours. The two pictures are five days apart.",
+ "facts": [
+  {
+   "label": "People killed in Spain, at least",
+   "value": "242",
+   "date": "2026-12-28",
+   "source": "d1"
+  },
+  {
+   "label": "People killed in Paiporta",
+   "value": "45",
+   "date": "2026-10-12",
+   "source": "d2"
+  },
+  {
+   "label": "Cars damaged, over",
+   "value": "100,000",
+   "date": "2026-12-28",
+   "source": "d1"
+  },
+  {
+   "label": "Businesses destroyed",
+   "value": "1,800",
+   "date": "2026-12-28",
+   "source": "d1"
+  }
+ ],
+ "docs": {
+  "d1": {
+   "t": "Wikipedia, October 2024 Spain floods",
+   "x": "The floodwaters killed at least 242 people, 234 of whom died in the province of Valencia … Chiva saw nearly 500 millimetres (20 in) of rainfall during the day. … Across Valencia, 1,800 businesses were destroyed and 4,500 others were damaged. … Over 100,000 cars were damaged. … The Poyo ravine registered peaks of discharge of about 2300 m3/s in Paiporta.",
+   "u": "https://en.wikipedia.org/wiki/October_2024_Spain_floods",
+   "date": "2026-12-28"
+  },
+  "d2": {
+   "t": "Wikipedia, Paiporta",
+   "x": "Paiporta was billed as the ground zero of the October 2024 floods affecting the province of Valencia. … In the town, 45 inhabitants died.",
+   "u": "https://en.wikipedia.org/wiki/Paiporta",
+   "date": "2026-10-12"
+  }
+ },
+ "sources": [
+  {
+   "name": "Satellite images, © Maxar 2024, Maxar Open Data",
+   "url": "https://maxar-opendata.s3.amazonaws.com/events/catalog.json",
+   "licence": "CC BY-NC 4.0"
+  },
+  {
+   "name": "October 2024 Spain floods, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/October_2024_Spain_floods",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "name": "Paiporta, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Paiporta",
+   "licence": "CC BY-SA 4.0"
+  }
+ ],
+ "limits": [
+  "Most of the water had drained by October 31. The pictures show mud and damage, not the height of the flood.",
+  "Water inside homes, garages and shops cannot be seen from above, so much of the damage is invisible here.",
+  "The figures come from Wikipedia as read in late 2026, not directly from the authorities."
+ ],
+ "images": {
+  "pre": "img/events/valencia-pre.jpg",
+  "post": "img/events/valencia-post.jpg",
+  "corners": [
+   [
+    -0.445,
+    39.446
+   ],
+   [
+    -0.39,
+    39.446
+   ],
+   [
+    -0.39,
+    39.404
+   ],
+   [
+    -0.445,
+    39.404
+   ]
+  ],
+  "preDate": "2024-10-26",
+  "postDate": "2024-10-31",
+  "credit": "© Maxar 2024, CC BY-NC 4.0"
+ },
+ "spots": [
+  {
+   "name": "The ravine in Paiporta",
+   "c": [
+    -0.4155,
+    39.4265
+   ],
+   "zoom": 16.8,
+   "note": "The green channel is stripped to mud, and its banks have been cut back towards the buildings.",
+   "pre": "img/events/valencia-bridge-pre.jpg",
+   "post": "img/events/valencia-bridge-post.jpg",
+   "corners": [
+    [
+     -0.419,
+     39.428528
+    ],
+    [
+     -0.412,
+     39.428528
+    ],
+    [
+     -0.412,
+     39.424472
+    ],
+    [
+     -0.419,
+     39.424472
+    ]
+   ]
+  },
+  {
+   "name": "Railway and fields to the north",
+   "c": [
+    -0.4185,
+    39.4325
+   ],
+   "zoom": 16.8,
+   "note": "Mud covers the fields beside the channel and the ground along the railway line.",
+   "pre": "img/events/valencia-railway-pre.jpg",
+   "post": "img/events/valencia-railway-post.jpg",
+   "corners": [
+    [
+     -0.422,
+     39.434527
+    ],
+    [
+     -0.415,
+     39.434527
+    ],
+    [
+     -0.415,
+     39.430473
+    ],
+    [
+     -0.422,
+     39.430473
+    ]
+   ]
+  },
+  {
+   "name": "The roundabout to the south",
+   "c": [
+    -0.4035,
+    39.414
+   ],
+   "zoom": 16.8,
+   "note": "Vehicles crowd the roundabout and the road into town, and the fields around them are brown with mud.",
+   "pre": "img/events/valencia-fields-pre.jpg",
+   "post": "img/events/valencia-fields-post.jpg",
+   "corners": [
+    [
+     -0.407,
+     39.416028
+    ],
+    [
+     -0.4,
+     39.416028
+    ],
+    [
+     -0.4,
+     39.411972
+    ],
+    [
+     -0.407,
+     39.411972
+    ]
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "text": "The floodwaters killed at least 242 people, 234 of whom died in the province of Valencia.",
+   "source": "d1",
+   "quote": "The floodwaters killed at least 242 people, 234 of whom died in the province of Valencia"
+  },
+  {
+   "text": "In Paiporta, 45 inhabitants died.",
+   "source": "d2",
+   "quote": "In the town, 45 inhabitants died"
+  },
+  {
+   "text": "Chiva saw nearly 500 millimetres of rainfall during the day.",
+   "source": "d1",
+   "quote": "Chiva saw nearly 500 millimetres (20 in) of rainfall during the day"
+  },
+  {
+   "text": "The Poyo ravine registered peaks of discharge of about 2300 m3/s in Paiporta.",
+   "source": "d1",
+   "quote": "The Poyo ravine registered peaks of discharge of about 2300 m3/s in Paiporta"
+  },
+  {
+   "text": "Across Valencia, 1,800 businesses were destroyed and 4,500 others were damaged.",
+   "source": "d1",
+   "quote": "Across Valencia, 1,800 businesses were destroyed and 4,500 others were damaged"
+  },
+  {
+   "text": "Over 100,000 cars were damaged.",
+   "source": "d1",
+   "quote": "Over 100,000 cars were damaged"
+  }
+ ]
+}

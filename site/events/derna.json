@@ -1,0 +1,229 @@
+{
+ "id": "derna",
+ "kind": "disaster",
+ "center": [
+  22.637,
+  32.76
+ ],
+ "type": "Flood",
+ "title": "Libya",
+ "place": "Derna",
+ "date": "2023-09-10",
+ "zoom": 13.1,
+ "headline": "Two dams broke and the flood tore out the middle of Derna",
+ "summary": "Storm Daniel brought extreme rain to eastern Libya on September 10, 2023. Two dams above Derna failed that night, and the water ran down the valley through the city centre to the sea. The later picture was taken about two days after.",
+ "facts": [
+  {
+   "label": "People dead or missing, official count, over",
+   "value": "7,800",
+   "date": "2026-09-07",
+   "source": "d1"
+  },
+  {
+   "label": "Estimates of lives lost",
+   "value": "5,900 to 20,000",
+   "date": "2024-09-10",
+   "source": "d3"
+  },
+  {
+   "label": "Buildings affected by the flood",
+   "value": "2,217",
+   "date": "2023-09-14",
+   "source": "d2"
+  },
+  {
+   "label": "People displaced, over",
+   "value": "40,000",
+   "date": "2026-09-07",
+   "source": "d1"
+  }
+ ],
+ "docs": {
+  "d1": {
+   "t": "Wikipedia, Derna dam collapses",
+   "x": "on the night of 10–11 September 2023, in the aftermath of Storm Daniel. … The official death and missing persons toll was over 7,800 according to government figures. … Over 40,000 people were 'displaced'. … Only three of the city's ten districts escaped the flooding.",
+   "u": "https://en.wikipedia.org/wiki/Derna_dam_collapses",
+   "date": "2026-09-07"
+  },
+  "d2": {
+   "t": "United Nations Satellite Centre (UNOSAT)",
+   "x": "Extensive damage and destructions are observed in the city centre and the port area. … 2217 buildings were affected by the rushing floodwaters in Derna and 886 in this sector of the city.",
+   "u": "https://data.humdata.org/dataset/flood-impact-assessment-in-derna-city-centre-east-province-libya",
+   "date": "2023-09-14"
+  },
+  "d3": {
+   "t": "Norwegian Refugee Council",
+   "x": "Estimates of lives lost range from 5,900 to 20,000, making this the second-deadliest dam failure in recorded history.",
+   "u": "https://nrc.no/perspectives/2024/one-year-on-looking-back-at-dernas-flood-disaster",
+   "date": "2024-09-10"
+  }
+ },
+ "sources": [
+  {
+   "name": "Satellite images, © Maxar 2023, Maxar Open Data",
+   "url": "https://maxar-opendata.s3.amazonaws.com/events/catalog.json",
+   "licence": "CC BY-NC 4.0"
+  },
+  {
+   "name": "Flood impact in Derna city centre, UNOSAT",
+   "url": "https://data.humdata.org/dataset/flood-impact-assessment-in-derna-city-centre-east-province-libya",
+   "licence": "CC BY-SA"
+  },
+  {
+   "name": "Derna dam collapses, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Derna_dam_collapses",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "name": "One year on, Norwegian Refugee Council",
+   "url": "https://nrc.no/perspectives/2024/one-year-on-looking-back-at-dernas-flood-disaster",
+   "licence": "short quotes only"
+  }
+ ],
+ "limits": [
+  "Nobody knows exactly how many people died. Official counts and outside estimates are far apart.",
+  "The building count is a first analysis of satellite images by UNOSAT and was not checked on the ground.",
+  "Some cloud and cloud shadow cover the south of the city in the later picture."
+ ],
+ "images": {
+  "pre": "img/events/derna-pre.jpg",
+  "post": "img/events/derna-post.jpg",
+  "corners": [
+   [
+    22.612,
+    32.7785
+   ],
+   [
+    22.662,
+    32.7785
+   ],
+   [
+    22.662,
+    32.7415
+   ],
+   [
+    22.612,
+    32.7415
+   ]
+  ],
+  "preDate": "2023-07-01",
+  "postDate": "2023-09-13",
+  "credit": "© Maxar 2023, CC BY-NC 4.0"
+ },
+ "spots": [
+  {
+   "name": "The river mouth",
+   "c": [
+    22.6485,
+    32.7665
+   ],
+   "zoom": 16.7,
+   "note": "The coast road and its bridge are gone. The river has cut a wide opening where there were streets and a beach.",
+   "pre": "img/events/derna-mouth-pre.jpg",
+   "post": "img/events/derna-mouth-post.jpg",
+   "corners": [
+    [
+     22.64475,
+     32.768865
+    ],
+    [
+     22.65225,
+     32.768865
+    ],
+    [
+     22.65225,
+     32.764135
+    ],
+    [
+     22.64475,
+     32.764135
+    ]
+   ]
+  },
+  {
+   "name": "The city centre",
+   "c": [
+    22.64,
+    32.762
+   ],
+   "zoom": 16.7,
+   "note": "Both bridges in the earlier picture and the blocks along the channel have been swept away. Bare mud is left.",
+   "pre": "img/events/derna-centre-pre.jpg",
+   "post": "img/events/derna-centre-post.jpg",
+   "corners": [
+    [
+     22.63625,
+     32.764365
+    ],
+    [
+     22.64375,
+     32.764365
+    ],
+    [
+     22.64375,
+     32.759635
+    ],
+    [
+     22.63625,
+     32.759635
+    ]
+   ]
+  },
+  {
+   "name": "Where the valley enters the city",
+   "c": [
+    22.635,
+    32.757
+   ],
+   "zoom": 16.7,
+   "note": "Gardens and houses on the valley floor are gone. The streets higher up still stand.",
+   "pre": "img/events/derna-valley-pre.jpg",
+   "post": "img/events/derna-valley-post.jpg",
+   "corners": [
+    [
+     22.63125,
+     32.759365
+    ],
+    [
+     22.63875,
+     32.759365
+    ],
+    [
+     22.63875,
+     32.754635
+    ],
+    [
+     22.63125,
+     32.754635
+    ]
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "text": "The dams failed on the night of 10–11 September 2023, in the aftermath of Storm Daniel.",
+   "source": "d1",
+   "quote": "on the night of 10–11 September 2023, in the aftermath of Storm Daniel"
+  },
+  {
+   "text": "The official death and missing persons toll was over 7,800 according to government figures.",
+   "source": "d1",
+   "quote": "The official death and missing persons toll was over 7,800 according to government figures"
+  },
+  {
+   "text": "In Derna, 2,217 buildings were affected by the rushing floodwaters.",
+   "source": "d2",
+   "quote": "2217 buildings were affected by the rushing floodwaters in Derna"
+  },
+  {
+   "text": "Only three of the city's ten districts escaped the flooding.",
+   "source": "d1",
+   "quote": "Only three of the city's ten districts escaped the flooding"
+  },
+  {
+   "text": "Estimates of lives lost ranged from 5,900 to 20,000.",
+   "source": "d3",
+   "quote": "Estimates of lives lost range from 5,900 to 20,000"
+  }
+ ]
+}

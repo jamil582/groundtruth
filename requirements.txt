@@ -6,3 +6,4 @@ shapely
 openpyxl
 pyshp
 mapbox-vector-tile
+pyogrio

@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Groundtruth</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
-<meta name="claude:search" content="A 3D globe of recent disasters and wars, with alerts from public feeds. Pick one to fly in. Floods, fires, storms and earthquakes open on before and after satellite images. Sudan, Ukraine and Gaza rise as columns showing displacement, damage and hunger by region. Venezuela has 3D mountains, damage signals, a timeline and a decision desk, where an AI agent compares options and you approve or reject them. Briefs link each sentence to its source. Deep sea-green. Also called a crisis map or common operating picture.">
+<meta name="claude:search" content="A 3D globe of disasters and wars from 2021 to today. Play the timeline, or pick one to fly in. Floods, fires, storms, eruptions and earthquakes open on before and after satellite images. Sudan, Ukraine and Gaza rise as columns of displacement and damage by region, year by year. Venezuela has 3D mountains, damage signals and a decision desk, where an AI agent compares options and you approve or reject them. Briefs link each sentence to its source. Deep sea-green. Also called a crisis map or common operating picture.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
 <link rel="stylesheet" href="vendor/maplibre-gl.css"><link rel="stylesheet" href="style.css"></head>
@@ -13,6 +13,8 @@
   <div id="cut" class="split" role="slider" tabindex="0" aria-label="Divider between before and after images" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" hidden><i></i></div>
   <p id="wB" class="tag" hidden></p><p id="wA" class="tag" hidden></p>
   <p id="wkey" hidden></p>
+  <div id="line"><button id="play"><i></i></button><p id="when1" aria-hidden="true">Today</p><div id="track"><div id="stars"></div><div id="bars"></div><input id="when0" type="range" min="0" value="72" step="1" aria-label="Month"><div id="years"></div></div></div>
+  <p id="wload" role="status" hidden>Loading satellite images</p>
  </section>
  <aside><header><h1>Groundtruth</h1><p id="lead">Disasters seen from above, with the evidence behind every sentence.</p></header><div id="panel" aria-live="polite"><p>Loading</p></div></aside>
 </main>

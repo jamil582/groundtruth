@@ -1,0 +1,224 @@
+{
+ "id": "portoalegre",
+ "kind": "disaster",
+ "center": [
+  -51.215,
+  -29.975
+ ],
+ "type": "Flood",
+ "title": "Brazil",
+ "place": "Porto Alegre, Rio Grande do Sul",
+ "date": "2024-04-29",
+ "zoom": 11.2,
+ "headline": "The rivers around Porto Alegre spread into the city and its airport",
+ "summary": "Days of heavy rain flooded most of the state of Rio Grande do Sul from the end of April 2024. The rivers meet at Porto Alegre, where the lake rose to a record level. On May 6 the islands, the airport and whole towns were under water.",
+ "facts": [
+  {
+   "label": "People killed",
+   "value": "184",
+   "date": "2025-05-06",
+   "source": "d1"
+  },
+  {
+   "label": "People affected, around",
+   "value": "2.3 million",
+   "date": "2025-05-06",
+   "source": "d1"
+  },
+  {
+   "label": "Residents displaced in Porto Alegre, nearly",
+   "value": "160,000",
+   "date": "2025-12-09",
+   "source": "d3"
+  },
+  {
+   "label": "Highest lake level",
+   "value": "5.31 metres",
+   "date": "2026-11-02",
+   "source": "d2"
+  }
+ ],
+ "docs": {
+  "d1": {
+   "t": "COP30 Brazil, with state Civil Defence figures",
+   "x": "184 dead, 25 missing, 478 municipalities affected … around 2.3 million people affected directly or indirectly by the floods.",
+   "u": "https://cop30.br/en/news-about-cop30/floods-in-rio-grande-do-sul-exposed-the-climate-crisis",
+   "date": "2025-05-06"
+  },
+  "d2": {
+   "t": "Wikipedia, 2024 Rio Grande do Sul floods, Guaíba Lake in Porto Alegre",
+   "x": "rose up to 5.31 m (17.4 ft)",
+   "u": "https://en.wikipedia.org/wiki/2024_Rio_Grande_do_Sul_floods",
+   "date": "2026-11-02"
+  },
+  "d3": {
+   "t": "UN Office for Disaster Risk Reduction, on Porto Alegre",
+   "x": "displaced nearly 160,000 residents",
+   "u": "https://www.undrr.org//node/98982",
+   "date": "2025-12-09"
+  }
+ },
+ "sources": [
+  {
+   "name": "Satellite images, contains modified Copernicus Sentinel data 2024",
+   "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+   "licence": "free use with attribution"
+  },
+  {
+   "name": "COP30 Brazil article",
+   "url": "https://cop30.br/en/news-about-cop30/floods-in-rio-grande-do-sul-exposed-the-climate-crisis",
+   "licence": "short quotes only"
+  },
+  {
+   "name": "2024 Rio Grande do Sul floods, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2024_Rio_Grande_do_Sul_floods",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "name": "UN Office for Disaster Risk Reduction article",
+   "url": "https://www.undrr.org//node/98982",
+   "licence": "short quotes only"
+  }
+ ],
+ "limits": [
+  "These pictures come from Sentinel-2, which sees 10 metres per pixel. Water in narrow streets is hard to see, so the flooded area is larger than it looks.",
+  "The later picture shows one morning, May 6. Water reached some places before or after that day.",
+  "Counts differ between sources. Others give 178 to 181 deaths, from different dates."
+ ],
+ "images": {
+  "pre": "img/events/portoalegre-pre.jpg",
+  "post": "img/events/portoalegre-post.jpg",
+  "corners": [
+   [
+    -51.33,
+    -29.87
+   ],
+   [
+    -51.1,
+    -29.87
+   ],
+   [
+    -51.1,
+    -30.08
+   ],
+   [
+    -51.33,
+    -30.08
+   ]
+  ],
+  "preDate": "2024-04-18",
+  "postDate": "2024-05-06",
+  "credit": "Contains modified Copernicus Sentinel data 2024"
+ },
+ "spots": [
+  {
+   "name": "The airport",
+   "c": [
+    -51.175,
+    -29.992
+   ],
+   "zoom": 13.8,
+   "note": "Water covers most of the runway and reaches the terminal.",
+   "pre": "img/events/portoalegre-airport-pre.jpg",
+   "post": "img/events/portoalegre-airport-post.jpg",
+   "corners": [
+    [
+     -51.2025,
+     -29.974137
+    ],
+    [
+     -51.1475,
+     -29.974137
+    ],
+    [
+     -51.1475,
+     -30.009863
+    ],
+    [
+     -51.2025,
+     -30.009863
+    ]
+   ]
+  },
+  {
+   "name": "Eldorado do Sul",
+   "c": [
+    -51.305,
+    -29.995
+   ],
+   "zoom": 14.1,
+   "note": "Brown water fills the streets of the town and covers the wetland around it. The highway embankment stays above it.",
+   "pre": "img/events/portoalegre-eldorado-pre.jpg",
+   "post": "img/events/portoalegre-eldorado-post.jpg",
+   "corners": [
+    [
+     -51.3275,
+     -29.980385
+    ],
+    [
+     -51.2825,
+     -29.980385
+    ],
+    [
+     -51.2825,
+     -30.009615
+    ],
+    [
+     -51.3275,
+     -30.009615
+    ]
+   ]
+  },
+  {
+   "name": "Canoas",
+   "c": [
+    -51.205,
+    -29.915
+   ],
+   "zoom": 13.8,
+   "note": "Flood water covers the fields along the river and stands in the streets of the neighbourhoods behind them.",
+   "pre": "img/events/portoalegre-canoas-pre.jpg",
+   "post": "img/events/portoalegre-canoas-post.jpg",
+   "corners": [
+    [
+     -51.2325,
+     -29.897123
+    ],
+    [
+     -51.1775,
+     -29.897123
+    ],
+    [
+     -51.1775,
+     -29.932877
+    ],
+    [
+     -51.2325,
+     -29.932877
+    ]
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "text": "The floods left 184 dead and 25 missing.",
+   "source": "d1",
+   "quote": "184 dead, 25 missing"
+  },
+  {
+   "text": "Around 2.3 million people were affected directly or indirectly by the floods.",
+   "source": "d1",
+   "quote": "around 2.3 million people affected directly or indirectly by the floods"
+  },
+  {
+   "text": "Guaíba Lake rose to 5.31 m in Porto Alegre.",
+   "source": "d2",
+   "quote": "rose up to 5.31 m (17.4 ft)"
+  },
+  {
+   "text": "The floods displaced nearly 160,000 residents of Porto Alegre.",
+   "source": "d3",
+   "quote": "displaced nearly 160,000 residents"
+  }
+ ]
+}
