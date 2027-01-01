@@ -2,7 +2,9 @@
 
 **A 3D globe of disasters and wars from 2021 to today, with the evidence behind every sentence.** Fly into Venezuela after the June 24, 2026 earthquakes, see what people need in Sudan, Ukraine and Gaza, and follow current alerts from public feeds.
 
-**[Open the live demo](https://jamil582.github.io/groundtruth/)**
+**[Open the live demo](https://jamil582.github.io/groundtruth/)** · **[Watch the 1-minute walkthrough](https://jamil582.github.io/groundtruth/walkthrough.mp4)**
+
+[![Watch the walkthrough video, 1 minute 5 seconds](docs/walkthrough.jpg)](https://jamil582.github.io/groundtruth/walkthrough.mp4)
 
 ![Damage signals in 3D along the coast](docs/map-3d.jpg)
 
@@ -20,7 +22,7 @@
 | Timeline from 2021 to today, with 789 past events and earlier figures for each war | Built |
 | 3. Decision desk: compare responses, approve or reject, keep a log | Built |
 | 4. Public demo on GitHub Pages | Built |
-| 5. Walkthrough video | Not started |
+| 5. [Walkthrough video](https://jamil582.github.io/groundtruth/walkthrough.mp4) | Built |
 
 ## How Cohere's models are used
 
