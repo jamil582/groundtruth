@@ -62,6 +62,12 @@
    "x": "Ukraine Humanitarian Needs and Response Plan 2026: US$2,303,961,975 required and US$1,825,176,805 received, 79 per cent, as reported to the Financial Tracking Service by December 30, 2026.",
    "u": "https://data.humdata.org/dataset/hdx-hapi-funding",
    "date": "December 30, 2026"
+  },
+  "h1": {
+   "t": "Internal displacement by year, Ukraine (our summary of its data)",
+   "x": "People living in internal displacement in Ukraine at the end of each year: 2021, 854,000; 2022, 5,913,638; 2023, 3,689,088; 2024, 3,665,165; 2025, 3,712,000.",
+   "u": "https://data.humdata.org/dataset/idmc-idp-data-ukr",
+   "date": "End of 2021 to end of 2025"
   }
  },
  "areas": "events/ukraine-areas.json",
@@ -70,6 +76,91 @@
   "unit": "billion US$",
   "date": "December 31, 2025",
   "source": "d1"
+ },
+ "past": [
+  {
+   "date": "2022-06-01",
+   "measure": {
+    "label": "Damage in each region, in billions of US dollars",
+    "unit": "billion US$",
+    "date": "June 1, 2022"
+   },
+   "areas": "events/ukraine-2022-06-01-areas.json",
+   "note": "The first assessment covered selected sectors only, and some Kyiv city damage is counted under Kyiv region.",
+   "sources": [
+    {
+     "name": "World Bank, Government of Ukraine and partners, Rapid Damage and Needs Assessment, August 2022",
+     "url": "https://openknowledge.worldbank.org/entities/publication/8e23952b-3674-512e-bb45-aacd8e222ebe",
+     "licence": "CC BY 3.0 IGO"
+    }
+   ]
+  },
+  {
+   "date": "2023-02-24",
+   "measure": {
+    "label": "Damage in each region, in billions of US dollars",
+    "unit": "billion US$",
+    "date": "February 24, 2023"
+   },
+   "areas": "events/ukraine-2023-02-24-areas.json",
+   "note": "One year of war. Regional figures cover selected sectors, and some Kyiv region damage was lowered from the first assessment.",
+   "sources": [
+    {
+     "name": "World Bank, Government of Ukraine and partners, Second Rapid Damage and Needs Assessment",
+     "url": "https://documents1.worldbank.org/curated/en/099184503212328877/pdf/P1801740d1177f03c0ab180057556615497.pdf",
+     "licence": "© World Bank, non-commercial use with attribution"
+    }
+   ]
+  },
+  {
+   "date": "2023-12-31",
+   "measure": {
+    "label": "Damage in each region, in billions of US dollars",
+    "unit": "billion US$",
+    "date": "December 31, 2023"
+   },
+   "areas": "events/ukraine-2023-12-31-areas.json",
+   "note": "Each assessment revises the one before, so a region can go down as well as up. No regional figures are shown for the end of 2024.",
+   "sources": [
+    {
+     "name": "World Bank, Government of Ukraine and partners, Third Rapid Damage and Needs Assessment",
+     "url": "https://ukraine.un.org/sites/default/files/2024-02/UA%20RDNA3%20report%20EN.pdf",
+     "licence": "© World Bank, non-commercial use with attribution"
+    }
+   ]
+  }
+ ],
+ "series": {
+  "label": "People displaced inside Ukraine, at the end of each year",
+  "unit": "people",
+  "points": [
+   {
+    "date": "2021-12-31",
+    "value": 854000,
+    "source": "h1"
+   },
+   {
+    "date": "2022-12-31",
+    "value": 5913638,
+    "source": "h1"
+   },
+   {
+    "date": "2023-12-31",
+    "value": 3689088,
+    "source": "h1"
+   },
+   {
+    "date": "2024-12-31",
+    "value": 3665165,
+    "source": "h1"
+   },
+   {
+    "date": "2025-12-31",
+    "value": 3712000,
+    "source": "h1"
+   }
+  ],
+  "note": "The 2021 figure is from before the full-scale invasion of February 24, 2022. People who left the country are not counted here."
  },
  "sources": [
   {
@@ -86,6 +177,11 @@
    "name": "OCHA needs by region, 2025, via HDX",
    "url": "https://data.humdata.org/dataset/ukraine-humanitarian-needs",
    "licence": "CC BY"
+  },
+  {
+   "name": "Internal Displacement Monitoring Centre, via HDX",
+   "url": "https://data.humdata.org/dataset/idmc-idp-data-ukr",
+   "licence": "CC BY-IGO"
   },
   {
    "name": "OCHA Financial Tracking Service, via HDX",

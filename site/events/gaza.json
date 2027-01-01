@@ -74,6 +74,12 @@
    "x": "Damaged or destroyed structures by governorate, from satellite images of October 11, 2025: Khan Younis, 51,885, of which 33,132 destroyed; Gaza, 51,530, of which 26,379 destroyed; North Gaza, 41,454, of which 29,651 destroyed; Rafah, 35,307, of which 29,009 destroyed; Deir al Balah, 18,097, of which 5,293 destroyed. The totals include possible damage. This is a preliminary analysis that was not checked on the ground.",
    "u": "https://data.humdata.org/dataset/unosat-gaza-strip-comprehensive-damage-assessment-11-october-2025",
    "date": "October 11, 2025"
+  },
+  "h1": {
+   "t": "Internal displacement by year, Gaza and the West Bank (our summary of its data)",
+   "x": "People living in internal displacement in Gaza and the West Bank at the end of each year: 2021, 11,711; 2022, 11,796; 2023, 1,707,498; 2024, 2,032,011; 2025, 2,035,131.",
+   "u": "https://data.humdata.org/dataset/idmc-idp-data-pse",
+   "date": "End of 2021 to end of 2025"
   }
  },
  "areas": "events/gaza-areas.json",
@@ -82,6 +88,142 @@
   "unit": "structures",
   "date": "October 11, 2025",
   "source": "d6"
+ },
+ "past": [
+  {
+   "date": "2023-10-15",
+   "measure": {
+    "label": "Structures damaged or destroyed, by governorate",
+    "unit": "structures",
+    "date": "October 15, 2023"
+   },
+   "areas": "events/gaza-2023-10-15-areas.json",
+   "note": "The first satellite count, eight days into the war. UNOSAT later revised its counts, so totals differ slightly from those published at the time.",
+   "sources": [
+    {
+     "name": "UNOSAT, Gaza Strip damage assessment",
+     "url": "https://data.humdata.org/dataset/unosat-gaza-strip-comprehensive-damage-assessment-11-october-2025",
+     "licence": "CC BY-SA"
+    }
+   ]
+  },
+  {
+   "date": "2023-11-26",
+   "measure": {
+    "label": "Structures damaged or destroyed, by governorate",
+    "unit": "structures",
+    "date": "November 26, 2023"
+   },
+   "areas": "events/gaza-2023-11-26-areas.json",
+   "note": "Seven weeks into the war, with most of the damage in the north. UNOSAT later revised its counts, so totals differ slightly from those published at the time.",
+   "sources": [
+    {
+     "name": "UNOSAT, Gaza Strip damage assessment",
+     "url": "https://data.humdata.org/dataset/unosat-gaza-strip-comprehensive-damage-assessment-11-october-2025",
+     "licence": "CC BY-SA"
+    }
+   ]
+  },
+  {
+   "date": "2024-01-07",
+   "measure": {
+    "label": "Structures damaged or destroyed, by governorate",
+    "unit": "structures",
+    "date": "January 7, 2024"
+   },
+   "areas": "events/gaza-2024-01-07-areas.json",
+   "note": "The damage had spread south to Khan Younis. UNOSAT later revised its counts, so totals differ slightly from those published at the time.",
+   "sources": [
+    {
+     "name": "UNOSAT, Gaza Strip damage assessment",
+     "url": "https://data.humdata.org/dataset/unosat-gaza-strip-comprehensive-damage-assessment-11-october-2025",
+     "licence": "CC BY-SA"
+    }
+   ]
+  },
+  {
+   "date": "2024-07-06",
+   "measure": {
+    "label": "Structures damaged or destroyed, by governorate",
+    "unit": "structures",
+    "date": "July 6, 2024"
+   },
+   "areas": "events/gaza-2024-07-06-areas.json",
+   "note": "The count in Rafah had risen from about 3,100 to 20,000 structures in six months. UNOSAT later revised its counts, so totals differ slightly from those published at the time.",
+   "sources": [
+    {
+     "name": "UNOSAT, Gaza Strip damage assessment",
+     "url": "https://data.humdata.org/dataset/unosat-gaza-strip-comprehensive-damage-assessment-11-october-2025",
+     "licence": "CC BY-SA"
+    }
+   ]
+  },
+  {
+   "date": "2024-12-01",
+   "measure": {
+    "label": "Structures damaged or destroyed, by governorate",
+    "unit": "structures",
+    "date": "December 1, 2024"
+   },
+   "areas": "events/gaza-2024-12-01-areas.json",
+   "note": "More than a year into the war, more of the damaged structures were counted as destroyed. UNOSAT later revised its counts, so totals differ slightly from those published at the time.",
+   "sources": [
+    {
+     "name": "UNOSAT, Gaza Strip damage assessment",
+     "url": "https://data.humdata.org/dataset/unosat-gaza-strip-comprehensive-damage-assessment-11-october-2025",
+     "licence": "CC BY-SA"
+    }
+   ]
+  },
+  {
+   "date": "2025-07-08",
+   "measure": {
+    "label": "Structures damaged or destroyed, by governorate",
+    "unit": "structures",
+    "date": "July 8, 2025"
+   },
+   "areas": "events/gaza-2025-07-08-areas.json",
+   "note": "Three months before the ceasefire of October 10, 2025. UNOSAT later revised its counts, so totals differ slightly from those published at the time.",
+   "sources": [
+    {
+     "name": "UNOSAT, Gaza Strip damage assessment",
+     "url": "https://data.humdata.org/dataset/unosat-gaza-strip-comprehensive-damage-assessment-11-october-2025",
+     "licence": "CC BY-SA"
+    }
+   ]
+  }
+ ],
+ "series": {
+  "label": "People displaced inside Gaza and the West Bank, at the end of each year",
+  "unit": "people",
+  "points": [
+   {
+    "date": "2021-12-31",
+    "value": 11711,
+    "source": "h1"
+   },
+   {
+    "date": "2022-12-31",
+    "value": 11796,
+    "source": "h1"
+   },
+   {
+    "date": "2023-12-31",
+    "value": 1707498,
+    "source": "h1"
+   },
+   {
+    "date": "2024-12-31",
+    "value": 2032011,
+    "source": "h1"
+   },
+   {
+    "date": "2025-12-31",
+    "value": 2035131,
+    "source": "h1"
+   }
+  ],
+  "note": "This figure covers the West Bank as well as Gaza; no separate yearly figure for Gaza was found in this source."
  },
  "sources": [
   {
@@ -93,6 +235,11 @@
    "name": "UNOSAT, Gaza Strip damage assessment",
    "url": "https://data.humdata.org/dataset/unosat-gaza-strip-comprehensive-damage-assessment-11-october-2025",
    "licence": "CC BY-SA"
+  },
+  {
+   "name": "Internal Displacement Monitoring Centre, via HDX",
+   "url": "https://data.humdata.org/dataset/idmc-idp-data-pse",
+   "licence": "CC BY-IGO"
   },
   {
    "name": "Integrated Food Security Phase Classification, via HDX",
