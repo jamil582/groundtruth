@@ -120,11 +120,28 @@
     "date": "December 31, 2023"
    },
    "areas": "events/ukraine-2023-12-31-areas.json",
-   "note": "Each assessment revises the one before, so a region can go down as well as up. No regional figures are shown for the end of 2024.",
+   "note": "Each assessment revises the one before, so a region can go down as well as up.",
    "sources": [
     {
      "name": "World Bank, Government of Ukraine and partners, Third Rapid Damage and Needs Assessment",
      "url": "https://ukraine.un.org/sites/default/files/2024-02/UA%20RDNA3%20report%20EN.pdf",
+     "licence": "© World Bank, non-commercial use with attribution"
+    }
+   ]
+  },
+  {
+   "date": "2024-12-31",
+   "measure": {
+    "label": "Damage in each region, in billions of US dollars",
+    "unit": "billion US$",
+    "date": "December 31, 2024"
+   },
+   "areas": "events/ukraine-2024-12-31-areas.json",
+   "note": "US$17.0 billion of the US$176.1 billion total is not assigned to a region, more than in other years.",
+   "sources": [
+    {
+     "name": "World Bank, Government of Ukraine and partners, Fourth Rapid Damage and Needs Assessment",
+     "url": "https://documents1.worldbank.org/curated/en/099022025114040022/pdf/P180174-ca39eccd-ea67-4bd8-b537-ff73a675a0a8.pdf",
      "licence": "© World Bank, non-commercial use with attribution"
     }
    ]

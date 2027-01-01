@@ -149,10 +149,11 @@ UA07 Volyn 0.0 2.0
 UA21 Zakarpattia 0.2 1.7
 UA23 Zaporizhzhia 19.3 61.7
 UA18 Zhytomyr 1.1 5.1'''
-# Earlier assessments, damage by region in US$ billion, in the order of the codes below. Each was read from two published copies.
+# Earlier assessments, damage by region in US$ billion, in the order of the codes below. Each was checked against the published report.
 EARLIER={'2022-06-01':(97.4,2.2,dict(UA14=26.2,UA23=6.0,UA44=16.7,UA48=3.7,UA51=.3,UA63=14.4,UA65=4.4,UA05=.1,UA12=.5,UA35=.1,UA53=.1,UA71=.1,UA07=0,UA21=.05,UA26=.02,UA46=.07,UA56=.02,UA61=.01,UA68=.02,UA73=0,UA80=1.1,UA18=.8,UA32=11.2,UA59=2.9,UA74=6.4)),
 '2023-02-24':(134.7,8.3,dict(UA14=35.2,UA23=9.7,UA44=18.1,UA48=5.6,UA63=25.8,UA65=9.1,UA05=.2,UA12=1.7,UA35=.1,UA51=.6,UA53=.1,UA07=.1,UA21=0,UA26=0,UA46=.1,UA56=.1,UA61=0,UA68=0,UA73=0,UA71=.1,UA80=1.3,UA18=.8,UA32=9.2,UA59=2.8,UA74=5.7)),
-'2023-12-31':(152.5,7.1,dict(UA14=38.7,UA23=13.5,UA44=17.8,UA48=5.6,UA63=27.8,UA65=12.6,UA05=.2,UA12=2.9,UA35=.2,UA51=1.3,UA53=.8,UA07=.1,UA21=.3,UA26=.1,UA46=.3,UA56=.1,UA61=0,UA68=.2,UA73=0,UA71=.2,UA80=2.2,UA18=1.1,UA32=11.2,UA59=3.0,UA74=5.5))}
+'2023-12-31':(152.5,7.1,dict(UA14=38.7,UA23=13.5,UA44=17.8,UA48=5.6,UA63=27.8,UA65=12.6,UA05=.2,UA12=2.9,UA35=.2,UA51=1.3,UA53=.8,UA07=.1,UA21=.3,UA26=.1,UA46=.3,UA56=.1,UA61=0,UA68=.2,UA73=0,UA71=.2,UA80=2.2,UA18=1.1,UA32=11.2,UA59=3.0,UA74=5.5)),
+'2024-12-31':(176.1,17.0,dict(UA14=43.2,UA23=14.6,UA44=15.6,UA48=6.3,UA63=29.1,UA65=13.3,UA05=.5,UA12=4.1,UA35=.3,UA51=2.9,UA53=.6,UA07=0,UA21=.3,UA26=.1,UA46=.8,UA56=.1,UA61=.1,UA68=.4,UA73=.1,UA71=.2,UA80=4.4,UA18=1.2,UA32=11.6,UA59=4.0,UA74=5.1))}
 def ukraine():
   T={l.split()[0]:(l.split()[1].replace('_',' '),float(l.split()[2]),float(l.split()[3])) for l in RDNA.split('\n')};assert len(T)==25 and abs(sum(t[1] for t in T.values())+6.8-195.1)<.6 and abs(sum(t[2] for t in T.values())+76-587.7)<.6
   pin={r['admin1_code']:int(r['population']) for r in rows(fetch('hdx-hapi-ukr','humanitarian_needs_ukr')) if r['admin_level']=='1' and r['sector_code']=='Intersectoral' and r['category']=='total' and r['population_status']=='INN' and r['reference_period_start']=='2025-01-01'}
@@ -165,7 +166,8 @@ def ukraine():
   WB='World Bank, Government of Ukraine and partners, ';NC='© World Bank, non-commercial use with attribution'
   INFO={'2022-06-01':('The first assessment covered selected sectors only, and some Kyiv city damage is counted under Kyiv region.',{'name':WB+'Rapid Damage and Needs Assessment, August 2022','url':'https://openknowledge.worldbank.org/entities/publication/8e23952b-3674-512e-bb45-aacd8e222ebe','licence':'CC BY 3.0 IGO'}),
    '2023-02-24':('One year of war. Regional figures cover selected sectors, and some Kyiv region damage was lowered from the first assessment.',{'name':WB+'Second Rapid Damage and Needs Assessment','url':'https://documents1.worldbank.org/curated/en/099184503212328877/pdf/P1801740d1177f03c0ab180057556615497.pdf','licence':NC}),
-   '2023-12-31':('Each assessment revises the one before, so a region can go down as well as up. No regional figures are shown for the end of 2024.',{'name':WB+'Third Rapid Damage and Needs Assessment','url':'https://ukraine.un.org/sites/default/files/2024-02/UA%20RDNA3%20report%20EN.pdf','licence':NC})}
+   '2023-12-31':('Each assessment revises the one before, so a region can go down as well as up.',{'name':WB+'Third Rapid Damage and Needs Assessment','url':'https://ukraine.un.org/sites/default/files/2024-02/UA%20RDNA3%20report%20EN.pdf','licence':NC}),
+   '2024-12-31':('US$17.0 billion of the US$176.1 billion total is not assigned to a region, more than in other years.',{'name':WB+'Fourth Rapid Damage and Needs Assessment','url':'https://documents1.worldbank.org/curated/en/099022025114040022/pdf/P180174-ca39eccd-ea67-4bd8-b537-ff73a675a0a8.pdf','licence':NC})}
   PAST=[]
   for when,(total,loose,V) in EARLIER.items():
     assert set(V)==set(T) and abs(sum(V.values())+loose-total)<.35,(when,sum(V.values())+loose)
