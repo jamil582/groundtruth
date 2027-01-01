@@ -9,7 +9,12 @@ const VEN=['venezuela','coast','caribe','caraballeda','corales','macuto','laguai
 let EV=[],live={items:[],updated:null},cur=null,G,H=null,cut=.5,busy=false,spin=!calm,pop=null,marks=[],started=false,past={items:[]},T=null,playing=0;
 // The timeline counts months from January 2021. T is null for today, with live alerts, or the month being looked at.
 const Y0=2021,LAST=(()=>{const d=new Date();return(d.getUTCFullYear()-Y0)*12+d.getUTCMonth()})(),mon=d=>(+d.slice(0,4)-Y0)*12+ +d.slice(5,7)-1,yr=m=>Y0+Math.floor(m/12),named=m=>new Date(Date.UTC(Y0,m,15)).toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'});
-const alerts=()=>T==null?live.items||[]:past.items.filter(x=>{const d=T-mon(x.start);return d>=0&&d<3});
+const alerts=()=>T==null?live.items||[]:past.items.filter(x=>{const d=T-mon(x.start);return d>=0&&d<3&&!own(x)});
+// A past record of something this map covers in depth points to that marker instead of getting its own dot.
+const own=x=>x.own!==undefined?x.own:EV.length?x.own=EV.find(e=>e.kind==='disaster'&&Math.abs(new Date(e.date)-new Date(x.start.slice(0,10)))<4*864e5&&kin(e.type)===kin(x.type)&&(Math.hypot(e.center[0]-x.c[0],e.center[1]-x.c[1])<3||x.wide&&x.title.includes(e.place.split(', ').pop())))||null:null;
+const kin=t=>/quake/i.test(t)?'quake':/fire/i.test(t)?'fire':/cyclone|hurricane|typhoon|storm/i.test(t)?'storm':/flood|slide/i.test(t)?'flood':t;
+const toll=x=>{const t=x.toll,by=p=>`${p.asOf?` by ${day(p.asOf)}`:' recorded'}${p.by?`, according to ${esc(p.by)}`:''}`;if(!t)return x.deaths?`${num(x.deaths)} deaths recorded by ${esc(x.source)}`:'';
+ return(t.parts?t.parts.map(p=>`${num(p.deaths)} deaths in ${esc(p.country)}${by(p)}`).join('. '):`${num(x.deaths)} deaths${t.area?` in ${esc(t.area)}`:''}${by(t)}`)+(t.early?'. This is a count from the first week, which is often far too low':'')+(t.noToll?.length?`. No figure found for ${t.noToll.map(esc).join(', ')}`:'')};
 // What belongs on the globe at T: that year's disasters, and wars that had begun.
 const then=e=>T==null||(e.kind==='war'?mon(e.date)<=T:e.date.slice(0,4)==yr(T));
 
@@ -90,12 +95,12 @@ function list(){
  ${now}
  <p class="src" style="margin-top:28px">A demonstration built from public data. It is not for use in a live emergency. Alerts: <a href="https://earthquake.usgs.gov/earthquakes/feed/">USGS</a> and <a href="https://data.humdata.org/dataset/gdacs-rss-information">GDACS</a>, CC BY. Globe: Natural Earth.</p>`}
 
-function listThen(row,by){const D=by('disaster'),W=by('war'),A=past.items.filter(x=>mon(x.start)===T),R={red:3,orange:2},top=[...A].sort((a,b)=>(R[b.level]||0)-(R[a.level]||0)||(b.deaths||0)-(a.deaths||0)||(b.mag||0)-(a.mag||0)).slice(0,8);
+function listThen(row,by){const D=by('disaster'),W=by('war'),R={red:3,orange:2},seen=new Set,A=past.items.filter(x=>mon(x.start)===T).sort((a,b)=>(b.deaths||0)-(a.deaths||0)||(R[b.level]||0)-(R[a.level]||0)||(b.mag||0)-(a.mag||0)).filter(x=>!own(x)||!seen.has(own(x))&&seen.add(own(x))),top=A.slice(0,8);
  $('#panel').innerHTML=`<button class="plain" id="tonow">Back to today</button><h3 id="when">${named(T)}</h3>
- <h2>Alerts that month</h2>${top.length?`<ul class="lv">${top.map(x=>`<li><button data-live="${esc(x.id)}" style="--k:${lv(x)}"><i></i>${esc(x.title)}<small>${day(x.start)}${x.deaths?`, ${num(x.deaths)} deaths recorded`:''}</small></button></li>`).join('')}</ul>${A.length>top.length?`<p class="src">The ${top.length} most serious of ${A.length}.</p>`:''}`:`<p class="src">${past.items.length?'No alerts from these feeds began this month.':'Past alerts could not be loaded.'}</p>`}
+ <h2>Began that month</h2>${top.length?`<ul class="lv">${top.map(x=>`<li><button ${own(x)?`data-go="${esc(own(x).id)}"`:`data-live="${esc(x.id)}"`} style="--k:${lv(x)}"><i></i>${esc(x.title)}<small>${day(x.start)}${x.deaths?`. ${num(x.deaths)} deaths ${x.toll?.early?'in an early count':x.toll?.asOf?`by ${day(x.toll.asOf)}`:'recorded'}`:''}</small></button></li>`).join('')}</ul>${A.length>top.length?`<p class="src">${top.length} of ${A.length}, by deaths recorded, then by alert level.</p>`:''}`:`<p class="src">${past.items.length?'Nothing in these sources began this month.':'Past alerts could not be loaded.'}</p>`}
  <h2>Disasters in ${yr(T)}</h2>${D.length?D.map(row).join(''):'<p class="src">None on this map yet.</p>'}
  ${W.length?`<h2>Wars under way</h2>${W.map(row).join('')}`:''}
- <p class="src" style="margin-top:28px">The globe shows alerts that began in the three months to ${named(T)}. ${esc(past.gaps||'')} Alerts: ${(past.sources||[]).map(x=>`${web(x.url)?`<a href="${web(x.url)}">${esc(x.name)}</a>`:esc(x.name)}, ${esc(x.licence)}`).join('; ')}.</p>`}
+ <p class="src" style="margin-top:28px">The globe shows events that began in the three months to ${named(T)}. ${esc(past.gaps||'')}${past.tollsBy?` ${esc(past.tollsBy)} read the death tolls from the source text; open an event to see its date and source.`:''} Sources: ${(past.sources||[]).map(x=>`${web(x.url)?`<a href="${web(x.url)}">${esc(x.name)}</a>`:esc(x.name)}, ${esc(x.licence)}`).join('; ')}.</p>`}
 
 // "Homes destroyed, at least" with 240 reads better as "At least 240".
 const LEAD=/, (at least|more than|over)$/,least=f=>{const m=f.label.match(LEAD);return m?m[1][0].toUpperCase()+m[1].slice(1)+' '+f.value:f.value};
@@ -115,8 +120,8 @@ function detail(e){const ids=[...new Set((e.claims||[]).map(c=>c.source))],n=id=
 function proof(t){const c=cur.claims[+t.dataset.claim],d=cur.docs[c.source],box=$('#panel .proof'),was=t.getAttribute('aria-expanded')==='true';$('#panel').querySelectorAll('.cite').forEach(x=>x.setAttribute('aria-expanded','false'));box.hidden=was;if(was)return;t.setAttribute('aria-expanded','true');
  const q=c.quote.trim(),i=d.x.toLowerCase().indexOf(q.toLowerCase());box.innerHTML=`<b>${web(d.u)?`<a href="${web(d.u)}">${esc(d.t)}</a>`:esc(d.t)}</b>${i<0?esc(d.x):`${esc(d.x.slice(0,i))}<mark>${esc(d.x.slice(i,i+q.length))}</mark>${esc(d.x.slice(i+q.length))}`}`}
 
-const alertPop=x=>{pop?.remove();const f=[x.deaths&&`${num(x.deaths)} deaths recorded by GDACS`,x.people&&`${num(x.people)} people ${esc(x.peopleIs)}`,x.area&&`${num(x.area)} ${esc(x.areaUnit)} affected`,x.wide&&'The dot marks the middle of a large region'].filter(Boolean).map(t=>t+'. ').join('');
- pop=new maplibregl.Popup({maxWidth:'270px'}).setLngLat(x.c).setHTML(`<b>${esc(x.title)}</b>${x.type==='Earthquake'?'':'Since '}${day(x.start)}. ${f}${x.level?`Alert level ${esc(x.level)}. `:'Not rated. '}${web(x.url)?`<a href="${web(x.url)}">${esc(x.source)}</a>`:esc(x.source)}`).addTo(G)};
+const alertPop=x=>{pop?.remove();const f=[x.place&&esc(x.place),toll(x),x.people&&`${num(x.people)} people ${esc(x.peopleIs)}`,x.area&&`${num(x.area)} ${esc(x.areaUnit)} affected`,x.wide&&(x.toll||x.source!=='GDACS'?'The dot marks the middle of the country, not the place hit':'The dot marks the middle of a large region')].filter(Boolean).map(t=>t+'. ').join('');
+ pop=new maplibregl.Popup({maxWidth:'270px'}).setLngLat(x.c).setHTML(`<b>${esc(x.title)}</b>${x.type==='Earthquake'?'':'Since '}${day(x.start)}. ${f}${x.level?`Alert level ${esc(x.level)}. `:x.source==='GDACS'?'Not rated. ':''}${web(x.url)?`<a href="${web(x.url)}">${esc(x.source)}</a>`:esc(x.source)}${web(x.report)?`, <a href="${web(x.report)}">ReliefWeb</a>`:''}`).addTo(G)};
 const paint=()=>G.getSource('live')?.setData({type:'FeatureCollection',features:[...alerts()].filter(x=>fires||x.type!=='Wildfire'||x.level!=='green').reverse().map(x=>({type:'Feature',properties:{id:x.id,l:x.level||'none',m:x.mag||5,a:T==null?1:[1,.55,.25][T-mon(x.start)]},geometry:{type:'Point',coordinates:x.c}}))});
 $('#panel').onchange=e=>{if(e.target.id==='fires'){fires=e.target.checked;paint()}};
 $('#panel').onclick=ev=>{const t=ev.target.closest('button');if(!t)return;const d=t.dataset;
