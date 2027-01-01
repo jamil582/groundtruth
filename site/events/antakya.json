@@ -1,0 +1,224 @@
+{
+ "id": "antakya",
+ "kind": "disaster",
+ "center": [
+  36.1535,
+  36.2115
+ ],
+ "type": "Earthquake",
+ "title": "Turkey",
+ "place": "Antakya, Hatay province",
+ "date": "2023-02-06",
+ "zoom": 13.9,
+ "headline": "Thousands of buildings collapsed in the ancient city of Antakya",
+ "summary": "A magnitude 7.8 earthquake struck southern Turkey and northern Syria before dawn on February 6, 2023, and a second large one followed the same day. Antakya was among the cities hit hardest. The later picture was taken five days afterwards.",
+ "facts": [
+  {
+   "label": "Buildings collapsed in Antakya",
+   "value": "6,369",
+   "date": "2026-12-21",
+   "source": "d2"
+  },
+  {
+   "label": "Buildings badly damaged in Antakya",
+   "value": "21,830",
+   "date": "2026-12-21",
+   "source": "d2"
+  },
+  {
+   "label": "People killed in Turkey",
+   "value": "53,537",
+   "date": "2026-12-21",
+   "source": "d1"
+  },
+  {
+   "label": "People killed in Hatay province, over",
+   "value": "20,000",
+   "date": "2026-12-28",
+   "source": "d3"
+  }
+ ],
+ "docs": {
+  "d1": {
+   "t": "Wikipedia, 2023 Turkey–Syria earthquakes",
+   "x": "measuring [moment magnitude] (Mw) of 7.8 … The confirmed death toll in Turkey was 53,537. … In Hatay Province, 13,517 buildings collapsed, 8,162 required demolition and 67,346 were heavily damaged.",
+   "u": "https://en.wikipedia.org/wiki/2023_Turkey–Syria_earthquakes",
+   "date": "2026-12-21"
+  },
+  "d2": {
+   "t": "Wikipedia, 2023 Turkey–Syria earthquakes, Antakya",
+   "x": "6,369 buildings collapsed, 3,734 had to be demolished and 21,830 were badly damaged.",
+   "u": "https://en.wikipedia.org/wiki/2023_Turkey–Syria_earthquakes",
+   "date": "2026-12-21"
+  },
+  "d3": {
+   "t": "Wikipedia, Antakya",
+   "x": "The death toll in Hatay Province, which includes Antakya, was estimated at over 20,000. … Many parts of the city were totally destroyed.",
+   "u": "https://en.wikipedia.org/wiki/Antakya",
+   "date": "2026-12-28"
+  }
+ },
+ "sources": [
+  {
+   "name": "Satellite images, © Maxar 2022 and 2023, Maxar Open Data",
+   "url": "https://maxar-opendata.s3.amazonaws.com/events/catalog.json",
+   "licence": "CC BY-NC 4.0"
+  },
+  {
+   "name": "2023 Turkey–Syria earthquakes, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2023_Turkey–Syria_earthquakes",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "name": "Antakya, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Antakya",
+   "licence": "CC BY-SA 4.0"
+  }
+ ],
+ "limits": [
+  "The two pictures were taken from different angles, so tall buildings lean differently and some streets are hidden.",
+  "A building that lost only its lower floors can look whole from above.",
+  "The figures come from Wikipedia as read in December 2026, not directly from the authorities. Tolls for Hatay differ between its pages."
+ ],
+ "images": {
+  "pre": "img/events/antakya-pre.jpg",
+  "post": "img/events/antakya-post.jpg",
+  "corners": [
+   [
+    36.1395,
+    36.222
+   ],
+   [
+    36.1675,
+    36.222
+   ],
+   [
+    36.1675,
+    36.201
+   ],
+   [
+    36.1395,
+    36.201
+   ]
+  ],
+  "preDate": "2022-12-22",
+  "postDate": "2023-02-11",
+  "credit": "© Maxar 2022 and 2023, CC BY-NC 4.0"
+ },
+ "spots": [
+  {
+   "name": "Streets west of the Orontes",
+   "c": [
+    36.1575,
+    36.2045
+   ],
+   "zoom": 17.5,
+   "note": "Rubble fills the streets between the blocks. Some buildings that still stand have lost parts of their roofs.",
+   "pre": "img/events/antakya-oldtown-pre.jpg",
+   "post": "img/events/antakya-oldtown-post.jpg",
+   "corners": [
+    [
+     36.15525,
+     36.205862
+    ],
+    [
+     36.15975,
+     36.205862
+    ],
+    [
+     36.15975,
+     36.203138
+    ],
+    [
+     36.15525,
+     36.203138
+    ]
+   ]
+  },
+  {
+   "name": "Apartment blocks by the avenue",
+   "c": [
+    36.1545,
+    36.2085
+   ],
+   "zoom": 17.5,
+   "note": "A group of tall blocks has collapsed into one field of grey rubble. The long red-roofed building beside it still stands.",
+   "pre": "img/events/antakya-towers-pre.jpg",
+   "post": "img/events/antakya-towers-post.jpg",
+   "corners": [
+    [
+     36.15225,
+     36.209862
+    ],
+    [
+     36.15675,
+     36.209862
+    ],
+    [
+     36.15675,
+     36.207138
+    ],
+    [
+     36.15225,
+     36.207138
+    ]
+   ]
+  },
+  {
+   "name": "Northern blocks",
+   "c": [
+    36.156,
+    36.214
+   ],
+   "zoom": 17.5,
+   "note": "Rubble lies where the blocks on the left stood. Many on the right still have their roofs.",
+   "pre": "img/events/antakya-north-pre.jpg",
+   "post": "img/events/antakya-north-post.jpg",
+   "corners": [
+    [
+     36.15375,
+     36.215362
+    ],
+    [
+     36.15825,
+     36.215362
+    ],
+    [
+     36.15825,
+     36.212638
+    ],
+    [
+     36.15375,
+     36.212638
+    ]
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "text": "In Antakya, 6,369 buildings collapsed, 3,734 had to be demolished and 21,830 were badly damaged.",
+   "source": "d2",
+   "quote": "6,369 buildings collapsed, 3,734 had to be demolished and 21,830 were badly damaged"
+  },
+  {
+   "text": "In Hatay Province, 13,517 buildings collapsed, 8,162 required demolition and 67,346 were heavily damaged.",
+   "source": "d1",
+   "quote": "In Hatay Province, 13,517 buildings collapsed, 8,162 required demolition and 67,346 were heavily damaged"
+  },
+  {
+   "text": "The confirmed death toll in Turkey was 53,537.",
+   "source": "d1",
+   "quote": "The confirmed death toll in Turkey was 53,537"
+  },
+  {
+   "text": "The death toll in Hatay Province was estimated at over 20,000.",
+   "source": "d3",
+   "quote": "The death toll in Hatay Province, which includes Antakya, was estimated at over 20,000"
+  },
+  {
+   "text": "Many parts of the city were totally destroyed.",
+   "source": "d3",
+   "quote": "Many parts of the city were totally destroyed"
+  }
+ ]
+}

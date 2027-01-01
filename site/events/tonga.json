@@ -1,0 +1,205 @@
+{
+ "id": "tonga",
+ "kind": "disaster",
+ "center": [
+  -175.39,
+  -20.545
+ ],
+ "type": "Volcanic eruption",
+ "title": "Tonga",
+ "place": "Hunga Tonga–Hunga Ha'apai",
+ "date": "2022-01-15",
+ "zoom": 12.6,
+ "headline": "The volcano blew apart most of its own island",
+ "summary": "On January 15, 2022 an undersea volcano erupted north of Tonga's main island. The explosion destroyed the land between two older islands and sent a tsunami across the Pacific.",
+ "facts": [
+  {
+   "label": "People affected across Tonga, estimated",
+   "value": "85,000",
+   "date": "2022-02-14",
+   "source": "d3"
+  },
+  {
+   "label": "Deaths from the tsunami in Tonga",
+   "value": "4",
+   "date": "2026-12-29",
+   "source": "d2"
+  },
+  {
+   "label": "Highest tsunami on land",
+   "value": "22 metres",
+   "date": "2026-12-29",
+   "source": "d2"
+  },
+  {
+   "label": "Damage, estimated",
+   "value": "$90.4 million",
+   "date": "2022-02-14",
+   "source": "d3"
+  }
+ ],
+ "docs": {
+  "d1": {
+   "t": "NASA Earth Observatory",
+   "x": "Now all of the new land is gone, along with large chunks of the two older islands. … Ever since new land rose above the water surface in 2015 and joined two existing islands … the amount of energy released by the eruption was equivalent to somewhere between 4 to 18 megatons of TNT.",
+   "u": "https://science.nasa.gov/earth/earth-observatory/dramatic-changes-at-hunga-tonga-hunga-haapai-149367/",
+   "date": "2022-01-24"
+  },
+  "d2": {
+   "t": "NOAA National Centers for Environmental Information",
+   "x": "At approximately 4:47 pm local time (03:47 UTC/Z time) on January 15 … only four deaths in Tonga were attributed to the tsunami … the maximum tsunami height on land was about 22 meters (72 feet) on Tofua Island … All homes on Mango Island were destroyed.",
+   "u": "https://ncei.noaa.gov/news/january-15-2022-tonga-volcanic-eruption-and-tsunami",
+   "date": "2026-12-29"
+  },
+  "d3": {
+   "t": "World Bank",
+   "x": "An estimated 85,000 people across Tonga have been affected … has caused an estimated US$90.4M (TOP 208 million) in damages … Around 600 structures in total, including at least 300 residential buildings",
+   "u": "https://www.worldbank.org/en/news/press-release/2022/02/14/tonga-volcanic-eruption-and-tsunami-world-bank-disaster-assessment-report-estimates-damages-at-us-90m",
+   "date": "2022-02-14"
+  }
+ },
+ "sources": [
+  {
+   "name": "Satellite images, © Maxar 2021 and 2022, Maxar Open Data",
+   "url": "https://maxar-opendata.s3.amazonaws.com/events/catalog.json",
+   "licence": "CC BY-NC 4.0"
+  },
+  {
+   "name": "Dramatic Changes at Hunga Tonga-Hunga Ha'apai, NASA Earth Observatory",
+   "url": "https://science.nasa.gov/earth/earth-observatory/dramatic-changes-at-hunga-tonga-hunga-haapai-149367/",
+   "licence": "public domain with credit"
+  },
+  {
+   "name": "Tonga eruption and tsunami, NOAA",
+   "url": "https://ncei.noaa.gov/news/january-15-2022-tonga-volcanic-eruption-and-tsunami",
+   "licence": "public domain"
+  },
+  {
+   "name": "World Bank press release",
+   "url": "https://www.worldbank.org/en/news/press-release/2022/02/14/tonga-volcanic-eruption-and-tsunami-world-bank-disaster-assessment-report-estimates-damages-at-us-90m",
+   "licence": "short quotes only"
+  }
+ ],
+ "limits": [
+  "Nobody lived on these islands. The homes lost were on other islands, hit by the tsunami, and are not in these pictures.",
+  "The earlier picture is from March 2021, ten months before. The island also changed in the weeks before the main eruption.",
+  "The sea looks different mostly because of the sun angle. Small white shapes are clouds."
+ ],
+ "images": {
+  "pre": "img/events/tonga-pre.jpg",
+  "post": "img/events/tonga-post.jpg",
+  "corners": [
+   [
+    -175.425,
+    -20.52
+   ],
+   [
+    -175.355,
+    -20.52
+   ],
+   [
+    -175.355,
+    -20.57
+   ],
+   [
+    -175.425,
+    -20.57
+   ]
+  ],
+  "preDate": "2021-03-27",
+  "postDate": "2022-01-17",
+  "credit": "© Maxar 2021 and 2022, CC BY-NC 4.0"
+ },
+ "spots": [
+  {
+   "name": "Hunga Ha'apai",
+   "c": [
+    -175.404,
+    -20.55
+   ],
+   "zoom": 15.5,
+   "note": "The western island has lost its green cover and the land that joined it to the volcano.",
+   "pre": "img/events/tonga-west-pre.jpg",
+   "post": "img/events/tonga-west-post.jpg",
+   "corners": [
+    [
+     -175.413,
+     -20.54368
+    ],
+    [
+     -175.395,
+     -20.54368
+    ],
+    [
+     -175.395,
+     -20.55632
+    ],
+    [
+     -175.413,
+     -20.55632
+    ]
+   ]
+  },
+  {
+   "name": "Hunga Tonga",
+   "c": [
+    -175.382,
+    -20.537
+   ],
+   "zoom": 15.5,
+   "note": "Only a small piece of the eastern island is left. The orange streaks are probably floating volcanic rock.",
+   "pre": "img/events/tonga-east-pre.jpg",
+   "post": "img/events/tonga-east-post.jpg",
+   "corners": [
+    [
+     -175.391,
+     -20.530679
+    ],
+    [
+     -175.373,
+     -20.530679
+    ],
+    [
+     -175.373,
+     -20.543321
+    ],
+    [
+     -175.391,
+     -20.543321
+    ]
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "text": "The eruption began at approximately 4:47 pm local time on January 15.",
+   "source": "d2",
+   "quote": "At approximately 4:47 pm local time (03:47 UTC/Z time) on January 15"
+  },
+  {
+   "text": "All of the new land disappeared after the eruption.",
+   "source": "d1",
+   "quote": "Now all of the new land is gone, along with large chunks of the two older islands"
+  },
+  {
+   "text": "Four deaths in Tonga were attributed to the tsunami.",
+   "source": "d2",
+   "quote": "only four deaths in Tonga were attributed to the tsunami"
+  },
+  {
+   "text": "The maximum tsunami height on land was about 22 meters (72 feet) on Tofua Island.",
+   "source": "d2",
+   "quote": "the maximum tsunami height on land was about 22 meters (72 feet) on Tofua Island"
+  },
+  {
+   "text": "An estimated 85,000 people across Tonga were affected.",
+   "source": "d3",
+   "quote": "An estimated 85,000 people across Tonga have been affected"
+  },
+  {
+   "text": "Around 600 structures were damaged or destroyed, including at least 300 homes.",
+   "source": "d3",
+   "quote": "Around 600 structures in total, including at least 300 residential buildings"
+  }
+ ]
+}
