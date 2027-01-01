@@ -101,7 +101,7 @@ The Cohere scripts are in `pipeline/cohere` and read `COHERE_API_KEY`. They are 
 - There is no open "before" image of Macuto or Los Corales.
 - Needs come from two to six people per parish. Road reports are unverified.
 - Past events cover wealthier countries less completely. Past GDACS alert levels were not available, so only earthquakes have a level. About half of the dots mark the middle of a country, not the place hit.
-- Ukraine has no regional damage figures here for the end of 2024, and Sudan has no open count by state for 2023.
+- Sudan has no open count by state for 2023.
 
 ## Data and licences
 
