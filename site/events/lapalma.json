@@ -1,0 +1,178 @@
+{
+ "id": "lapalma",
+ "kind": "disaster",
+ "center": [
+  -17.8875,
+  28.6125
+ ],
+ "type": "Volcanic eruption",
+ "title": "La Palma",
+ "place": "Cumbre Vieja, Canary Islands, Spain",
+ "date": "2021-09-19",
+ "zoom": 12.1,
+ "headline": "Lava buried whole neighbourhoods on its way to the sea",
+ "summary": "A new vent opened on the Cumbre Vieja ridge on September 19, 2021 and erupted until December 13. The lava ran west through homes and banana farms and reached the Atlantic.",
+ "facts": [
+  {
+   "label": "Buildings destroyed, more than",
+   "value": "3,000",
+   "date": "2026-09-21",
+   "source": "d1"
+  },
+  {
+   "label": "Hectares covered by lava, over",
+   "value": "1,000",
+   "date": "2026-09-21",
+   "source": "d1"
+  },
+  {
+   "label": "People evacuated, around",
+   "value": "7,000",
+   "date": "2026-09-21",
+   "source": "d1"
+  },
+  {
+   "label": "Total damage, up to",
+   "value": "€843 million",
+   "date": "2026-09-21",
+   "source": "d1"
+  }
+ ],
+ "docs": {
+  "d1": {
+   "t": "Wikipedia, 2021 Cumbre Vieja volcanic eruption",
+   "x": "took place between 19 September and 13 December 2021. … The lava flow covered over 1,000 hectares (2,500 acres), prompting the evacuation of around 7,000 people. … destroying more than 3,000 buildings, cutting the coastal highway … One death was caused by inhalation of toxic gases from the volcano. … The total damage caused by the volcano amounts up to 843 million euros.",
+   "u": "https://en.wikipedia.org/wiki/2021_Cumbre_Vieja_volcanic_eruption",
+   "date": "2026-09-21"
+  }
+ },
+ "sources": [
+  {
+   "name": "Satellite images, contains modified Copernicus Sentinel data 2021 and 2022",
+   "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+   "licence": "free use with attribution"
+  },
+  {
+   "name": "2021 Cumbre Vieja volcanic eruption, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2021_Cumbre_Vieja_volcanic_eruption",
+   "licence": "CC BY-SA 4.0"
+  }
+ ],
+ "limits": [
+  "These pictures come from Sentinel-2, which sees 10 metres per pixel. Single houses are small dots, so the close-ups are softer than those of other disasters here.",
+  "The earlier picture is from late summer and the later one from winter. Greener hills in January are the season.",
+  "The figures come from Wikipedia as read in September 2026, and its evacuation estimates vary."
+ ],
+ "images": {
+  "pre": "img/events/lapalma-pre.jpg",
+  "post": "img/events/lapalma-post.jpg",
+  "corners": [
+   [
+    -17.945,
+    28.65
+   ],
+   [
+    -17.83,
+    28.65
+   ],
+   [
+    -17.83,
+    28.575
+   ],
+   [
+    -17.945,
+    28.575
+   ]
+  ],
+  "preDate": "2021-08-26",
+  "postDate": "2022-01-03",
+  "credit": "Contains modified Copernicus Sentinel data 2021 and 2022"
+ },
+ "spots": [
+  {
+   "name": "Homes under the lava",
+   "c": [
+    -17.895,
+    28.613
+   ],
+   "zoom": 14.0,
+   "note": "Hundreds of houses stood here in August. In January black rock covers most of them, and ash darkens the ground to the south.",
+   "pre": "img/events/lapalma-neighbourhoods-pre.jpg",
+   "post": "img/events/lapalma-neighbourhoods-post.jpg",
+   "corners": [
+    [
+     -17.92,
+     28.62946
+    ],
+    [
+     -17.87,
+     28.62946
+    ],
+    [
+     -17.87,
+     28.59654
+    ],
+    [
+     -17.92,
+     28.59654
+    ]
+   ]
+  },
+  {
+   "name": "Where the lava met the sea",
+   "c": [
+    -17.914,
+    28.605
+   ],
+   "zoom": 14.0,
+   "note": "The lava buried greenhouses and farmland on its way to the coast. Patches it flowed around still show as pale islands.",
+   "pre": "img/events/lapalma-coast-pre.jpg",
+   "post": "img/events/lapalma-coast-post.jpg",
+   "corners": [
+    [
+     -17.939,
+     28.621461
+    ],
+    [
+     -17.889,
+     28.621461
+    ],
+    [
+     -17.889,
+     28.588539
+    ],
+    [
+     -17.939,
+     28.588539
+    ]
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "text": "The eruption took place between 19 September and 13 December 2021.",
+   "source": "d1",
+   "quote": "took place between 19 September and 13 December 2021"
+  },
+  {
+   "text": "The lava flow covered over 1,000 hectares (2,500 acres), prompting the evacuation of around 7,000 people.",
+   "source": "d1",
+   "quote": "The lava flow covered over 1,000 hectares (2,500 acres), prompting the evacuation of around 7,000 people"
+  },
+  {
+   "text": "The eruption destroyed more than 3,000 buildings and cut the coastal highway.",
+   "source": "d1",
+   "quote": "destroying more than 3,000 buildings, cutting the coastal highway"
+  },
+  {
+   "text": "One death was caused by inhalation of toxic gases from the volcano.",
+   "source": "d1",
+   "quote": "One death was caused by inhalation of toxic gases from the volcano"
+  },
+  {
+   "text": "The total damage caused by the volcano came to up to 843 million euros.",
+   "source": "d1",
+   "quote": "The total damage caused by the volcano amounts up to 843 million euros"
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+{
+ "id": "pakistan",
+ "kind": "disaster",
+ "center": [
+  67.705,
+  26.69
+ ],
+ "type": "Flood",
+ "title": "Pakistan",
+ "place": "Dadu district, Sindh",
+ "date": "2022-06-15",
+ "zoom": 9,
+ "headline": "A new inland sea covered the plain west of the Indus",
+ "summary": "Extreme monsoon rain flooded much of Pakistan in the summer of 2022. In Dadu district the water from the north met the Indus and Lake Manchar, and towns behind embankments became islands. Both pictures are from early September, one year apart.",
+ "facts": [
+  {
+   "label": "People killed in Pakistan",
+   "value": "1,739",
+   "date": "2026-12-28",
+   "source": "d1"
+  },
+  {
+   "label": "People affected",
+   "value": "33 million",
+   "date": "2026-12-28",
+   "source": "d1"
+  },
+  {
+   "label": "People killed in Sindh",
+   "value": "799",
+   "date": "2026-12-28",
+   "source": "d1"
+  },
+  {
+   "label": "Residents in the path of water from the lake, more than",
+   "value": "100,000",
+   "date": "2022-09-07",
+   "source": "d2"
+  }
+ ],
+ "docs": {
+  "d1": {
+   "t": "Wikipedia, 2022 Pakistan floods",
+   "x": "From 15 June to October 2022, floods in Pakistan killed 1,739 people. … caused about US$40 billion in damage. … The floods affected 33 million people in Pakistan. … The towns of Johi and Mehar were saved by their residents making ring bands around their towns. … Floods in Sindh killed 799 people and injured 8,422.",
+   "u": "https://en.wikipedia.org/wiki/2022_Pakistan_floods",
+   "date": "2026-12-28"
+  },
+  "d2": {
+   "t": "NASA Earth Observatory",
+   "x": "Pakistan's largest freshwater lake overflowed in early September 2022 as devastating floods hit the Indus River Valley. … Lake Manchar has had several breaches, both natural and artificial … The breaches have put several hundred villages and more than 100,000 residents in the path of floodwaters.",
+   "u": "https://science.nasa.gov/earth/earth-observatory/lake-manchar-is-overflowing-150306/",
+   "date": "2022-09-07"
+  }
+ },
+ "sources": [
+  {
+   "name": "Satellite images, contains modified Copernicus Sentinel data 2021 and 2022",
+   "url": "https://registry.opendata.aws/sentinel-2-l2a-cogs/",
+   "licence": "free use with attribution"
+  },
+  {
+   "name": "2022 Pakistan floods, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/2022_Pakistan_floods",
+   "licence": "CC BY-SA 4.0"
+  },
+  {
+   "name": "Lake Manchar is Overflowing, NASA Earth Observatory",
+   "url": "https://science.nasa.gov/earth/earth-observatory/lake-manchar-is-overflowing-150306/",
+   "licence": "public domain with credit"
+  }
+ ],
+ "limits": [
+  "These pictures come from Sentinel-2, which sees 10 metres per pixel, so they show water and towns but not single houses.",
+  "The earlier picture was taken one year before, in the same season, so normal summer water is in both.",
+  "Damage estimates differ. Wikipedia gives about US$40 billion and also quotes a lower finance ministry figure of US$14.9 billion."
+ ],
+ "images": {
+  "pre": "img/events/pakistan-pre.jpg",
+  "post": "img/events/pakistan-post.jpg",
+  "corners": [
+   [
+    67.43,
+    27.03
+   ],
+   [
+    67.98,
+    27.03
+   ],
+   [
+    67.98,
+    26.35
+   ],
+   [
+    67.43,
+    26.35
+   ]
+  ],
+  "preDate": "2021-09-05",
+  "postDate": "2022-09-10",
+  "credit": "Contains modified Copernicus Sentinel data 2021 and 2022"
+ },
+ "spots": [
+  {
+   "name": "Johi, a town turned into an island",
+   "c": [
+    67.61,
+    26.69
+   ],
+   "zoom": 13.1,
+   "note": "Water surrounds the town on every side. Residents built ring banks around the town to hold it back.",
+   "pre": "img/events/pakistan-johi-pre.jpg",
+   "post": "img/events/pakistan-johi-post.jpg",
+   "corners": [
+    [
+     67.565,
+     26.720154
+    ],
+    [
+     67.655,
+     26.720154
+    ],
+    [
+     67.655,
+     26.659846
+    ],
+    [
+     67.565,
+     26.659846
+    ]
+   ]
+  },
+  {
+   "name": "The bank of Lake Manchar",
+   "c": [
+    67.69,
+    26.47
+   ],
+   "zoom": 13.1,
+   "note": "A year earlier this bank kept the lake apart from fields and an airstrip. Now there is water on both sides, and only scattered villages stand above it.",
+   "pre": "img/events/pakistan-lake-pre.jpg",
+   "post": "img/events/pakistan-lake-post.jpg",
+   "corners": [
+    [
+     67.645,
+     26.500212
+    ],
+    [
+     67.735,
+     26.500212
+    ],
+    [
+     67.735,
+     26.439788
+    ],
+    [
+     67.645,
+     26.439788
+    ]
+   ]
+  },
+  {
+   "name": "East of Dadu, beside the Indus",
+   "c": [
+    67.79,
+    26.79
+   ],
+   "zoom": 13.1,
+   "note": "Flood water fills the fields between the highway embankment and the river. West of the road the fields are still dry.",
+   "pre": "img/events/pakistan-dadu-pre.jpg",
+   "post": "img/events/pakistan-dadu-post.jpg",
+   "corners": [
+    [
+     67.745,
+     26.820127
+    ],
+    [
+     67.835,
+     26.820127
+    ],
+    [
+     67.835,
+     26.759873
+    ],
+    [
+     67.745,
+     26.759873
+    ]
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "text": "From 15 June to October 2022, floods in Pakistan killed 1,739 people.",
+   "source": "d1",
+   "quote": "From 15 June to October 2022, floods in Pakistan killed 1,739 people"
+  },
+  {
+   "text": "The floods affected 33 million people in Pakistan.",
+   "source": "d1",
+   "quote": "The floods affected 33 million people in Pakistan"
+  },
+  {
+   "text": "Floods in Sindh killed 799 people and injured 8,422.",
+   "source": "d1",
+   "quote": "Floods in Sindh killed 799 people and injured 8,422"
+  },
+  {
+   "text": "Pakistan's largest freshwater lake overflowed in early September 2022.",
+   "source": "d2",
+   "quote": "Pakistan's largest freshwater lake overflowed in early September 2022"
+  },
+  {
+   "text": "The breaches put several hundred villages and more than 100,000 residents in the path of floodwaters.",
+   "source": "d2",
+   "quote": "The breaches have put several hundred villages and more than 100,000 residents in the path of floodwaters"
+  }
+ ]
+}

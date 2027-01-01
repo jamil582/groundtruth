@@ -1,0 +1,245 @@
+{
+ "id": "jamaica",
+ "kind": "disaster",
+ "center": [
+  -77.94775,
+  18.083
+ ],
+ "type": "Hurricane",
+ "title": "Jamaica",
+ "place": "Whitehouse, Westmoreland",
+ "date": "2025-10-28",
+ "zoom": 13.3,
+ "headline": "Hurricane Melissa stripped the forest and the roofs of the south-west coast",
+ "summary": "Hurricane Melissa came ashore in Westmoreland on October 28, 2025 with winds near 185 miles an hour. Six days later the green hills behind Whitehouse were brown and bare, and roofs were missing along the coast.",
+ "facts": [
+  {
+   "label": "People killed in Jamaica",
+   "value": "45",
+   "date": "2025-12-17",
+   "source": "d3"
+  },
+  {
+   "label": "People affected, more than",
+   "value": "626,000",
+   "date": "2025-12-17",
+   "source": "d3"
+  },
+  {
+   "label": "Buildings with some damage in Jamaica",
+   "value": "215,000",
+   "date": "2025-12-04",
+   "source": "d4"
+  },
+  {
+   "label": "Buildings destroyed in White House village",
+   "value": "715",
+   "date": "2025-10-31",
+   "source": "d2"
+  }
+ ],
+ "docs": {
+  "d1": {
+   "t": "Wikipedia, Hurricane Melissa",
+   "x": "the storm made landfall near New Hope in Westmoreland Parish just below peak intensity … sustained winds of 185 mph (295 km/h) … In all, 95 deaths were attributed to Melissa, including 45 in Jamaica",
+   "u": "https://en.wikipedia.org/wiki/Hurricane_Melissa",
+   "date": "2026-12-21"
+  },
+  "d2": {
+   "t": "United Nations Satellite Centre (UNOSAT), White House village",
+   "x": "In this area, UNOSAT identified a total of 1,875 affected buildings, of which 715 were completely destroyed and 1,160 were damaged.",
+   "u": "https://data.humdata.org/dataset/building-damage-assessment-in-white-house-village-whitehouse-district-westmoreland-parishe",
+   "date": "2025-10-31"
+  },
+  "d3": {
+   "t": "UN News, on Jamaica",
+   "x": "claimed 45 lives … affected more than 626,000 people … at least 120,000 buildings – most of them in southwestern Jamaica – having lost their roofs",
+   "u": "https://news.un.org/en/story/2025/12/1166621",
+   "date": "2025-12-17"
+  },
+  "d4": {
+   "t": "Jamaica Information Service, quoting the head of the disaster agency",
+   "x": "Hurricane Melissa Damaged 215,000 Buildings … Of that number, we have now assessed 215,000 to have some level of damage.",
+   "u": "https://jis.gov.jm/hurricane-melissa-damaged-215000-buildings/",
+   "date": "2025-12-04"
+  }
+ },
+ "sources": [
+  {
+   "name": "Satellite images, © Maxar 2022 and 2025, Maxar Open Data",
+   "url": "https://maxar-opendata.s3.amazonaws.com/events/catalog.json",
+   "licence": "CC BY-NC 4.0"
+  },
+  {
+   "name": "Building damage in White House village, UNOSAT",
+   "url": "https://data.humdata.org/dataset/building-damage-assessment-in-white-house-village-whitehouse-district-westmoreland-parishe",
+   "licence": "CC BY-SA"
+  },
+  {
+   "name": "UN News",
+   "url": "https://news.un.org/en/story/2025/12/1166621",
+   "licence": "short quotes only"
+  },
+  {
+   "name": "Jamaica Information Service",
+   "url": "https://jis.gov.jm/hurricane-melissa-damaged-215000-buildings/",
+   "licence": "short quotes only"
+  },
+  {
+   "name": "Hurricane Melissa, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hurricane_Melissa",
+   "licence": "CC BY-SA 4.0"
+  }
+ ],
+ "limits": [
+  "The earlier picture is from October 2022, three years before. Some new or missing buildings are ordinary change, not the storm.",
+  "The building counts are a first analysis of aerial pictures by UNOSAT and were not checked on the ground. They cover the village, not every house in this view.",
+  "Brown trees have lost their leaves. Many may grow back."
+ ],
+ "images": {
+  "pre": "img/events/jamaica-pre.jpg",
+  "post": "img/events/jamaica-post.jpg",
+  "corners": [
+   [
+    -77.9655,
+    18.1
+   ],
+   [
+    -77.93,
+    18.1
+   ],
+   [
+    -77.93,
+    18.066
+   ],
+   [
+    -77.9655,
+    18.066
+   ]
+  ],
+  "preDate": "2022-10-13",
+  "postDate": "2025-11-03",
+  "credit": "© Maxar 2022 and 2025, CC BY-NC 4.0"
+ },
+ "spots": [
+  {
+   "name": "Homes on the hill",
+   "c": [
+    -77.9615,
+    18.0955
+   ],
+   "zoom": 17.3,
+   "note": "The forest is bare and brown, and debris lies around the houses. UNOSAT mapped 78 affected buildings in this close-up, 44 of them destroyed.",
+   "pre": "img/events/jamaica-hill-pre.jpg",
+   "post": "img/events/jamaica-hill-post.jpg",
+   "corners": [
+    [
+     -77.964,
+     18.097282
+    ],
+    [
+     -77.959,
+     18.097282
+    ],
+    [
+     -77.959,
+     18.093718
+    ],
+    [
+     -77.964,
+     18.093718
+    ]
+   ]
+  },
+  {
+   "name": "The shore road",
+   "c": [
+    -77.9625,
+    18.082
+   ],
+   "zoom": 17.3,
+   "note": "Trees along the shore are flattened, and a stream that they hid can now be seen. UNOSAT mapped 8 affected buildings in this close-up.",
+   "pre": "img/events/jamaica-coast-pre.jpg",
+   "post": "img/events/jamaica-coast-post.jpg",
+   "corners": [
+    [
+     -77.965,
+     18.083782
+    ],
+    [
+     -77.96,
+     18.083782
+    ],
+    [
+     -77.96,
+     18.080218
+    ],
+    [
+     -77.965,
+     18.080218
+    ]
+   ]
+  },
+  {
+   "name": "Houses near the beach",
+   "c": [
+    -77.962,
+    18.079
+   ],
+   "zoom": 17.3,
+   "note": "Many roofs are missing and the rooms below are open. UNOSAT mapped 30 affected buildings in this close-up, 2 of them destroyed.",
+   "pre": "img/events/jamaica-estate-pre.jpg",
+   "post": "img/events/jamaica-estate-post.jpg",
+   "corners": [
+    [
+     -77.9645,
+     18.080782
+    ],
+    [
+     -77.9595,
+     18.080782
+    ],
+    [
+     -77.9595,
+     18.077218
+    ],
+    [
+     -77.9645,
+     18.077218
+    ]
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "text": "The storm made landfall near New Hope in Westmoreland Parish just below peak intensity.",
+   "source": "d1",
+   "quote": "the storm made landfall near New Hope in Westmoreland Parish just below peak intensity"
+  },
+  {
+   "text": "In White House village, UNOSAT identified 1,875 affected buildings, of which 715 were completely destroyed.",
+   "source": "d2",
+   "quote": "UNOSAT identified a total of 1,875 affected buildings, of which 715 were completely destroyed and 1,160 were damaged"
+  },
+  {
+   "text": "Melissa caused 95 deaths in all, including 45 in Jamaica.",
+   "source": "d1",
+   "quote": "including 45 in Jamaica"
+  },
+  {
+   "text": "The hurricane affected more than 626,000 people.",
+   "source": "d3",
+   "quote": "affected more than 626,000 people"
+  },
+  {
+   "text": "At least 120,000 buildings lost their roofs, most of them in southwestern Jamaica.",
+   "source": "d3",
+   "quote": "at least 120,000 buildings – most of them in southwestern Jamaica – having lost their roofs"
+  },
+  {
+   "text": "Hurricane Melissa damaged 215,000 buildings.",
+   "source": "d4",
+   "quote": "Hurricane Melissa Damaged 215,000 Buildings"
+  }
+ ]
+}

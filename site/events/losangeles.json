@@ -1,0 +1,208 @@
+{
+ "id": "losangeles",
+ "kind": "disaster",
+ "center": [
+  -118.114,
+  34.185
+ ],
+ "type": "Wildfire",
+ "title": "Los Angeles",
+ "place": "Altadena, California",
+ "date": "2025-01-07",
+ "zoom": 13,
+ "headline": "Fire came down from the canyon and burned through Altadena",
+ "summary": "The Eaton fire started in the hills above Altadena on January 7, 2025, in very strong winds, and spread into the streets overnight. It burned at the same time as the Palisades fire on the other side of Los Angeles.",
+ "facts": [
+  {
+   "label": "People killed, at least",
+   "value": "19",
+   "date": "2026-12-07",
+   "source": "d1"
+  },
+  {
+   "label": "Structures destroyed",
+   "value": "9,418",
+   "date": "2025-01-21",
+   "source": "d1"
+  },
+  {
+   "label": "People told to leave, over",
+   "value": "100,000",
+   "date": "2025-01-08",
+   "source": "d1"
+  },
+  {
+   "label": "Acres burned, about",
+   "value": "14,117",
+   "date": "2025-01-16",
+   "source": "d1"
+  }
+ ],
+ "docs": {
+  "d1": {
+   "t": "Wikipedia, Eaton Fire",
+   "x": "The fire began on the evening of January 7, 2025, in Eaton Canyon in the San Gabriel Mountains … The fire killed at least 19 people and destroyed more than 9,000 buildings … The number of structures destroyed was updated to 9,418, with an additional 1,071 structures damaged, as of January 21. … On January 8, the estimated number of evacuees increased to over 100,000. … The fire was finally fully contained after 24 days, on January 31. … The fire reached 55% containment on January 16 at 5:52 a.m. with about 14,117 acres burned.",
+   "u": "https://en.wikipedia.org/wiki/Eaton_Fire",
+   "date": "2026-12-07"
+  }
+ },
+ "sources": [
+  {
+   "name": "Satellite images, © Maxar 2025, Maxar Open Data",
+   "url": "https://maxar-opendata.s3.amazonaws.com/events/catalog.json",
+   "licence": "CC BY-NC 4.0"
+  },
+  {
+   "name": "Eaton Fire, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Eaton_Fire",
+   "licence": "CC BY-SA 4.0"
+  }
+ ],
+ "limits": [
+  "This view covers the Eaton fire only. No open picture from before the Palisades fire was found for the same archive.",
+  "The view starts at the edge of the earlier picture, so the western part of Altadena is not shown.",
+  "Smoke damage inside houses that still stand cannot be seen from above.",
+  "The figures come from Wikipedia as read in December 2026, not directly from the authorities."
+ ],
+ "images": {
+  "pre": "img/events/losangeles-pre.jpg",
+  "post": "img/events/losangeles-post.jpg",
+  "corners": [
+   [
+    -118.143,
+    34.207
+   ],
+   [
+    -118.085,
+    34.207
+   ],
+   [
+    -118.085,
+    34.163
+   ],
+   [
+    -118.143,
+    34.163
+   ]
+  ],
+  "preDate": "2025-01-01",
+  "postDate": "2025-01-14",
+  "credit": "© Maxar 2025, CC BY-NC 4.0"
+ },
+ "spots": [
+  {
+   "name": "Streets below the mountains",
+   "c": [
+    -118.131,
+    34.197
+   ],
+   "zoom": 17.0,
+   "note": "Almost every house on both sides of the road is a grey outline of ash. Trees still stand between them.",
+   "pre": "img/events/losangeles-north-pre.jpg",
+   "post": "img/events/losangeles-north-post.jpg",
+   "corners": [
+    [
+     -118.134,
+     34.198861
+    ],
+    [
+     -118.128,
+     34.198861
+    ],
+    [
+     -118.128,
+     34.195139
+    ],
+    [
+     -118.134,
+     34.195139
+    ]
+   ]
+  },
+  {
+   "name": "Western blocks",
+   "c": [
+    -118.138,
+    34.19
+   ],
+   "zoom": 17.0,
+   "note": "Burned lots surround a few buildings that kept their roofs. The green garden in the middle did not burn.",
+   "pre": "img/events/losangeles-west-pre.jpg",
+   "post": "img/events/losangeles-west-post.jpg",
+   "corners": [
+    [
+     -118.141,
+     34.191861
+    ],
+    [
+     -118.135,
+     34.191861
+    ],
+    [
+     -118.135,
+     34.188139
+    ],
+    [
+     -118.141,
+     34.188139
+    ]
+   ]
+  },
+  {
+   "name": "The eastern edge",
+   "c": [
+    -118.115,
+    34.186
+   ],
+   "zoom": 17.0,
+   "note": "Burned houses stand next to untouched ones, often on the same street.",
+   "pre": "img/events/losangeles-east-pre.jpg",
+   "post": "img/events/losangeles-east-post.jpg",
+   "corners": [
+    [
+     -118.118,
+     34.187861
+    ],
+    [
+     -118.112,
+     34.187861
+    ],
+    [
+     -118.112,
+     34.184139
+    ],
+    [
+     -118.118,
+     34.184139
+    ]
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "text": "The fire began on the evening of January 7, 2025, in Eaton Canyon in the San Gabriel Mountains.",
+   "source": "d1",
+   "quote": "The fire began on the evening of January 7, 2025, in Eaton Canyon in the San Gabriel Mountains"
+  },
+  {
+   "text": "The fire killed at least 19 people and destroyed more than 9,000 buildings.",
+   "source": "d1",
+   "quote": "The fire killed at least 19 people and destroyed more than 9,000 buildings"
+  },
+  {
+   "text": "The number of structures destroyed was updated to 9,418, with an additional 1,071 structures damaged, as of January 21.",
+   "source": "d1",
+   "quote": "The number of structures destroyed was updated to 9,418, with an additional 1,071 structures damaged, as of January 21"
+  },
+  {
+   "text": "On January 8, the estimated number of evacuees increased to over 100,000.",
+   "source": "d1",
+   "quote": "On January 8, the estimated number of evacuees increased to over 100,000"
+  },
+  {
+   "text": "The fire was finally fully contained after 24 days, on January 31.",
+   "source": "d1",
+   "quote": "The fire was finally fully contained after 24 days, on January 31"
+  }
+ ]
+}
