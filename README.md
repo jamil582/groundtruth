@@ -2,6 +2,8 @@
 
 **A 3D globe of disasters and wars from 2021 to today, with the evidence behind every sentence.** Fly into Venezuela after the June 24, 2026 earthquakes, see what people need in Sudan, Ukraine and Gaza, and follow current alerts from public feeds.
 
+**[Open the live demo](https://jamil582.github.io/groundtruth/)**
+
 ![Damage signals in 3D along the coast](docs/map-3d.jpg)
 
 > This is a demonstration built from public data on past events. It is not for use in a live emergency.
@@ -17,7 +19,8 @@
 | Nine disasters from 2021 to 2025: La Palma, Pakistan, Tonga, Turkey, Libya, Brazil, Spain, Los Angeles, Jamaica | Built |
 | Timeline from 2021 to today, with 789 past events and earlier figures for each war | Built |
 | 3. Decision desk: compare responses, approve or reject, keep a log | Built |
-| 4. Public demo and walkthrough video | Not started |
+| 4. Public demo on GitHub Pages | Built |
+| 5. Walkthrough video | Not started |
 
 ## How Cohere's models are used
 
@@ -80,6 +83,12 @@ Each date shows only the evidence that existed by then.
 ```bash
 python3 -m http.server 8000 --directory site   # then open http://localhost:8000
 ```
+
+## Hosting
+
+`.github/workflows/pages.yml` publishes `site/` to GitHub Pages after every change to `main` and once a day, with fresh alerts. Add a repository secret named `COHERE_API_KEY` to include the AI-written picks; without it, the page leaves that list out.
+
+On GitHub Pages, decision desk choices stay in the visitor's own browser.
 
 ## Rebuild the data
 
